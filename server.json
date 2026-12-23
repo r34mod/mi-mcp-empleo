@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "mi-mcp-empleo",
+  "title": "Empleo España MCP (Generalista)",
+  "description": "Servidor MCP open-source para buscar ofertas de empleo en España de todos los sectores (comercio, hostelería, educación, oficinas/ADE, logística y más), con filtro geográfico por radio en km y tablas salariales mínimas según Convenios Colectivos (BOE).",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mi-mcp-empleo",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

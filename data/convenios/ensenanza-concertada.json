@@ -1,0 +1,50 @@
+{
+  "id": "convenio-ensenanza-concertada-vii",
+  "name": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+  "sector": "educacion_formacion",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2021-15759",
+  "boeUrl": "https://www.boe.es/eli/es/res/2021/09/15/(1)",
+  "year": 2025,
+  "annualHours": 1180,
+  "paymentsPerYear": 14,
+  "notes": "Referencia salarial mínima base estatal de enseñanza concertada (jornada completa lectiva/no lectiva, sin complementos autonómicos ni trienios). Los complementos autonómicos suelen elevar significativamente el bruto anual según Comunidad Autónoma.",
+  "categories": [
+    {
+      "code": "EDU-PAS",
+      "name": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+      "group": "Grupo III - PAS",
+      "aliases": ["personal administracion centro", "monitor escolar", "monitor comedor", "conserje colegio"],
+      "keywords": ["monitor", "comedor escolar", "extraescolares", "secretaria colegio", "pas"],
+      "annualGrossMinEur": 17360,
+      "monthlyGrossMinEur": 1240
+    },
+    {
+      "code": "EDU-INF-PRI",
+      "name": "Maestro/a de Educación Infantil y Primaria",
+      "group": "Grupo I - Personal Docente (Infantil/Primaria)",
+      "aliases": ["maestro infantil", "maestra infantil", "maestro primaria", "maestra primaria", "profesor primaria"],
+      "keywords": ["maestro", "infantil", "primaria", "colegio", "docente primaria", "educacion infantil"],
+      "annualGrossMinEur": 25900,
+      "monthlyGrossMinEur": 1850
+    },
+    {
+      "code": "EDU-ESO-BACH",
+      "name": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+      "group": "Grupo I - Personal Docente (Secundaria/Bachillerato/FP)",
+      "aliases": ["profesor eso", "profesora secundaria", "profesor bachillerato", "profesor fp", "docente secundaria"],
+      "keywords": ["profesor", "secundaria", "eso", "bachillerato", "fp", "formacion profesional", "master profesorado", "matematicas", "ingles", "lengua"],
+      "annualGrossMinEur": 29120,
+      "monthlyGrossMinEur": 2080
+    },
+    {
+      "code": "EDU-ORIENT",
+      "name": "Orientador/a Escolar / Psicopedagogo/a",
+      "group": "Grupo I - Orientación Educativa",
+      "aliases": ["orientador escolar", "orientadora educativa", "psicopedagogo", "pedagogo"],
+      "keywords": ["orientador", "orientacion educativa", "psicopedagogia", "pedagogia terapeutica", "audicion y lenguaje"],
+      "annualGrossMinEur": 28000,
+      "monthlyGrossMinEur": 2000
+    }
+  ]
+}

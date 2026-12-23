@@ -1,0 +1,52 @@
+[
+  {
+    "id": "muestra-espana-generalista",
+    "company": "Empleadores España (Muestra Multisectorial)",
+    "adapter": "generic-feed",
+    "enabled": true,
+    "board": "data/samples/ofertas-espana-sample.json",
+    "notes": "Dataset local de prueba multisectorial (comercio, hostelería, ADE, educación, logística, sanidad e industria) para ejecutar el MVP offline de inmediato."
+  },
+  {
+    "id": "ejemplo-workday-retail",
+    "company": "Gran Cadena Retail Ejemplo (Workday)",
+    "adapter": "workday",
+    "enabled": false,
+    "board": "empresa/wd3/ExternalCareers",
+    "query": "Spain",
+    "defaultSector": "comercio_retail",
+    "maxPostings": 50,
+    "notes": "Plantilla lista para activar con un tenant real de Workday (tenant/wdX/SiteName)."
+  },
+  {
+    "id": "ejemplo-talentclue-restauracion",
+    "company": "Grupo Hostelería Ejemplo (TalentClue)",
+    "adapter": "talentclue",
+    "enabled": false,
+    "board": "miempresa/0123456789abcdef0123456789abcdef",
+    "defaultSector": "hosteleria_turismo",
+    "maxPostings": 80,
+    "notes": "Plantilla lista para activar con un tenant/clientId real de TalentClue."
+  },
+  {
+    "id": "ejemplo-successfactors-alimentacion",
+    "company": "Grupo Alimentación Ejemplo (SuccessFactors)",
+    "adapter": "successfactors",
+    "enabled": false,
+    "board": "careers.empresa-ejemplo.es",
+    "query": "Spain",
+    "defaultSector": "comercio_retail",
+    "maxPostings": 80,
+    "notes": "Plantilla lista para portales SAP SuccessFactors RMK."
+  },
+  {
+    "id": "ejemplo-viterbit-clinicas",
+    "company": "Red de Clínicas Ejemplo (Viterbit)",
+    "adapter": "viterbit",
+    "enabled": false,
+    "board": "ejemplo.viterbit.site",
+    "defaultSector": "sanidad_cuidados",
+    "maxPostings": 60,
+    "notes": "Plantilla lista para portales públicos de Viterbit."
+  }
+]

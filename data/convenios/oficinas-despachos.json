@@ -1,0 +1,50 @@
+{
+  "id": "convenio-oficinas-despachos-ref",
+  "name": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
+  "sector": "administracion_finanzas",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2023-17238",
+  "boeUrl": "https://www.boe.es/eli/es/res/2023/07/13/(2)",
+  "year": 2025,
+  "annualHours": 1765,
+  "paymentsPerYear": 14,
+  "notes": "Referencia mínima orientativa para puestos de oficina, administración, contabilidad y ADE en España (jornada completa, sin plus de transporte, idiomas ni mejoras voluntarias). Los convenios provinciales de Oficinas y Despachos pueden variar.",
+  "categories": [
+    {
+      "code": "OFI-AUX",
+      "name": "Auxiliar Administrativo/a / Recepcionista de oficina",
+      "group": "Grupo IV - Auxiliares",
+      "aliases": ["auxiliar administrativo", "auxiliar administrativa", "recepcionista oficina", "grabador de datos"],
+      "keywords": ["auxiliar administrativo", "administrativo", "archivo", "facturacion", "recepcion", "back office"],
+      "annualGrossMinEur": 17500,
+      "monthlyGrossMinEur": 1250
+    },
+    {
+      "code": "OFI-OFIC",
+      "name": "Oficial Administrativo/a / Técnico/a de Administración y Facturación",
+      "group": "Grupo III - Oficiales",
+      "aliases": ["oficial administrativo", "administrativo contable", "tecnico de administracion", "gestion documental"],
+      "keywords": ["oficial administrativo", "contable", "facturacion", "tesoreria", "erp", "sap", "nominas"],
+      "annualGrossMinEur": 20300,
+      "monthlyGrossMinEur": 1450
+    },
+    {
+      "code": "OFI-TEC",
+      "name": "Técnico/a Titulado/a ADE / Finanzas / RRHH / Asesor/a Fiscal-Laboral",
+      "group": "Grupo II - Técnicos Titulados",
+      "aliases": ["tecnico ade", "contable senior", "asesor laboral", "asesor fiscal", "tecnico rrhh", "controller junior"],
+      "keywords": ["ade", "finanzas", "auditoria", "fiscal", "laboral", "rrhh", "recursos humanos", "controller", "contabilidad"],
+      "annualGrossMinEur": 24500,
+      "monthlyGrossMinEur": 1750
+    },
+    {
+      "code": "OFI-RESP",
+      "name": "Jefe/a de Departamento / Responsable Financiero o de Administración",
+      "group": "Grupo I - Titulados Superiores y Mandos",
+      "aliases": ["responsable de administracion", "jefe administrativo", "responsable financiero", "manager finanzas"],
+      "keywords": ["responsable administracion", "jefe departamento", "director financiero", "cfo", "gerente administrativo"],
+      "annualGrossMinEur": 29400,
+      "monthlyGrossMinEur": 2100
+    }
+  ]
+}

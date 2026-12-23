@@ -1,0 +1,344 @@
+import type {
+  JobRequirements,
+  LanguageRequirement,
+  PublishedSalary
+} from "../domain/job-offer.js";
+import type {
+  ContractType,
+  NonTechRequirement,
+  Sector,
+  WorkSchedule,
+  WorkplaceMode
+} from "../domain/taxonomy.js";
+import { normalizeSpanishText } from "./text.js";
+
+const SECTOR_RULES: ReadonlyArray<{ sector: Sector; patterns: RegExp[] }> = [
+  {
+    sector: "educacion_formacion",
+    patterns: [
+      /\b(profesor|maestro|docente|educador|orientador escolar|pedagog|colegio|instituto|academia|escuela infantil|guarderia|formacion profesional|eso|bachillerato)\b/
+    ]
+  },
+  {
+    sector: "hosteleria_turismo",
+    patterns: [
+      /\b(camarero|cocinero|barista|bartender|ayudante de cocina|jefe de cocina|jefe de sala|maitre|restaurante|cafeteria|hotel|recepcionista de hotel|camarera de pisos|hosteleria|fregaplatos|pizzero)\b/
+    ]
+  },
+  {
+    sector: "comercio_retail",
+    patterns: [
+      /\b(cajero|reponedor|dependiente|vendedor de tienda|encargado de tienda|store manager|supermercado|hipermercado|retail|comercio|escaparatista|charcutero|carnicero|pescadero|frutero|panadero tienda)\b/
+    ]
+  },
+  {
+    sector: "logistica_transporte",
+    patterns: [
+      /\b(mozo de almacen|carretillero|repartidor|conductor|chofer|transportista|logistica|almacen|preparador de pedidos|picking|paqueteria|ultima milla|trafico y transporte)\b/
+    ]
+  },
+  {
+    sector: "administracion_finanzas",
+    patterns: [
+      /\b(administrativo|auxiliar administrativo|oficial administrativo|contable|contabilidad|ade|fiscal|asesor laboral|nominas|facturacion|tesoreria|auditor|controller|back office|secretariado|banca|gestor bancario)\b/
+    ]
+  },
+  {
+    sector: "sanidad_cuidados",
+    patterns: [
+      /\b(enfermero|medico|fisioterapeuta|farmaceutico|auxiliar de enfermeria|tcae|gerocultor|clinica|hospital|odontologo|psicologo|nutricionista|cuidados|residencia mayores)\b/
+    ]
+  },
+  {
+    sector: "industria_mantenimiento",
+    patterns: [
+      /\b(operario de fabrica|operario de produccion|mantenimiento industrial|electromecanico|mecanico|soldador|tornero|calderero|tecnico de mantenimiento|planta industrial|automocion)\b/
+    ]
+  },
+  {
+    sector: "atencion_cliente",
+    patterns: [
+      /\b(atencion al cliente|call center|teleoperador|contact center|soporte telefonico|recepcionista|gestor telefonico|customer service)\b/
+    ]
+  },
+  {
+    sector: "construccion_oficios",
+    patterns: [
+      /\b(albanil|electricista|fontanero|carpintero|pintor|jefe de obra|encargado de obra|ferralla|climatizacion|hvac|construccion|reformas)\b/
+    ]
+  },
+  {
+    sector: "tecnologia_digital",
+    patterns: [
+      /\b(desarrollador|programador|software engineer|devops|data scientist|analista de datos|soporte it|administrador de sistemas|ciberseguridad|frontend|backend|fullstack)\b/
+    ]
+  }
+];
+
+export function classifySector(
+  title: string,
+  description = "",
+  defaultSector?: Sector
+): Sector {
+  const normTitle = normalizeSpanishText(title);
+  for (const rule of SECTOR_RULES) {
+    if (rule.patterns.some((p) => p.test(normTitle))) {
+      return rule.sector;
+    }
+  }
+
+  const normDesc = normalizeSpanishText(description);
+  for (const rule of SECTOR_RULES) {
+    if (rule.patterns.some((p) => p.test(normDesc))) {
+      return rule.sector;
+    }
+  }
+
+  return defaultSector ?? "otros";
+}
+
+export function classifySchedule(text: string): {
+  schedule?: WorkSchedule;
+  weeklyHours?: number;
+} {
+  const norm = normalizeSpanishText(text);
+
+  let weeklyHours: number | undefined;
+  const hoursMatch = /\b(\d{1,2})\s*(?:h|hs|horas)\s*(?:\/\s*semana|semanales|a la semana)?\b/.exec(
+    norm
+  );
+  if (hoursMatch) {
+    const parsed = Number(hoursMatch[1]);
+    if (parsed >= 4 && parsed <= 45) {
+      weeklyHours = parsed;
+    }
+  }
+
+  let schedule: WorkSchedule | undefined;
+  if (/\b(fines de semana|fin de semana|sabados y domingos|weekend)\b/.test(norm)) {
+    schedule = "fines_de_semana";
+  } else if (/\b(turnos rotativos|a turnos|por turnos|turno de manana|turno de tarde|turno de noche|turno partido|rotativo)\b/.test(norm)) {
+    schedule = "turnos";
+  } else if (/\b(jornada intensiva|horario intensivo|intensiva de manana|intensiva de tarde)\b/.test(norm)) {
+    schedule = "intensiva";
+  } else if (/\b(jornada parcial|media jornada|tiempo parcial|part time)\b/.test(norm)) {
+    schedule = "parcial";
+  } else if (/\b(jornada completa|tiempo completo|full time|40 horas|40h)\b/.test(norm)) {
+    schedule = "completa";
+  } else if (weeklyHours !== undefined) {
+    schedule = weeklyHours < 35 ? "parcial" : "completa";
+  }
+
+  return { schedule, weeklyHours };
+}
+
+export function classifyContractType(text: string): ContractType | undefined {
+  const norm = normalizeSpanishText(text);
+  if (/\b(fijo discontinuo|fija discontinua)\b/.test(norm)) return "fijo_discontinuo";
+  if (/\b(sustitucion|interinidad|baja maternal|baja paternal|cubrir baja|excedencia)\b/.test(norm)) {
+    return "sustitucion";
+  }
+  if (/\b(practicas|beca|becario|formativo|contrato de formacion|internship)\b/.test(norm)) {
+    return "practicas";
+  }
+  if (/\b(indefinido|indefinida|contrato fijo|estable|permanent)\b/.test(norm)) {
+    return "indefinido";
+  }
+  if (/\b(temporal|duracion determinada|campana|refuerzo verano|refuerzo navidad|obra y servicio|ett)\b/.test(norm)) {
+    return "temporal";
+  }
+  return undefined;
+}
+
+export function classifyWorkplaceMode(text: string): WorkplaceMode {
+  const norm = normalizeSpanishText(text);
+  if (/\b(hibrido|hibrida|teletrabajo parcial|modalidad mixta|dias en oficina)\b/.test(norm)) {
+    return "hibrido";
+  }
+  if (/\b(100% remoto|teletrabajo total|trabajo en remoto|remote|desde casa)\b/.test(norm)) {
+    return "remoto";
+  }
+  return "presencial";
+}
+
+const REQUIREMENT_PATTERNS: ReadonlyArray<{ tag: NonTechRequirement; pattern: RegExp }> = [
+  { tag: "carnet_b", pattern: /\b(carnet b|permiso b|permiso de conducir b|carnet de conducir|licencia b)\b/ },
+  { tag: "carnet_c_ce", pattern: /\b(carnet c|carnet c\+e|permiso c|cap en vigor|tacografo|trailer)\b/ },
+  { tag: "carnet_carretillero", pattern: /\b(carnet de carretillero|carretilla elevadora|carretilla frontal|retractil|transpaleta electrica)\b/ },
+  { tag: "vehiculo_propio", pattern: /\b(vehiculo propio|coche propio|moto propia|disponer de vehiculo)\b/ },
+  { tag: "manipulador_alimentos", pattern: /\b(manipulador de alimentos|manipulacion de alimentos|carnet de manipulador|appcc)\b/ },
+  { tag: "master_profesorado", pattern: /\b(master de profesorado|master del profesorado|master en formacion del profesorado|cap docente|habilitacion docente)\b/ },
+  { tag: "certificado_delitos_sexuales", pattern: /\b(certificado de delitos sexuales|delitos de naturaleza sexual|certificado negativo de delitos)\b/ },
+  { tag: "disponibilidad_inmediata", pattern: /\b(incorporacion inmediata|disponibilidad inmediata)\b/ },
+  { tag: "disponibilidad_turnos", pattern: /\b(disponibilidad para turnos|disponibilidad horaria|turnos rotativos|fines de semana y festivos)\b/ },
+  { tag: "tpv_caja", pattern: /\b(manejo de tpv|tpv|arqueo de caja|cobro en caja|manejo de caja)\b/ },
+  { tag: "prl_basico", pattern: /\b(prl|prevencion de riesgos laborales|curso 60 horas|curso 20 horas)\b/ },
+  { tag: "colegiacion_sanitaria", pattern: /\b(colegiacion|colegiado|numero de colegiado)\b/ },
+  { tag: "tpc_construccion", pattern: /\b(tpc|tarjeta profesional de la construccion)\b/ }
+];
+
+const LANGUAGE_PATTERNS: ReadonlyArray<{ language: string; pattern: RegExp }> = [
+  { language: "inglés", pattern: /\bingles\b/ },
+  { language: "francés", pattern: /\bfrances\b/ },
+  { language: "alemán", pattern: /\baleman\b/ },
+  { language: "italiano", pattern: /\bitaliano\b/ },
+  { language: "portugués", pattern: /\bportugues\b/ },
+  { language: "catalán", pattern: /\bcatalan\b/ },
+  { language: "euskera", pattern: /\beuskera\b/ },
+  { language: "gallego", pattern: /\bgallego\b/ },
+  { language: "valenciano", pattern: /\bvalenciano\b/ }
+];
+
+export function extractRequirements(text: string): JobRequirements {
+  const norm = normalizeSpanishText(text);
+  const tags = new Set<NonTechRequirement>();
+
+  for (const { tag, pattern } of REQUIREMENT_PATTERNS) {
+    if (pattern.test(norm)) {
+      tags.add(tag);
+    }
+  }
+
+  const languages: LanguageRequirement[] = [];
+  for (const { language, pattern } of LANGUAGE_PATTERNS) {
+    if (pattern.test(norm)) {
+      const levelRegex = new RegExp(
+        `${pattern.source}[^.;,\\n]{0,25}\\b(a1|a2|b1|b2|c1|c2|nativo|bilingue|alto|medio)\\b`
+      );
+      const match = levelRegex.exec(norm);
+      let level: LanguageRequirement["level"];
+      const rawLevel = match?.[1]?.toUpperCase();
+      if (rawLevel === "A1" || rawLevel === "A2" || rawLevel === "B1" || rawLevel === "B2" || rawLevel === "C1" || rawLevel === "C2") {
+        level = rawLevel;
+      } else if (rawLevel === "NATIVO" || rawLevel === "BILINGUE") {
+        level = "nativo";
+      } else if (rawLevel === "ALTO") {
+        level = "C1";
+      } else if (rawLevel === "MEDIO") {
+        level = "B1";
+      } else {
+        level = "valorado";
+      }
+      languages.push({ language, level });
+    }
+  }
+
+  if (languages.length > 0) {
+    tags.add("idiomas");
+  }
+
+  let minExperienceYears: number | undefined;
+  const expMatch =
+    /\b(?:minimo\s+)?(\d{1,2})\s*(?:\+|a\s+\d{1,2})?\s*anos?\s+de\s+experiencia\b|\bexperiencia\s+(?:minima\s+)?(?:de\s+)?(\d{1,2})\s*anos?\b/.exec(
+      norm
+    );
+  if (expMatch) {
+    const num = Number(expMatch[1] ?? expMatch[2]);
+    if (Number.isFinite(num) && num >= 0 && num <= 25) {
+      minExperienceYears = num;
+    }
+  } else if (/\bsin experiencia\b|\bno se requiere experiencia\b/.test(norm)) {
+    minExperienceYears = 0;
+  }
+
+  let educationLevel: string | undefined;
+  if (/\b(grado en ade|licenciatura en ade|administracion y direccion de empresas)\b/.test(norm)) {
+    educationLevel = "Grado en ADE / Economía";
+  } else if (/\b(master de profesorado|master del profesorado|master en formacion del profesorado)\b/.test(norm)) {
+    educationLevel = "Grado + Máster de Profesorado";
+  } else if (/\b(grado en educacion infantil|grado en educacion primaria|magisterio)\b/.test(norm)) {
+    educationLevel = "Grado en Magisterio / Educación";
+  } else if (/\b(grado en enfermeria|due)\b/.test(norm)) {
+    educationLevel = "Grado en Enfermería";
+  } else if (/\b(grado superior|cfgs|fp superior)\b/.test(norm)) {
+    educationLevel = "FP Grado Superior";
+  } else if (/\b(grado medio|cfgm|fp medio)\b/.test(norm)) {
+    educationLevel = "FP Grado Medio";
+  } else if (/\b(grado universitario|titulacion universitaria|licenciatura)\b/.test(norm)) {
+    educationLevel = "Grado Universitario";
+  } else if (/\b(bachillerato)\b/.test(norm)) {
+    educationLevel = "Bachillerato";
+  } else if (/\b(eso|educacion secundaria obligatoria)\b/.test(norm)) {
+    educationLevel = "ESO";
+  }
+
+  return {
+    tags: [...tags],
+    languages,
+    minExperienceYears,
+    educationLevel,
+    summary: []
+  };
+}
+
+function parseSpanishNumber(raw: string): number | undefined {
+  const cleaned = raw.trim().toLowerCase();
+  if (cleaned.endsWith("k")) {
+    const base = Number(cleaned.slice(0, -1).replace(",", "."));
+    return Number.isFinite(base) ? Math.round(base * 1000) : undefined;
+  }
+  // Formato español: "24.000" o "24.000,50"
+  const normalized = cleaned.replace(/\.(?=\d{3}\b)/g, "").replace(",", ".");
+  const value = Number(normalized);
+  return Number.isFinite(value) ? value : undefined;
+}
+
+export function extractPublishedSalary(text: string): PublishedSalary | undefined {
+  if (!text) return undefined;
+
+  // Rango anual: "24.000 € - 28.000 € bruto/año" o "22k - 26k"
+  const annualRange =
+    /(\d{2}(?:\.\d{3}|k))\s*(?:€|eur)?\s*(?:-|a|–|—)\s*(\d{2}(?:\.\d{3}|k))\s*(?:€|eur)?(?:\s*(?:bruto[s]?|anual(?:es)?|\/\s*ano|\/\s*año))?/i.exec(
+      text
+    );
+  if (annualRange) {
+    const min = parseSpanishNumber(annualRange[1]!);
+    const max = parseSpanishNumber(annualRange[2]!);
+    if (min && max && min >= 10000 && max >= min && max <= 250000) {
+      return {
+        minAnnualGrossEur: Math.round(min),
+        maxAnnualGrossEur: Math.round(max),
+        currency: "EUR",
+        period: "anual",
+        rawText: annualRange[0].trim()
+      };
+    }
+  }
+
+  // Salario anual único: "25.000 € brutos anuales"
+  const annualSingle =
+    /(\d{2}(?:\.\d{3}|k))\s*(?:€|eur)\s*(?:bruto[s]?\s*)?(?:anual(?:es)?|\/\s*ano|\/\s*año|al\s+ano|al\s+año)/i.exec(
+      text
+    );
+  if (annualSingle) {
+    const amount = parseSpanishNumber(annualSingle[1]!);
+    if (amount && amount >= 10000 && amount <= 250000) {
+      return {
+        minAnnualGrossEur: Math.round(amount),
+        maxAnnualGrossEur: Math.round(amount),
+        currency: "EUR",
+        period: "anual",
+        rawText: annualSingle[0].trim()
+      };
+    }
+  }
+
+  // Salario mensual: "1.450 €/mes" (anualizado x12 como cota conservadora)
+  const monthly =
+    /(\d{1,2}\.\d{3}|\d{3,4})\s*(?:€|eur)\s*(?:bruto[s]?\s*)?(?:\/\s*mes|mensual(?:es)?|al\s+mes)/i.exec(
+      text
+    );
+  if (monthly) {
+    const amount = parseSpanishNumber(monthly[1]!);
+    if (amount && amount >= 500 && amount <= 15000) {
+      return {
+        minAnnualGrossEur: Math.round(amount * 12),
+        currency: "EUR",
+        period: "mensual",
+        rawText: monthly[0].trim()
+      };
+    }
+  }
+
+  return undefined;
+}

@@ -1,0 +1,59 @@
+{
+  "id": "convenio-hosteleria-aleh",
+  "name": "Acuerdo Laboral de Ámbito Estatal para el Sector de Hostelería (ALEH VI - Referencia Mínima)",
+  "sector": "hosteleria_turismo",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2023-6344",
+  "boeUrl": "https://www.boe.es/eli/es/res/2023/02/28/(3)",
+  "year": 2025,
+  "annualHours": 1790,
+  "paymentsPerYear": 14,
+  "notes": "Tabla de referencia mínima orientativa basada en categorías ALEH VI y suelo SMI vigente (jornada completa, sin pluses de nocturnidad, manutención ni mejoras provinciales como Madrid, Baleares o Cataluña).",
+  "categories": [
+    {
+      "code": "HOST-AYUD",
+      "name": "Ayudante (Ayudante de camarero/a, Ayudante de cocina, Fregaplatos)",
+      "group": "Área Funcional Segunda/Tercera",
+      "aliases": ["ayudante de cocina", "ayudante de camarero", "office", "fregaplatos", "camarera de pisos", "pinche"],
+      "keywords": ["ayudante cocina", "ayudante camarero", "pinche", "office", "fregaplatos", "pisos", "limpieza hotel"],
+      "annualGrossMinEur": 16800,
+      "monthlyGrossMinEur": 1200
+    },
+    {
+      "code": "HOST-CAM",
+      "name": "Camarero/a / Barista / Personal de sala y barra",
+      "group": "Área Funcional Tercera",
+      "aliases": ["camarero", "camarera", "barista", "bartender", "personal de barra", "sala"],
+      "keywords": ["camarero", "barra", "sala", "restaurante", "cafeteria", "barista", "terraza", "bandeja"],
+      "annualGrossMinEur": 18200,
+      "monthlyGrossMinEur": 1300
+    },
+    {
+      "code": "HOST-COC",
+      "name": "Cocinero/a / Repostero/a",
+      "group": "Área Funcional Segunda",
+      "aliases": ["cocinero", "cocinera", "jefe de partida", "repostero", "pizzero", "sushiman"],
+      "keywords": ["cocinero", "cocina", "partida", "menu", "fogones", "reposteria", "pizzero"],
+      "annualGrossMinEur": 19600,
+      "monthlyGrossMinEur": 1400
+    },
+    {
+      "code": "HOST-REC",
+      "name": "Recepcionista de hotel / Alojamiento",
+      "group": "Área Funcional Primera",
+      "aliases": ["recepcionista hotel", "recepcionista", "conserje hotel", "night auditor"],
+      "keywords": ["recepcion", "hotel", "alojamiento", "check in", "reservas", "turismo"],
+      "annualGrossMinEur": 19180,
+      "monthlyGrossMinEur": 1370
+    },
+    {
+      "code": "HOST-JEFE",
+      "name": "Jefe/a de cocina / Jefe/a de sala / Maître",
+      "group": "Mandos Intermedios",
+      "aliases": ["jefe de cocina", "chef", "jefe de sala", "maitre", "encargado restaurante"],
+      "keywords": ["jefe cocina", "chef", "maitre", "jefe sala", "encargado restaurante", "responsable local"],
+      "annualGrossMinEur": 23800,
+      "monthlyGrossMinEur": 1700
+    }
+  ]
+}

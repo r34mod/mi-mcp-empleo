@@ -1,0 +1,50 @@
+{
+  "id": "convenio-comercio-grandes-almacenes",
+  "name": "Convenio Colectivo del Sector de Grandes Almacenes (Referencia Comercio/Retail)",
+  "sector": "comercio_retail",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2023-13704",
+  "boeUrl": "https://www.boe.es/eli/es/res/2023/05/29/(3)",
+  "year": 2025,
+  "annualHours": 1770,
+  "paymentsPerYear": 16,
+  "notes": "Referencia salarial mínima base estatal de comercio y grandes almacenes (jornada completa, sin pluses de domingos/festivos, nocturnidad ni comisiones). Los convenios provinciales de comercio pueden establecer cuantías superiores.",
+  "categories": [
+    {
+      "code": "COM-BASE",
+      "name": "Personal Base (Cajero/a, Reponedor/a, Auxiliar de tienda)",
+      "group": "Grupo Base",
+      "aliases": ["cajero", "cajera", "reponedor", "reponedora", "auxiliar de caja", "auxiliar de tienda"],
+      "keywords": ["caja", "cajero", "reponedor", "reposicion", "supermercado", "hipermercado", "tpv"],
+      "annualGrossMinEur": 17120,
+      "monthlyGrossMinEur": 1070
+    },
+    {
+      "code": "COM-PROF",
+      "name": "Profesional (Dependiente/a, Vendedor/a, Mozo/a especialista)",
+      "group": "Grupo Profesional",
+      "aliases": ["dependiente", "dependienta", "vendedor", "vendedora", "asesor comercial tienda", "mozo almacen tienda"],
+      "keywords": ["dependiente", "vendedor", "tienda", "retail", "atencion al cliente", "escaparate", "moda"],
+      "annualGrossMinEur": 18240,
+      "monthlyGrossMinEur": 1140
+    },
+    {
+      "code": "COM-COORD",
+      "name": "Coordinador/a (Jefe/a de sección, Segundo/a encargado/a)",
+      "group": "Grupo Coordinadores",
+      "aliases": ["segundo encargado", "jefe de seccion", "responsable de turno", "coordinador tienda"],
+      "keywords": ["seccion", "segundo encargado", "coordinador", "supervisor tienda", "visual merchandiser"],
+      "annualGrossMinEur": 19840,
+      "monthlyGrossMinEur": 1240
+    },
+    {
+      "code": "COM-MANDO",
+      "name": "Técnico/a y Mando (Encargado/a de tienda, Store Manager)",
+      "group": "Grupo Técnicos",
+      "aliases": ["encargado de tienda", "store manager", "jefe de tienda", "responsable de tienda"],
+      "keywords": ["encargado", "store manager", "responsable tienda", "jefe tienda", "gerente tienda"],
+      "annualGrossMinEur": 22400,
+      "monthlyGrossMinEur": 1400
+    }
+  ]
+}

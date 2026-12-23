@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T22:00:54.886Z",
+  "totalOffers": 14,
+  "sourcesSummary": [
+    {
+      "sourceId": "muestra-espana-generalista",
+      "adapter": "generic-feed",
+      "status": "ok",
+      "offerCount": 14
+    }
+  ],
+  "offers": [
+    {
+      "id": "generic-feed:muestra-espana-generalista:atc-coruna-014",
+      "fingerprint": "6a0f3441e9fe202a",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "atc-coruna-014"
+      },
+      "title": "Agente de Atención al Cliente Telefónica (Bilingüe Portugués)",
+      "company": "Servicios Contact Center Atlántico",
+      "sector": "atencion_cliente",
+      "location": {
+        "postalCode": "15001",
+        "municipality": "A Coruña",
+        "province": "A Coruña",
+        "provinceCode": "15",
+        "autonomousCommunity": "Galicia",
+        "coordinates": {
+          "lat": 43.3623,
+          "lon": -8.4115
+        },
+        "rawText": "A Coruña, 15001 Agente de Atención al Cliente Telefónica (Bilingüe Portugués)"
+      },
+      "workplaceMode": "hibrido",
+      "schedule": "turnos",
+      "weeklyHours": 30,
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "portugués",
+            "level": "C1"
+          },
+          {
+            "language": "gallego",
+            "level": "valorado"
+          }
+        ],
+        "summary": []
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://ccatlantico.example.es/ofertas/atc-coruna-014"
+      },
+      "descriptionSnippet": "Se precisan teleoperadores/as de atención al cliente para soporte de incidencias. Modalidad híbrida tras periodo de formación en A Coruña. Jornada parcial de 30 horas semanales (turno de tarde). Contrato indefinido. Imprescindible portugués C1 y gallego valorado.",
+      "keywords": [
+        "agente",
+        "atencion",
+        "cliente",
+        "telefonica",
+        "bilingue",
+        "portugues",
+        "servicios",
+        "contact",
+        "center",
+        "atlantico",
+        "coruna",
+        "atencion_cliente",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-23T09:15:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:ade-madrid-009",
+      "fingerprint": "1317df0f4975f5e9",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "ade-madrid-009"
+      },
+      "title": "Técnico/a ADE - Contabilidad y Fiscalidad",
+      "company": "Consultores Financieros Castellana",
+      "sector": "administracion_finanzas",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, 28001 Técnico/a ADE - Contabilidad y Fiscalidad"
+      },
+      "workplaceMode": "hibrido",
+      "schedule": "completa",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "B2"
+          }
+        ],
+        "minExperienceYears": 2,
+        "summary": []
+      },
+      "publishedSalary": {
+        "minAnnualGrossEur": 26000,
+        "maxAnnualGrossEur": 30000,
+        "currency": "EUR",
+        "period": "anual",
+        "rawText": "26.000 € - 30.000 € bruto"
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-oficinas-despachos-ref",
+        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
+        "boeReference": "BOE-A-2023-17238",
+        "categoryCode": "OFI-TEC",
+        "categoryName": "Técnico/a Titulado/a ADE / Finanzas / RRHH / Asesor/a Fiscal-Laboral",
+        "annualGrossMinEur": 24500,
+        "monthlyGrossMinEur": 1750,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://castellanaconsultores.example.es/jobs/ade-madrid-009"
+      },
+      "descriptionSnippet": "Buscamos graduado/a en ADE o Economía con 2 años de experiencia en contabilidad, impuestos y cierres mensuales en ERP. Modalidad híbrida (2 días en oficina, 3 teletrabajo), contrato indefinido, jornada completa. Inglés B2 valorado. Banda salarial 26.000 € - 30.000 € bruto/año.",
+      "keywords": [
+        "tecnico",
+        "ade",
+        "contabilidad",
+        "fiscalidad",
+        "consultores",
+        "financieros",
+        "castellana",
+        "madrid",
+        "administracion_finanzas",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-23T08:00:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:edu-bilbao-010",
+      "fingerprint": "2d59c1ed16842072",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "edu-bilbao-010"
+      },
+      "title": "Profesor/a de Matemáticas ESO y Bachillerato",
+      "company": "Colegio Concertado Begoña",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "48001",
+        "municipality": "Bilbao",
+        "province": "Bizkaia",
+        "provinceCode": "48",
+        "autonomousCommunity": "País Vasco",
+        "coordinates": {
+          "lat": 43.263,
+          "lon": -2.935
+        },
+        "rawText": "Bilbao, Bizkaia Profesor/a de Matemáticas ESO y Bachillerato"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "sustitucion",
+      "requirements": {
+        "tags": [
+          "master_profesorado",
+          "certificado_delitos_sexuales",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "euskera",
+            "level": "C1"
+          }
+        ],
+        "educationLevel": "Grado + Máster de Profesorado",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "email_directo",
+        "email": "direccion@colegiobegona.example.es",
+        "instructions": "Remitir CV y copia del Máster de Profesorado por correo electrónico."
+      },
+      "descriptionSnippet": "Centro educativo concertado en Bilbao selecciona profesor/a de Matemáticas para sustitución de baja maternal durante el segundo y tercer trimestre. Jornada completa intensiva. Imprescindible Máster del Profesorado (o CAP docente), certificado de delitos sexuales negativo y euskera C1. Retribución según VII Convenio de Enseñanza Concertada.",
+      "keywords": [
+        "profesor",
+        "matematicas",
+        "eso",
+        "bachillerato",
+        "colegio",
+        "concertado",
+        "begona",
+        "bilbao",
+        "bizkaia",
+        "educacion_formacion",
+        "master_profesorado",
+        "certificado_delitos_sexuales",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-22T17:10:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:rep-leganes-004",
+      "fingerprint": "d755021435d77bbe",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "rep-leganes-004"
+      },
+      "title": "Repartidor/a de Paquetería Última Milla",
+      "company": "Envíos Rápidos Madrid S.L.",
+      "sector": "logistica_transporte",
+      "location": {
+        "postalCode": "28911",
+        "municipality": "Leganés",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.3272,
+          "lon": -3.7635
+        },
+        "rawText": "Leganés, Madrid Repartidor/a de Paquetería Última Milla"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "temporal",
+      "requirements": {
+        "tags": [
+          "carnet_b",
+          "disponibilidad_inmediata"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "publishedSalary": {
+        "minAnnualGrossEur": 18000,
+        "currency": "EUR",
+        "period": "mensual",
+        "rawText": "1.500 €/mes"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://portal.enviosrapidos.example.es/oferta/rep-leganes-004"
+      },
+      "descriptionSnippet": "Se busca repartidor/a con furgoneta de empresa para rutas en zona sur de Madrid. Jornada completa de lunes a viernes, contrato temporal de 6 meses prorrogable. Imprescindible carnet B con al menos 2 años de antigüedad y disponibilidad inmediata. 1.500 €/mes brutos.",
+      "keywords": [
+        "repartidor",
+        "paqueteria",
+        "ultima",
+        "milla",
+        "envios",
+        "rapidos",
+        "madrid",
+        "s.l.",
+        "leganes",
+        "logistica_transporte",
+        "carnet_b",
+        "disponibilidad_inmediata"
+      ],
+      "publishedAt": "2026-12-22T14:00:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:ade-sevilla-008",
+      "fingerprint": "2b27d1b2f280925c",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "ade-sevilla-008"
+      },
+      "title": "Auxiliar Administrativo/a de Facturación",
+      "company": "Asesoría Integral Guadalquivir",
+      "sector": "administracion_finanzas",
+      "location": {
+        "postalCode": "41001",
+        "municipality": "Sevilla",
+        "province": "Sevilla",
+        "provinceCode": "41",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 37.3891,
+          "lon": -5.9845
+        },
+        "rawText": "Sevilla, 41001 Auxiliar Administrativo/a de Facturación"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "intensiva",
+      "weeklyHours": 35,
+      "contractType": "temporal",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "FP Grado Superior",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-oficinas-despachos-ref",
+        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
+        "boeReference": "BOE-A-2023-17238",
+        "categoryCode": "OFI-AUX",
+        "categoryName": "Auxiliar Administrativo/a / Recepcionista de oficina",
+        "annualGrossMinEur": 17500,
+        "monthlyGrossMinEur": 1250,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://asesoriaguadalquivir.example.es/empleo/ade-sevilla-008"
+      },
+      "descriptionSnippet": "Despacho profesional en Sevilla precisa auxiliar administrativo/a para archivo, facturación y atención telefónica a clientes. Jornada intensiva de mañana (35 horas semanales), contrato temporal de 6 meses. Formación FP Grado Medio o Grado Superior en Administración y Finanzas.",
+      "keywords": [
+        "auxiliar",
+        "administrativo",
+        "facturacion",
+        "asesoria",
+        "integral",
+        "guadalquivir",
+        "sevilla",
+        "administracion_finanzas"
+      ],
+      "publishedAt": "2026-12-22T09:30:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:log-illescas-003",
+      "fingerprint": "06e0b3f21ba029a4",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "log-illescas-003"
+      },
+      "title": "Mozo/a de Almacén y Carretillero/a",
+      "company": "Logística Ibérica del Centro",
+      "sector": "logistica_transporte",
+      "location": {
+        "postalCode": "45200",
+        "municipality": "Illescas",
+        "province": "Toledo",
+        "provinceCode": "45",
+        "autonomousCommunity": "Castilla-La Mancha",
+        "coordinates": {
+          "lat": 40.1235,
+          "lon": -3.8485
+        },
+        "rawText": "Illescas, Toledo Mozo/a de Almacén y Carretillero/a"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "weeklyHours": 40,
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "carnet_b",
+          "carnet_carretillero",
+          "vehiculo_propio",
+          "disponibilidad_turnos"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "publishedSalary": {
+        "minAnnualGrossEur": 21000,
+        "maxAnnualGrossEur": 23000,
+        "currency": "EUR",
+        "period": "anual",
+        "rawText": "21.000 € - 23.000 € bruto"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://logisticaiberica.example.es/jobs/log-illescas-003"
+      },
+      "descriptionSnippet": "Plataforma logística en Illescas precisa carretillero/a para preparación de pedidos y carga/descarga. Contrato indefinido a jornada completa (40h) en turnos rotativos de mañana y tarde. Imprescindible carnet de carretillero en vigor, permiso de conducir B y vehículo propio para acceder al polígono. Salario 21.000 € - 23.000 € bruto/año.",
+      "keywords": [
+        "mozo",
+        "almacen",
+        "carretillero",
+        "logistica",
+        "iberica",
+        "del",
+        "centro",
+        "illescas",
+        "toledo",
+        "logistica_transporte",
+        "carnet_b",
+        "carnet_carretillero",
+        "vehiculo_propio",
+        "disponibilidad_turnos"
+      ],
+      "publishedAt": "2026-12-22T08:15:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:san-alicante-012",
+      "fingerprint": "fbb7ee6fe67b6229",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "san-alicante-012"
+      },
+      "title": "Enfermero/a de Planta y Consultas Externas",
+      "company": "Clínica Levante Salud",
+      "sector": "sanidad_cuidados",
+      "location": {
+        "postalCode": "03001",
+        "municipality": "Alicante",
+        "province": "Alicante",
+        "provinceCode": "03",
+        "autonomousCommunity": "Comunidad Valenciana",
+        "coordinates": {
+          "lat": 38.3452,
+          "lon": -0.481
+        },
+        "rawText": "Alicante, 03001 Enfermero/a de Planta y Consultas Externas"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "disponibilidad_turnos",
+          "colegiacion_sanitaria"
+        ],
+        "languages": [],
+        "educationLevel": "Grado en Enfermería",
+        "summary": []
+      },
+      "publishedSalary": {
+        "minAnnualGrossEur": 27000,
+        "maxAnnualGrossEur": 31000,
+        "currency": "EUR",
+        "period": "anual",
+        "rawText": "27.000 € - 31.000 € brutos"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://levantesalud.example.es/empleo/san-alicante-012"
+      },
+      "descriptionSnippet": "Clínica privada en Alicante incorpora enfermero/a para planta y consultas. Contrato indefinido a turnos rotativos (jornada completa). Imprescindible Grado en Enfermería y colegiación sanitaria en vigor. 27.000 € - 31.000 € brutos anuales.",
+      "keywords": [
+        "enfermero",
+        "planta",
+        "consultas",
+        "externas",
+        "clinica",
+        "levante",
+        "salud",
+        "alicante",
+        "sanidad_cuidados",
+        "disponibilidad_turnos",
+        "colegiacion_sanitaria"
+      ],
+      "publishedAt": "2026-12-21T13:00:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:moda-bcn-002",
+      "fingerprint": "4c006ca125e490da",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "moda-bcn-002"
+      },
+      "title": "Dependiente/a de Tienda de Moda (Fines de Semana)",
+      "company": "Textil Mediterráneo Retail",
+      "sector": "comercio_retail",
+      "location": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Barcelona, 08001 Dependiente/a de Tienda de Moda (Fines de Semana)"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "fines_de_semana",
+      "weeklyHours": 20,
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "tpv_caja",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "C1"
+          },
+          {
+            "language": "catalán",
+            "level": "C1"
+          }
+        ],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-comercio-grandes-almacenes",
+        "conventionName": "Convenio Colectivo del Sector de Grandes Almacenes (Referencia Comercio/Retail)",
+        "boeReference": "BOE-A-2023-13704",
+        "categoryCode": "COM-PROF",
+        "categoryName": "Profesional (Dependiente/a, Vendedor/a, Mozo/a especialista)",
+        "annualGrossMinEur": 18240,
+        "monthlyGrossMinEur": 1140,
+        "paymentsPerYear": 16,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.textilmediterraneo.example.es/ofertas/moda-bcn-002"
+      },
+      "descriptionSnippet": "Incorporamos dependiente/a para boutique en el centro de Barcelona. Jornada de fines de semana (20 horas semanales, sábados y domingos). Contrato temporal con posibilidad de paso a indefinido. Valorable experiencia en atención al cliente, manejo de TPV, inglés B1 y catalán alto.",
+      "keywords": [
+        "dependiente",
+        "tienda",
+        "moda",
+        "fines",
+        "semana",
+        "textil",
+        "mediterraneo",
+        "retail",
+        "barcelona",
+        "comercio_retail",
+        "tpv_caja",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-21T11:30:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:host-valencia-006",
+      "fingerprint": "141719196d256de0",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "host-valencia-006"
+      },
+      "title": "Cocinero/a de Menú y Carta",
+      "company": "Arrocerías del Turia S.L.",
+      "sector": "hosteleria_turismo",
+      "location": {
+        "postalCode": "46001",
+        "municipality": "Valencia",
+        "province": "Valencia",
+        "provinceCode": "46",
+        "autonomousCommunity": "Comunidad Valenciana",
+        "coordinates": {
+          "lat": 39.4699,
+          "lon": -0.3763
+        },
+        "rawText": "Valencia, 46001 Cocinero/a de Menú y Carta"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "manipulador_alimentos"
+        ],
+        "languages": [],
+        "minExperienceYears": 2,
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-hosteleria-aleh",
+        "conventionName": "Acuerdo Laboral de Ámbito Estatal para el Sector de Hostelería (ALEH VI - Referencia Mínima)",
+        "boeReference": "BOE-A-2023-6344",
+        "categoryCode": "HOST-COC",
+        "categoryName": "Cocinero/a / Repostero/a",
+        "annualGrossMinEur": 19600,
+        "monthlyGrossMinEur": 1400,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "email_directo",
+        "email": "seleccion@arroceriasturia.example.es",
+        "instructions": "Enviar CV actualizado indicando en el asunto 'Cocinero Valencia'."
+      },
+      "descriptionSnippet": "Buscamos cocinero/a con 2 años de experiencia en cocina mediterránea para partida de calientes. Contrato indefinido a jornada completa a turnos. Obligatorio certificado de manipulador de alimentos y formación APPCC.",
+      "keywords": [
+        "cocinero",
+        "menu",
+        "carta",
+        "arrocerias",
+        "del",
+        "turia",
+        "s.l.",
+        "valencia",
+        "hosteleria_turismo",
+        "manipulador_alimentos"
+      ],
+      "publishedAt": "2026-12-21T10:00:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:edu-zaragoza-011",
+      "fingerprint": "e32c7e08f4e7f9ac",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "edu-zaragoza-011"
+      },
+      "title": "Maestro/a de Educación Infantil (Bilingüe Inglés)",
+      "company": "Escuela Infantil y Colegio Ebro",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "50001",
+        "municipality": "Zaragoza",
+        "province": "Zaragoza",
+        "provinceCode": "50",
+        "autonomousCommunity": "Aragón",
+        "coordinates": {
+          "lat": 41.6488,
+          "lon": -0.8891
+        },
+        "rawText": "Zaragoza, 50001 Maestro/a de Educación Infantil (Bilingüe Inglés)"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "certificado_delitos_sexuales",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "C1"
+          }
+        ],
+        "educationLevel": "Grado en Magisterio / Educación",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-INF-PRI",
+        "categoryName": "Maestro/a de Educación Infantil y Primaria",
+        "annualGrossMinEur": 25900,
+        "monthlyGrossMinEur": 1850,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://bolsa.colegioebro.example.es/vacantes/edu-zaragoza-011"
+      },
+      "descriptionSnippet": "Vacante estable para maestro/a de Educación Infantil en Zaragoza. Contrato indefinido a jornada completa. Requisitos: Grado en Educación Infantil, inglés C1 acreditado y certificado de delitos sexuales.",
+      "keywords": [
+        "maestro",
+        "educacion",
+        "infantil",
+        "bilingue",
+        "ingles",
+        "escuela",
+        "colegio",
+        "ebro",
+        "zaragoza",
+        "educacion_formacion",
+        "certificado_delitos_sexuales",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-20T15:20:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:super-getafe-001",
+      "fingerprint": "1973137c14550a47",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "super-getafe-001"
+      },
+      "title": "Cajero/a - Reponedor/a de Supermercado",
+      "company": "Supermercados Meseta Sur S.A.",
+      "sector": "comercio_retail",
+      "location": {
+        "postalCode": "28901",
+        "municipality": "Getafe",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.3083,
+          "lon": -3.7327
+        },
+        "rawText": "Getafe, Madrid Cajero/a - Reponedor/a de Supermercado"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "weeklyHours": 40,
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "manipulador_alimentos",
+          "disponibilidad_inmediata",
+          "disponibilidad_turnos",
+          "tpv_caja"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-comercio-grandes-almacenes",
+        "conventionName": "Convenio Colectivo del Sector de Grandes Almacenes (Referencia Comercio/Retail)",
+        "boeReference": "BOE-A-2023-13704",
+        "categoryCode": "COM-BASE",
+        "categoryName": "Personal Base (Cajero/a, Reponedor/a, Auxiliar de tienda)",
+        "annualGrossMinEur": 17120,
+        "monthlyGrossMinEur": 1070,
+        "paymentsPerYear": 16,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.supermercadosmesetasur.example.es/ofertas/super-getafe-001"
+      },
+      "descriptionSnippet": "Buscamos personal para caja y reposición en tienda de alimentación en Getafe. Contrato indefinido a turnos rotativos (40 horas semanales). Se requiere carnet de manipulador de alimentos, experiencia en manejo de TPV y disponibilidad para turnos. Incorporación inmediata. Salario según convenio de comercio.",
+      "keywords": [
+        "cajero",
+        "reponedor",
+        "supermercado",
+        "supermercados",
+        "meseta",
+        "sur",
+        "s.a.",
+        "getafe",
+        "madrid",
+        "comercio_retail",
+        "manipulador_alimentos",
+        "disponibilidad_inmediata",
+        "disponibilidad_turnos",
+        "tpv_caja"
+      ],
+      "publishedAt": "2026-12-20T09:00:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:ind-vitoria-013",
+      "fingerprint": "d43d618afff94c75",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "ind-vitoria-013"
+      },
+      "title": "Técnico/a de Mantenimiento Industrial Electromecánico",
+      "company": "Industrias Alavesas de Precisión",
+      "sector": "industria_mantenimiento",
+      "location": {
+        "postalCode": "01001",
+        "municipality": "Vitoria-Gasteiz",
+        "province": "Álava",
+        "provinceCode": "01",
+        "autonomousCommunity": "País Vasco",
+        "coordinates": {
+          "lat": 42.8467,
+          "lon": -2.6716
+        },
+        "rawText": "Vitoria-Gasteiz, Álava Técnico/a de Mantenimiento Industrial Electromecánico"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "carnet_b",
+          "vehiculo_propio",
+          "prl_basico"
+        ],
+        "languages": [],
+        "educationLevel": "FP Grado Superior",
+        "summary": []
+      },
+      "publishedSalary": {
+        "minAnnualGrossEur": 28000,
+        "maxAnnualGrossEur": 32000,
+        "currency": "EUR",
+        "period": "anual",
+        "rawText": "28.000 € - 32.000 € bruto"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://industriasalavesas.example.es/jobs/ind-vitoria-013"
+      },
+      "descriptionSnippet": "Planta industrial en Vitoria-Gasteiz busca electromecánico/a para mantenimiento preventivo y correctivo. Contrato indefinido, jornada completa a turnos. Requisitos: FP Grado Superior en Mecatrónica, carnet B, vehículo propio y curso PRL básico 60 horas. Salario 28.000 € - 32.000 € bruto/año.",
+      "keywords": [
+        "tecnico",
+        "mantenimiento",
+        "industrial",
+        "electromecanico",
+        "industrias",
+        "alavesas",
+        "precision",
+        "vitoria-gasteiz",
+        "alava",
+        "industria_mantenimiento",
+        "carnet_b",
+        "vehiculo_propio",
+        "prl_basico"
+      ],
+      "publishedAt": "2026-12-20T07:45:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:host-malaga-005",
+      "fingerprint": "d5693389b795b570",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "host-malaga-005"
+      },
+      "title": "Camarero/a de Sala y Barra",
+      "company": "Grupo Restauración Costa del Sol",
+      "sector": "hosteleria_turismo",
+      "location": {
+        "postalCode": "29001",
+        "municipality": "Málaga",
+        "province": "Málaga",
+        "provinceCode": "29",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 36.7213,
+          "lon": -4.4214
+        },
+        "rawText": "Málaga, 29001 Camarero/a de Sala y Barra"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "fijo_discontinuo",
+      "requirements": {
+        "tags": [
+          "manipulador_alimentos",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "B1"
+          }
+        ],
+        "minExperienceYears": 1,
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-hosteleria-aleh",
+        "conventionName": "Acuerdo Laboral de Ámbito Estatal para el Sector de Hostelería (ALEH VI - Referencia Mínima)",
+        "boeReference": "BOE-A-2023-6344",
+        "categoryCode": "HOST-CAM",
+        "categoryName": "Camarero/a / Barista / Personal de sala y barra",
+        "annualGrossMinEur": 18200,
+        "monthlyGrossMinEur": 1300,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://costadelsolrest.example.es/empleo/host-malaga-005"
+      },
+      "descriptionSnippet": "Restaurante en el centro histórico de Málaga busca camarero/a con 1 año de experiencia en bandeja y atención en terraza. Contrato fijo discontinuo a jornada completa. Imprescindible carnet de manipulador de alimentos e inglés B1.",
+      "keywords": [
+        "camarero",
+        "sala",
+        "barra",
+        "grupo",
+        "restauracion",
+        "costa",
+        "del",
+        "sol",
+        "malaga",
+        "hosteleria_turismo",
+        "manipulador_alimentos",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-19T16:45:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:hotel-palma-007",
+      "fingerprint": "6dd82bea05cc5fbe",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "hotel-palma-007"
+      },
+      "title": "Recepcionista de Hotel 4*",
+      "company": "Hoteles Bahía de Palma",
+      "sector": "hosteleria_turismo",
+      "location": {
+        "postalCode": "07001",
+        "municipality": "Palma",
+        "province": "Illes Balears",
+        "provinceCode": "07",
+        "autonomousCommunity": "Illes Balears",
+        "coordinates": {
+          "lat": 39.5696,
+          "lon": 2.6502
+        },
+        "rawText": "Palma, Illes Balears Recepcionista de Hotel 4*"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "contractType": "fijo_discontinuo",
+      "requirements": {
+        "tags": [
+          "disponibilidad_turnos",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "B2"
+          },
+          {
+            "language": "alemán",
+            "level": "B2"
+          }
+        ],
+        "summary": []
+      },
+      "publishedSalary": {
+        "minAnnualGrossEur": 22000,
+        "maxAnnualGrossEur": 24500,
+        "currency": "EUR",
+        "period": "anual",
+        "rawText": "22.000 € - 24.500 € brutos"
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-hosteleria-aleh",
+        "conventionName": "Acuerdo Laboral de Ámbito Estatal para el Sector de Hostelería (ALEH VI - Referencia Mínima)",
+        "boeReference": "BOE-A-2023-6344",
+        "categoryCode": "HOST-REC",
+        "categoryName": "Recepcionista de hotel / Alojamiento",
+        "annualGrossMinEur": 19180,
+        "monthlyGrossMinEur": 1370,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.hotelesbahiapalma.example.es/host-palma-007"
+      },
+      "descriptionSnippet": "Hotel urbano en Palma selecciona recepcionista para gestión de check-in/out y reservas. Contrato fijo discontinuo a turnos rotativos (mañana, tarde y noche). Imprescindible inglés C1 y alemán B2. 22.000 € - 24.500 € brutos anuales.",
+      "keywords": [
+        "recepcionista",
+        "hotel",
+        "hoteles",
+        "bahia",
+        "palma",
+        "illes",
+        "balears",
+        "hosteleria_turismo",
+        "disponibilidad_turnos",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-18T12:00:00Z",
+      "firstSeenAt": "2026-12-23T22:00:54.886Z",
+      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+    }
+  ]
+}
