@@ -1,0 +1,50 @@
+{
+  "id": "convenio-logistica-transporte",
+  "name": "Convenio Colectivo del Sector de Logística y Transporte",
+  "sector": "logistica_transporte",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2023-13705",
+  "boeUrl": "https://www.boe.es/eli/es/res/2023/05/29/(4)",
+  "year": 2025,
+  "annualHours": 1770,
+  "paymentsPerYear": 16,
+  "notes": "Referencia salarial mínima base estatal de logística y transporte (jornada completa, sin pluses de domingos/festivos, nocturnidad ni comisiones). Los convenios provinciales de logística y transporte pueden establecer cuantías superiores.",
+  "categories": [
+    {
+      "code": "LOG-MOZO",
+      "name": "Mozo de Almacén",
+      "group": "Grupo Base",
+      "aliases": ["mozo", "almacenero", "almacenera"],
+      "keywords": ["almacen", "almacenero", "almacenera", "almacenaje", "almacenamiento"],
+      "annualGrossMinEur": 17120,
+      "monthlyGrossMinEur": 1070
+    },
+    {
+      "code": "LOG-CARRER",
+      "name": "Carretillero",
+      "group": "Grupo Base",
+      "aliases": ["carretillero", "carretillera"],
+      "keywords": ["carretilla", "carretillero", "carretillera", "transporte", "logística"],
+      "annualGrossMinEur": 18240,
+      "monthlyGrossMinEur": 1140
+    },
+    {
+      "code": "LOG-REPART",
+      "name": "Repartidor",
+      "group": "Grupo Profesional",
+      "aliases": ["repartidor", "repartidora"],
+      "keywords": ["reparto", "repartidor", "repartidora", "logística", "entrega"],
+      "annualGrossMinEur": 19840,
+      "monthlyGrossMinEur": 1240
+    },
+    {
+      "code": "LOG-CONDUCT",
+      "name": "Conductor C+E",
+      "group": "Grupo Profesional",
+      "aliases": ["conductor", "conductora"],
+      "keywords": ["conductor", "conductora", "logística", "transporte", "camión"],
+      "annualGrossMinEur": 22400,
+      "monthlyGrossMinEur": 1400
+    }
+  ]
+}
