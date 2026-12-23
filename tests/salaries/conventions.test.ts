@@ -49,4 +49,16 @@ describe("Módulo de Convenios Colectivos (BOE)", () => {
     expect(refAde?.categoryCode).toBe("OFI-TEC");
     expect(refAde?.annualGrossMinEur).toBe(24500);
   });
+
+  it("carga y valida convenios de logística y transporte", () => {
+    const logisticaTransporte = repo.getById("convenio-logistica-transporte");
+    expect(logisticaTransporte).toBeDefined();
+    expect(logisticaTransporte?.name).toBe("Convenio Colectivo del Sector de Logística y Transporte");
+  });
+
+  it("carga y valida convenios de sanidad privada", () => {
+    const sanidadPrivada = repo.getById("convenio-sanidad-privada");
+    expect(sanidadPrivada).toBeDefined();
+    expect(sanidadPrivada?.name).toBe("Convenio Colectivo del Sector de Sanidad Privada");
+  });
 });
