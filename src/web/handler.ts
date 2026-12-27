@@ -5,6 +5,25 @@ import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
+import {
+  getAuthRuntimeStatus,
+  getSessionUser,
+  handleBetterAuthRequest,
+  type AuthRuntimeStatus
+} from "../auth/better-auth.js";
+import { getPgPool } from "../db/client.js";
+import {
+  computeApplicationStats,
+  PostgresAppDataRepository,
+  type AppDataRepository
+} from "../db/repository.js";
+import {
+  CreateSavedSearchInputSchema,
+  PatchTrackedApplicationInputSchema,
+  SaveUserProfileInputSchema,
+  UpsertTrackedApplicationInputSchema,
+  type AccountUser
+} from "../db/types.js";
 import type { JobIndex } from "../domain/job-offer.js";
 import { getDefaultGeoResolver, SpanishGeoResolver } from "../geo/resolver.js";
 import { readJobIndex } from "../indexer/store.js";
@@ -17,6 +36,7 @@ import { evaluateMatchesForProfile } from "../matching/matcher.js";
 import { createEmpleoMcpServer } from "../mcp/server.js";
 import { executeFindJobs } from "../mcp/tools/find-jobs.js";
 import { executeSalaryConventionLookup } from "../mcp/tools/salary-convention-lookup.js";
+import { analyzeCvAgainstMarket, computeProfileCompletion } from "../profile/cv-coach.js";
 import { extractProfileSuggestionsFromText } from "../profile/cv-text-extractor.js";
 import {
   buildProfessionalCvFilename,
@@ -57,6 +77,9 @@ export interface WebAppDependencies {
   mailTransport?: MailTransport;
   mxResolver?: MxResolver;
   skipMxCheck?: boolean;
+  appDataRepository?: AppDataRepository | null;
+  resolveSessionUser?: (req: IncomingMessage) => Promise<AccountUser | null>;
+  authStatusOverride?: AuthRuntimeStatus;
 }
 
 function sendJson(res: ServerResponse, status: number, payload: unknown): void {
@@ -207,6 +230,11 @@ const SendApplicationBodySchema = z.object({
   bodyOverride: z.string().optional()
 });
 
+const CvCoachBodySchema = z.object({
+  profile: CandidateProfileSchema.partial().default({}),
+  cvText: z.string().max(50_000).optional()
+});
+
 /**
  * Crea un handler HTTP compatible tanto con Node `http.createServer` en local
  * como con funciones serverless de Vercel (`api/index.ts`).
@@ -247,6 +275,24 @@ export function createWebRequestHandler(deps: WebAppDependencies = {}) {
     return loaded;
   };
 
+  const getAppDataRepo = (): AppDataRepository | null => {
+    if (deps.appDataRepository !== undefined) return deps.appDataRepository;
+    const pool = getPgPool();
+    return pool ? new PostgresAppDataRepository(pool) : null;
+  };
+
+  const getAuthStatus = (): AuthRuntimeStatus => {
+    if (deps.authStatusOverride) return deps.authStatusOverride;
+    const base = getAuthRuntimeStatus();
+    if (deps.appDataRepository) {
+      return { ...base, dbEnabled: true, authEnabled: true };
+    }
+    return base;
+  };
+
+  const resolveUser = (req: IncomingMessage): Promise<AccountUser | null> =>
+    deps.resolveSessionUser ? deps.resolveSessionUser(req) : getSessionUser(req);
+
   const isSmtpConfigured = (): boolean =>
     Boolean(deps.mailTransport || (process.env.SMTP_HOST?.trim() && (process.env.SMTP_FROM?.trim() || process.env.SMTP_USER?.trim())));
 
@@ -256,6 +302,23 @@ export function createWebRequestHandler(deps: WebAppDependencies = {}) {
     const pathname = url.pathname;
 
     try {
+      // 0. Proveedores y rutas Better Auth (/api/auth/*)
+      if (method === "GET" && pathname === "/api/auth/providers") {
+        sendJson(res, 200, getAuthStatus());
+        return;
+      }
+
+      if (pathname === "/api/auth" || pathname.startsWith("/api/auth/")) {
+        const handled = await handleBetterAuthRequest(req, res);
+        if (!handled) {
+          sendJson(res, 503, {
+            error:
+              "La base de datos SQL (Neon Postgres) todavía no está conectada. Configura DATABASE_URL para activar cuentas de usuario."
+          });
+        }
+        return;
+      }
+
       // 1. Endpoint MCP Streamable HTTP integrado (/api/mcp o /mcp)
       if (pathname === "/api/mcp" || pathname === "/mcp") {
         const mcpServer = createEmpleoMcpServer({
@@ -284,15 +347,246 @@ export function createWebRequestHandler(deps: WebAppDependencies = {}) {
       // 2. Salud y estado del servidor
       if (method === "GET" && (pathname === "/api/health" || pathname === "/health")) {
         const index = getIndex();
+        const authStatus = getAuthStatus();
         sendJson(res, 200, {
           status: "ok",
           service: "mi-mcp-empleo-web",
           mode,
           smtpConfigured: isSmtpConfigured(),
+          dbEnabled: authStatus.dbEnabled,
+          authEnabled: authStatus.authEnabled,
+          googleEnabled: authStatus.googleEnabled,
           totalOffers: index.totalOffers,
           indexGeneratedAt: index.generatedAt,
           totalConventions: conventionRepository.getAll().length
         });
+        return;
+      }
+
+      // 2b. Cuenta autenticada, perfil SQL, seguimiento Kanban de candidaturas y alertas guardadas
+      if (method === "GET" && pathname === "/api/me") {
+        const authStatus = getAuthStatus();
+        const user = await resolveUser(req);
+        const repo = getAppDataRepo();
+        if (!user || !repo) {
+          sendJson(res, 200, {
+            auth: authStatus,
+            authenticated: false,
+            user: null,
+            profile: null,
+            cvText: "",
+            stats: null,
+            applicationsCount: 0,
+            savedSearchesCount: 0
+          });
+          return;
+        }
+        const [profileRec, apps, searches] = await Promise.all([
+          repo.getProfile(user.id),
+          repo.listApplications(user.id),
+          repo.listSavedSearches(user.id)
+        ]);
+        const completion = profileRec
+          ? computeProfileCompletion(profileRec.profile, profileRec.cvText)
+          : { pct: 0, missingFields: [] };
+        sendJson(res, 200, {
+          auth: authStatus,
+          authenticated: true,
+          user,
+          profile: profileRec?.profile ?? null,
+          cvText: profileRec?.cvText ?? "",
+          profileCompletion: completion,
+          stats: computeApplicationStats(apps),
+          applicationsCount: apps.length,
+          savedSearchesCount: searches.length
+        });
+        return;
+      }
+
+      if (pathname === "/api/me/profile") {
+        const user = await resolveUser(req);
+        const repo = getAppDataRepo();
+        if (!user) {
+          sendJson(res, 401, { error: "Inicia sesión para guardar o consultar tu perfil en la nube." });
+          return;
+        }
+        if (!repo) {
+          sendJson(res, 503, { error: "Base de datos SQL no configurada." });
+          return;
+        }
+        if (method === "GET") {
+          const rec = await repo.getProfile(user.id);
+          sendJson(res, 200, {
+            found: Boolean(rec),
+            profile: rec?.profile ?? null,
+            cvText: rec?.cvText ?? "",
+            profileCompletion: rec ? computeProfileCompletion(rec.profile, rec.cvText) : { pct: 0, missingFields: [] }
+          });
+          return;
+        }
+        if (method === "PUT" || method === "POST") {
+          const input = SaveUserProfileInputSchema.parse(await readJsonBody(req));
+          const saved = await repo.saveProfile(user.id, input.profile, input.cvText);
+          sendJson(res, 200, {
+            saved: true,
+            storage: repo.kind,
+            profile: saved.profile,
+            cvText: saved.cvText,
+            profileCompletion: computeProfileCompletion(saved.profile, saved.cvText)
+          });
+          return;
+        }
+        if (method === "DELETE") {
+          await repo.deleteProfile(user.id);
+          sendJson(res, 200, { deleted: true });
+          return;
+        }
+      }
+
+      if (pathname === "/api/me/applications") {
+        const user = await resolveUser(req);
+        const repo = getAppDataRepo();
+        if (!user) {
+          sendJson(res, 401, { error: "Inicia sesión para gestionar tu tablero de candidaturas." });
+          return;
+        }
+        if (!repo) {
+          sendJson(res, 503, { error: "Base de datos SQL no configurada." });
+          return;
+        }
+        if (method === "GET") {
+          const applications = await repo.listApplications(user.id);
+          sendJson(res, 200, {
+            applications,
+            stats: computeApplicationStats(applications)
+          });
+          return;
+        }
+        if (method === "POST") {
+          const input = UpsertTrackedApplicationInputSchema.parse(await readJsonBody(req));
+          const application = await repo.upsertApplication(user.id, input);
+          const applications = await repo.listApplications(user.id);
+          sendJson(res, 200, {
+            application,
+            stats: computeApplicationStats(applications)
+          });
+          return;
+        }
+      }
+
+      if (pathname.startsWith("/api/me/applications/")) {
+        const appId = decodeURIComponent(pathname.slice("/api/me/applications/".length));
+        const user = await resolveUser(req);
+        const repo = getAppDataRepo();
+        if (!user) {
+          sendJson(res, 401, { error: "Inicia sesión para editar tus candidaturas." });
+          return;
+        }
+        if (!repo) {
+          sendJson(res, 503, { error: "Base de datos SQL no configurada." });
+          return;
+        }
+        if (method === "PATCH") {
+          const patch = PatchTrackedApplicationInputSchema.parse(await readJsonBody(req));
+          const updated = await repo.patchApplication(user.id, appId, patch);
+          if (!updated) {
+            sendJson(res, 404, { error: "Candidatura no encontrada." });
+            return;
+          }
+          const applications = await repo.listApplications(user.id);
+          sendJson(res, 200, {
+            application: updated,
+            stats: computeApplicationStats(applications)
+          });
+          return;
+        }
+        if (method === "DELETE") {
+          const deleted = await repo.deleteApplication(user.id, appId);
+          if (!deleted) {
+            sendJson(res, 404, { error: "Candidatura no encontrada." });
+            return;
+          }
+          const applications = await repo.listApplications(user.id);
+          sendJson(res, 200, {
+            deleted: true,
+            stats: computeApplicationStats(applications)
+          });
+          return;
+        }
+      }
+
+      if (pathname === "/api/me/searches") {
+        const user = await resolveUser(req);
+        const repo = getAppDataRepo();
+        if (!user) {
+          sendJson(res, 401, { error: "Inicia sesión para guardar búsquedas y alertas." });
+          return;
+        }
+        if (!repo) {
+          sendJson(res, 503, { error: "Base de datos SQL no configurada." });
+          return;
+        }
+        const index = getIndex();
+        if (method === "GET") {
+          const searches = await repo.listSavedSearches(user.id);
+          const enriched = searches.map((s) => {
+            const matchRes = executeFindJobs(
+              index,
+              {
+                query: s.query,
+                sector: s.sector,
+                municipality_or_postal_code: s.municipality,
+                radius_km: s.municipality ? s.radiusKm : undefined,
+                min_salary_eur: s.minSalaryEur,
+                application_channel: s.onlyDirectEmail ? "email_directo" : undefined,
+                include_convention_estimates: true,
+                limit: 1
+              },
+              geoResolver
+            );
+            return { ...s, matchingOffersCount: matchRes.totalMatches };
+          });
+          sendJson(res, 200, { searches: enriched });
+          return;
+        }
+        if (method === "POST") {
+          const input = CreateSavedSearchInputSchema.parse(await readJsonBody(req));
+          const created = await repo.createSavedSearch(user.id, input);
+          sendJson(res, 200, { search: created });
+          return;
+        }
+      }
+
+      if (pathname.startsWith("/api/me/searches/")) {
+        const searchId = decodeURIComponent(pathname.slice("/api/me/searches/".length));
+        const user = await resolveUser(req);
+        const repo = getAppDataRepo();
+        if (!user) {
+          sendJson(res, 401, { error: "Inicia sesión para gestionar tus alertas." });
+          return;
+        }
+        if (!repo) {
+          sendJson(res, 503, { error: "Base de datos SQL no configurada." });
+          return;
+        }
+        if (method === "DELETE") {
+          const deleted = await repo.deleteSavedSearch(user.id, searchId);
+          sendJson(res, deleted ? 200 : 404, deleted ? { deleted: true } : { error: "Búsqueda no encontrada." });
+          return;
+        }
+      }
+
+      // 2c. CV Coach (análisis real contra las ofertas del índice y Convenios BOE)
+      if (method === "POST" && pathname === "/api/cv-coach") {
+        const input = CvCoachBodySchema.parse(await readJsonBody(req));
+        const index = getIndex();
+        const report = analyzeCvAgainstMarket({
+          profile: input.profile,
+          cvText: input.cvText,
+          offers: index.offers,
+          conventionRepository
+        });
+        sendJson(res, 200, report);
         return;
       }
 

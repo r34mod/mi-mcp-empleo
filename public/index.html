@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Empleo España IA — Ofertas reales, Convenios BOE y envío inteligente de CV</title>
+    <title>Empleo España IA — Ofertas reales, seguimiento de candidaturas, CV Coach y Convenios BOE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,6 +35,10 @@
             Ofertas
             <span class="nav-counter" id="matches-count">—</span>
           </button>
+          <button class="nav-link" data-tab="candidaturas" type="button">
+            Candidaturas
+            <span class="nav-counter nav-counter-neutral" id="tracker-count">0</span>
+          </button>
           <button class="nav-link" data-tab="perfil" type="button">
             Mi Perfil y CV
             <span class="nav-dot hidden" id="profile-ready-dot" title="Perfil configurado"></span>
@@ -43,11 +47,16 @@
           <button class="nav-link" data-tab="ia" type="button">Conectar IA</button>
         </nav>
 
-        <div class="header-meta" id="server-status">
-          <span class="live-chip">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Conectando índice…
-          </span>
+        <div class="header-right">
+          <div class="header-meta" id="server-status">
+            <span class="live-chip">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Conectando…
+            </span>
+          </div>
+          <div id="auth-header-slot">
+            <button type="button" class="btn btn-ink btn-sm" id="btn-open-auth">Entrar</button>
+          </div>
         </div>
       </div>
     </header>
@@ -59,27 +68,30 @@
           <div class="hero-copy">
             <p class="eyebrow">Mercado laboral en España · Actualizado cada mañana</p>
             <h1 class="hero-title">
-              Ofertas reales cerca de ti, con <em>salario mínimo BOE</em> y candidatura asistida.
+              Ofertas reales cerca de ti, con <em>salario mínimo BOE</em> y seguimiento completo.
             </h1>
             <p class="hero-lead">
-              Explora vacantes verificadas en supermercados, moda, tecnología, despachos, farmacias y pymes de toda España. Sin registros obligatorios ni spam.
+              Compara vacantes reales en toda España, controla en qué fase está cada candidatura y mejora tu CV frente a lo que piden hoy las empresas.
             </p>
           </div>
 
           <div class="hero-cta-card" id="profile-banner">
             <div class="hero-cta-top">
-              <span class="kicker">Ajuste inteligente 0–100</span>
-              <span class="status-tag" id="profile-banner-status">Sin perfil</span>
+              <span class="kicker">Cuenta y ajuste inteligente 0–100</span>
+              <span class="status-tag" id="profile-banner-status">Modo invitado</span>
             </div>
             <p id="profile-banner-text">
-              Sube tu CV o indica tu ciudad y sector para calcular tu encaje exacto, distancia en km y redactar correos listos para enviar.
+              Inicia sesión con Google o correo para guardar tu perfil, tu progreso de candidaturas y tus alertas en cualquier dispositivo.
             </p>
             <div class="hero-cta-actions">
-              <button type="button" class="btn btn-primary" id="btn-banner-profile">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-banner-profile">
                 Configurar mi perfil y CV
               </button>
-              <button type="button" class="btn btn-ghost" id="btn-banner-demo">
-                Probar con ejemplo
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-banner-auth">
+                Entrar / Guardar cuenta
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-banner-demo">
+                Ejemplo rápido
               </button>
             </div>
           </div>
@@ -124,7 +136,7 @@
               </select>
             </div>
 
-            <div class="select-wrap" id="score-filter-wrap">
+            <div class="select-wrap hidden" id="score-filter-wrap">
               <select id="filter-min-score" aria-label="Puntuación mínima">
                 <option value="0">Cualquier encaje</option>
                 <option value="25" selected>Encaje 25+</option>
@@ -134,6 +146,9 @@
             </div>
 
             <button type="button" class="btn btn-ink" id="btn-run-match">Buscar</button>
+            <button type="button" class="btn btn-secondary" id="btn-save-search" title="Guardar estos filtros como alerta">
+              Guardar alerta
+            </button>
           </div>
 
           <div class="filter-subrow">
@@ -149,6 +164,12 @@
                 <span>Ordenar por mi perfil</span>
               </label>
             </div>
+          </div>
+
+          <!-- ALERTAS / BÚSQUEDAS GUARDADAS -->
+          <div class="saved-searches-bar hidden" id="saved-searches-bar">
+            <span class="saved-label">Tus alertas:</span>
+            <div class="saved-searches-list" id="saved-searches-list"></div>
           </div>
         </section>
 
@@ -171,19 +192,86 @@
         </details>
       </section>
 
-      <!-- PANEL 2: MI PERFIL Y CV -->
-      <section class="panel" id="tab-perfil">
+      <!-- PANEL 2: TABLERO DE CANDIDATURAS Y PROGRESO -->
+      <section class="panel" id="tab-candidaturas">
         <div class="section-intro">
           <div>
-            <p class="eyebrow">Privacidad local primero</p>
-            <h2 class="section-title">Tu perfil profesional y currículum</h2>
-            <p class="section-lead">
-              En la web pública tus datos y tu CV se quedan únicamente en tu navegador. Nunca compartimos tus datos con terceros ni enviamos correos sin tu revisión.
+            <p class="eyebrow">Control total de tu búsqueda</p>
+            <h2 class="section-title">Mis candidaturas y progreso</h2>
+            <p class="section-lead" id="tracker-sync-subtitle">
+              Guarda ofertas, marca cuándo enviaste tu CV, apunta notas de entrevistas y controla tu tasa real de respuesta.
             </p>
           </div>
           <div class="intro-actions">
-            <button type="button" class="btn btn-ghost" id="btn-demo-profile">Cargar perfil de ejemplo</button>
-            <button type="button" class="btn btn-ghost" id="btn-clear-profile">Limpiar datos</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-tracker-explore">Explorar más ofertas</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="tracker-kpis">
+          <article class="kpi-card">
+            <span class="kpi-label">Total seguidas</span>
+            <strong class="kpi-value" id="kpi-total">0</strong>
+            <span class="kpi-sub">Guardadas y enviadas</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Solicitadas</span>
+            <strong class="kpi-value" id="kpi-submitted">0</strong>
+            <span class="kpi-sub">CV enviado o inscrito</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">En proceso / Entrevistas</span>
+            <strong class="kpi-value kpi-accent" id="kpi-interviews">0</strong>
+            <span class="kpi-sub">Procesos activos</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Tasa de avance</span>
+            <strong class="kpi-value kpi-emerald" id="kpi-rate">0%</strong>
+            <span class="kpi-sub">Respuestas sobre enviadas</span>
+          </article>
+        </div>
+
+        <div class="tracker-filter-bar">
+          <div class="sector-rail" id="tracker-status-filters"></div>
+        </div>
+
+        <div id="tracker-list" class="tracker-grid"></div>
+      </section>
+
+      <!-- PANEL 3: MI PERFIL, CV Y CV COACH -->
+      <section class="panel" id="tab-perfil">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Perfil sincronizado y diagnóstico real</p>
+            <h2 class="section-title">Tu perfil, currículum y plan de mejora</h2>
+            <p class="section-lead" id="profile-storage-subtitle">
+              Guarda tu perfil en tu cuenta SQL para editarlo desde cualquier dispositivo y recibir un diagnóstico de CV basado en ofertas reales en España.
+            </p>
+          </div>
+          <div class="intro-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-demo-profile">Cargar ejemplo</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-profile">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- BARRA DE COMPLETITUD Y SINCRONIZACIÓN -->
+        <div class="completion-strip">
+          <div class="completion-left">
+            <div class="completion-head">
+              <strong>Completitud de tu perfil</strong>
+              <span class="mono-val" id="profile-completion-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="profile-completion-bar" style="width: 0%"></div>
+            </div>
+            <p class="completion-hint" id="profile-completion-hint">
+              Completa tus datos clave para desbloquear coincidencias exactas y análisis de CV.
+            </p>
+          </div>
+          <div class="completion-right" id="profile-sync-box">
+            <span class="status-tag" id="profile-sync-badge">Solo navegador</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-profile-login-cta">
+              Sincronizar con cuenta SQL
+            </button>
           </div>
         </div>
 
@@ -216,24 +304,26 @@
             <div class="divider-label"><span>o extrae tus datos desde texto</span></div>
 
             <label class="field">
-              <span>Pega el contenido de tu currículum</span>
+              <span>Pega el texto de tu currículum (se guarda para tu CV Coach)</span>
               <textarea
                 id="cv-paste-text"
                 rows="6"
-                placeholder="Ej.: Farmacéutica adjunta colegiada en Madrid (28001), Grado en Farmacia, 4 años de experiencia en oficina de farmacia, inglés B2. Tel: 600 123 456, correo: ana@ejemplo.es"
+                placeholder="Ej.: Farmacéutica adjunta colegiada en Madrid (28001), Grado en Farmacia, 4 años de experiencia gestionando dispensación y equipo de 5 personas, inglés B2. Tel: 600 123 456, correo: ana@ejemplo.es"
               ></textarea>
             </label>
 
-            <button type="button" class="btn btn-secondary btn-full" id="btn-parse-cv">
-              Detectar sector, estudios y carnets
-            </button>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-full" id="btn-parse-cv">
+                Detectar sector, estudios y carnets
+              </button>
+            </div>
           </aside>
 
           <form class="surface-card form-column" id="profile-form">
             <div class="card-head">
               <span class="step-tag">Paso B</span>
               <h3>Preferencias de búsqueda y candidatura</h3>
-              <p>Estos datos se usan para puntuar ofertas (0–100) y redactar cartas veraces sin inventar experiencia.</p>
+              <p>Se guardan en tu cuenta SQL (si iniciaste sesión) para puntuar ofertas 0–100 y redactar cartas veraces.</p>
             </div>
 
             <div class="form-grid">
@@ -287,7 +377,7 @@
               <textarea
                 id="p-summary"
                 rows="3"
-                placeholder="Resume en 2 o 3 frases tu trayectoria real. Nunca añadimos datos ficticios a tus cartas."
+                placeholder="Resume en 2 o 3 frases tu trayectoria real con logros concretos."
               ></textarea>
             </label>
 
@@ -309,13 +399,64 @@
 
             <div class="form-footer">
               <button type="submit" class="btn btn-primary">Guardar perfil y ver mis ofertas</button>
+              <button type="button" class="btn btn-secondary" id="btn-run-coach">Analizar cómo mejorar mi CV</button>
               <div id="profile-feedback" class="feedback"></div>
             </div>
           </form>
         </div>
+
+        <!-- CV COACH STUDIO -->
+        <section class="surface-card coach-section" id="cv-coach-section">
+          <div class="coach-header">
+            <div>
+              <span class="step-tag">CV Coach · Datos reales de España</span>
+              <h3>Cómo mejorar tu CV frente a las ofertas activas de tu sector</h3>
+              <p id="coach-subtitle">
+                Comparamos tu perfil y el texto de tu CV con las vacantes reales publicadas hoy y las tablas salariales del BOE.
+              </p>
+            </div>
+            <div class="coach-score-box">
+              <div class="coach-score-ring">
+                <strong id="coach-score">—</strong>
+                <span>/ 100</span>
+              </div>
+              <span class="status-tag" id="coach-grade">Sin analizar</span>
+            </div>
+          </div>
+
+          <div class="coach-grid" id="coach-content">
+            <div class="coach-col">
+              <h4 class="coach-subhead">Desglose por pilares</h4>
+              <div id="coach-pillars" class="pillars-list"></div>
+
+              <h4 class="coach-subhead" style="margin-top: 1.25rem;">Palabras clave más repetidas en tu sector</h4>
+              <div id="coach-keywords" class="offer-pills"></div>
+
+              <h4 class="coach-subhead" style="margin-top: 1.25rem;">Requisitos más pedidos hoy</h4>
+              <div id="coach-reqs" class="coach-reqs-list"></div>
+            </div>
+
+            <div class="coach-col">
+              <h4 class="coach-subhead">Acciones concretas para subir tu puntuación</h4>
+              <div id="coach-actions" class="coach-actions-list"></div>
+
+              <h4 class="coach-subhead" style="margin-top: 1.25rem;">Referencia salarial vs Convenio BOE</h4>
+              <div id="coach-salary" class="coach-salary-list"></div>
+
+              <div class="card-actions" style="margin-top: 1rem;">
+                <button type="button" class="btn btn-ink btn-sm" id="btn-copy-coach-prompt">
+                  Copiar diagnóstico para reescribir mi CV con IA
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-coach">
+                  Recalcular ahora
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
-      <!-- PANEL 3: CONVENIOS BOE -->
+      <!-- PANEL 4: CONVENIOS BOE -->
       <section class="panel" id="tab-convenios">
         <div class="section-intro">
           <div>
@@ -345,14 +486,14 @@
         <div id="conventions-list" class="conventions-grid"></div>
       </section>
 
-      <!-- PANEL 4: CONECTAR CON IA / MCP -->
+      <!-- PANEL 5: CONECTAR CON IA / MCP -->
       <section class="panel" id="tab-ia">
         <div class="section-intro">
           <div>
             <p class="eyebrow">Integración nativa con asistentes</p>
             <h2 class="section-title">Trabaja esta bolsa desde tu IA favorita</h2>
             <p class="section-lead">
-              Puedes copiar tu contexto en un clic para ChatGPT, Claude o Gemini, o conectar esta misma web como servidor MCP remoto sin instalar nada.
+              Copia tu contexto en un clic para ChatGPT, Claude o Gemini, o conecta esta misma web como servidor MCP remoto sin instalar nada.
             </p>
           </div>
         </div>
@@ -399,8 +540,8 @@
 
             <article class="surface-card">
               <div class="card-head">
-                <h3>Actividad reciente en este navegador</h3>
-                <p id="history-summary">Aún no has preparado ni simulado candidaturas.</p>
+                <h3>Actividad reciente de correos</h3>
+                <p id="history-summary">Aún no has preparado ni simulado envíos por correo.</p>
               </div>
               <ul id="history-list" class="history-list"></ul>
             </article>
@@ -412,9 +553,75 @@
     <footer class="site-footer">
       <div class="shell footer-inner">
         <span>Empleo España IA · Proyecto open-source</span>
-        <span>Fuentes ATS públicas y datos abiertos oficiales · Convenios verificados en boe.es</span>
+        <span>Fuentes ATS públicas, datos abiertos oficiales y Convenios verificados en boe.es</span>
       </div>
     </footer>
+
+    <!-- MODAL DE AUTENTICACIÓN (GOOGLE + EMAIL/CONTRASEÑA) -->
+    <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-sheet modal-compact">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Cuenta personal en PostgreSQL</p>
+            <h3 id="auth-modal-title">Guarda tu perfil y tu progreso</h3>
+            <p class="modal-sub">Accede desde cualquier dispositivo y sincroniza tus candidaturas, notas y alertas.</p>
+          </div>
+          <button type="button" class="icon-close" id="auth-modal-close" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div id="auth-db-warning" class="notice-banner hidden">
+            La base de datos SQL (Neon Postgres) aún no está activada en este servidor. Mientras tanto puedes usar toda la app en modo local del navegador.
+          </div>
+
+          <button type="button" class="btn btn-google btn-full hidden" id="btn-google-signin">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            Continuar con Google
+          </button>
+
+          <p class="auth-google-note hidden" id="auth-google-pending">
+            El acceso con Google se activará automáticamente en cuanto añadas <code>GOOGLE_CLIENT_ID</code> y <code>GOOGLE_CLIENT_SECRET</code> en Vercel. Ya puedes entrar con tu correo y contraseña:
+          </p>
+
+          <div class="divider-label"><span>o con correo y contraseña</span></div>
+
+          <div class="auth-mode-tabs">
+            <button type="button" class="auth-tab active" data-auth-mode="signin">Iniciar sesión</button>
+            <button type="button" class="auth-tab" data-auth-mode="signup">Crear cuenta gratis</button>
+          </div>
+
+          <form id="auth-email-form">
+            <label class="field hidden" id="auth-name-wrap">
+              <span>Nombre completo</span>
+              <input type="text" id="auth-name" placeholder="Ej.: Laura Sánchez" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Correo electrónico</span>
+              <input type="email" id="auth-email" required placeholder="tu.correo@gmail.com" autocomplete="email" />
+            </label>
+            <label class="field">
+              <span>Contraseña <small>(mínimo 8 caracteres)</small></span>
+              <input type="password" id="auth-password" required minlength="8" placeholder="••••••••" autocomplete="current-password" />
+            </label>
+            <div id="auth-feedback" class="feedback" style="margin-bottom: 0.75rem;"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Entrar</button>
+          </form>
+
+          <p class="auth-footnote">
+            Si ya rellenaste tu perfil o guardaste candidaturas en este navegador, se sincronizarán automáticamente con tu cuenta SQL al entrar.
+          </p>
+        </div>
+      </div>
+    </div>
 
     <!-- MODAL DE CORREO CON CV -->
     <div class="modal-backdrop hidden" id="email-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">

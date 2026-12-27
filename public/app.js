@@ -1,5 +1,8 @@
 const STORAGE_PROFILE_KEY = "mi_mcp_empleo_profile_v1";
+const STORAGE_CV_TEXT_KEY = "mi_mcp_empleo_cv_text_v1";
 const STORAGE_HISTORY_KEY = "mi_mcp_empleo_history_v1";
+const STORAGE_TRACKER_KEY = "mi_mcp_empleo_tracker_v1";
+const STORAGE_SEARCHES_KEY = "mi_mcp_empleo_searches_v1";
 
 const SECTOR_OPTIONS = [
   { id: "comercio_retail", label: "Supermercados y Moda" },
@@ -30,6 +33,16 @@ const QUICK_SECTORS = [
   { id: "hosteleria_turismo", label: "Hostelería" }
 ];
 
+const TRACKER_STATUSES = [
+  { id: "guardada", label: "Guardada" },
+  { id: "solicitada", label: "Solicitada" },
+  { id: "en_proceso", label: "En proceso" },
+  { id: "entrevista", label: "Entrevista" },
+  { id: "oferta", label: "Oferta recibida" },
+  { id: "descartada", label: "Descartada" }
+];
+
+const TRACKER_STATUS_LABEL = Object.fromEntries(TRACKER_STATUSES.map((s) => [s.id, s.label]));
 const SECTOR_LABELS = Object.fromEntries(SECTOR_OPTIONS.map((s) => [s.id, s.label]));
 SECTOR_LABELS.otros = "Otros sectores";
 
@@ -58,12 +71,21 @@ const WORKPLACE_LABELS = {
 
 const state = {
   health: null,
+  auth: { dbEnabled: false, authEnabled: false, googleEnabled: false },
+  user: null,
+  authMode: "signin",
   profile: null,
+  cvText: "",
   selectedSectors: new Set(),
   selectedReqs: new Set(),
   quickSector: "",
   cv: null,
   lastMatches: [],
+  lastRenderedOffers: [],
+  trackedApplications: [],
+  trackerFilter: "",
+  savedSearches: [],
+  lastCoachReport: null,
   currentModalOffer: null
 };
 
@@ -77,8 +99,8 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function getInitials(company) {
-  const words = String(company ?? "EM")
+function getInitials(label) {
+  const words = String(label ?? "EE")
     .replace(/[^a-zA-ZÀ-ÿ0-9\s]/g, " ")
     .trim()
     .split(/\s+/)
@@ -103,7 +125,16 @@ function showToast(message) {
     el.style.opacity = "0";
     el.style.transition = "opacity 0.2s";
     setTimeout(() => el.remove(), 220);
-  }, 3000);
+  }, 3200);
+}
+
+async function copyText(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg);
+  } catch {
+    showToast("No se pudo acceder al portapapeles.");
+  }
 }
 
 function renderChips(containerId, options, selectedSet) {
@@ -147,33 +178,95 @@ function hasValidProfile() {
   );
 }
 
+function renderAuthHeader() {
+  const slot = $("auth-header-slot");
+  if (!slot) return;
+
+  if (state.user) {
+    const avatarHtml = state.user.image
+      ? `<img src="${escapeHtml(state.user.image)}" alt="" />`
+      : escapeHtml(getInitials(state.user.name || state.user.email));
+    const firstName = (state.user.name || state.user.email.split("@")[0]).split(" ")[0];
+    slot.innerHTML = `
+      <div class="user-pill">
+        <span class="user-avatar">${avatarHtml}</span>
+        <span>${escapeHtml(firstName)}</span>
+        <button type="button" class="user-signout" id="btn-signout">Salir</button>
+      </div>`;
+    $("btn-signout").addEventListener("click", () => void handleSignOut());
+  } else {
+    slot.innerHTML = `<button type="button" class="btn btn-ink btn-sm" id="btn-open-auth">Entrar</button>`;
+    $("btn-open-auth").addEventListener("click", openAuthModal);
+  }
+}
+
 function updateProfileChrome() {
   const ready = hasValidProfile();
+  const loggedIn = Boolean(state.user);
+
   $("profile-ready-dot")?.classList.toggle("hidden", !ready);
   $("use-profile-toggle-wrap")?.classList.toggle("hidden", !ready);
 
   const usingProfile = ready && $("filter-use-profile")?.checked;
   $("score-filter-wrap")?.classList.toggle("hidden", !usingProfile);
 
+  // Hero banner
   const statusEl = $("profile-banner-status");
   const textEl = $("profile-banner-text");
-  const btnEl = $("btn-banner-profile");
+  const btnProfile = $("btn-banner-profile");
+  const btnAuth = $("btn-banner-auth");
 
-  if (ready) {
-    statusEl.textContent = "Perfil activo";
+  btnAuth?.classList.toggle("hidden", loggedIn);
+
+  if (loggedIn && ready) {
+    statusEl.textContent = "Sincronizado en SQL";
     statusEl.classList.add("ready");
     const loc = state.profile.location?.municipalityOrPostalCode ?? "España";
     const rad = state.profile.location?.maxRadiusKm ?? 40;
-    const cvPart = state.profile.cv ? ` · CV ${state.profile.cv.attachmentName} validado` : " · Sin archivo CV aún";
-    textEl.textContent = `${state.profile.fullName} · ${loc} (radio ${rad} km)${cvPart}.`;
-    btnEl.textContent = "Editar mi perfil y CV";
+    textEl.textContent = `${state.user.name} · ${loc} (radio ${rad} km) · ${state.trackedApplications.length} candidaturas guardadas en tu cuenta.`;
+    btnProfile.textContent = "Editar perfil y CV Coach";
+  } else if (loggedIn) {
+    statusEl.textContent = `Sesión: ${state.user.name.split(" ")[0]}`;
+    statusEl.classList.add("ready");
+    textEl.textContent = "Tu cuenta está activa. Completa tu perfil profesional para puntuar ofertas 0–100 y activar el CV Coach.";
+    btnProfile.textContent = "Completar mi perfil";
+  } else if (ready) {
+    statusEl.textContent = "Solo navegador";
+    statusEl.classList.remove("ready");
+    const loc = state.profile.location?.municipalityOrPostalCode ?? "España";
+    const rad = state.profile.location?.maxRadiusKm ?? 40;
+    textEl.textContent = `${state.profile.fullName} · ${loc} (${rad} km). Entra con Google o correo para guardarlo en SQL y usarlo desde cualquier dispositivo.`;
+    btnProfile.textContent = "Editar perfil y CV Coach";
   } else {
-    statusEl.textContent = "Sin perfil";
+    statusEl.textContent = "Modo invitado";
     statusEl.classList.remove("ready");
     textEl.textContent =
-      "Sube tu CV o indica tu ciudad y sector para calcular tu encaje 0–100, distancia exacta y redactar correos listos para enviar.";
-    btnEl.textContent = "Configurar mi perfil y CV";
+      "Inicia sesión con Google o correo para guardar tu perfil, tu progreso de candidaturas y tus alertas en cualquier dispositivo.";
+    btnProfile.textContent = "Configurar mi perfil y CV";
   }
+
+  // Sync badge in Profile tab
+  const syncBadge = $("profile-sync-badge");
+  const syncCta = $("btn-profile-login-cta");
+  const trackerSub = $("tracker-sync-subtitle");
+  if (loggedIn) {
+    syncBadge.textContent = "Cuenta SQL sincronizada";
+    syncBadge.classList.add("ready");
+    syncCta?.classList.add("hidden");
+    if (trackerSub) {
+      trackerSub.textContent = `Tus candidaturas, notas y fechas de seguimiento se guardan en PostgreSQL asociadas a ${state.user.email}.`;
+    }
+  } else {
+    syncBadge.textContent = "Solo en este navegador";
+    syncBadge.classList.remove("ready");
+    syncCta?.classList.remove("hidden");
+    if (trackerSub) {
+      trackerSub.textContent =
+        "Modo invitado (guardado local en navegador). Inicia sesión para sincronizar tus candidaturas en SQL entre móvil y ordenador.";
+    }
+  }
+
+  renderAuthHeader();
 }
 
 function showTab(tabName) {
@@ -187,9 +280,286 @@ function showTab(tabName) {
     refreshAiPrompt();
     renderHistory();
   }
+  if (tabName === "candidaturas") {
+    renderTracker();
+  }
+  if (tabName === "perfil") {
+    void runCvCoach();
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// =========================================================================
+// AUTENTICACIÓN (BETTER AUTH: GOOGLE OAUTH + EMAIL/CONTRASEÑA)
+// =========================================================================
+function setAuthMode(mode) {
+  state.authMode = mode;
+  document.querySelectorAll(".auth-tab").forEach((t) => {
+    t.classList.toggle("active", t.dataset.authMode === mode);
+  });
+  $("auth-name-wrap").classList.toggle("hidden", mode !== "signup");
+  $("auth-submit-btn").textContent = mode === "signup" ? "Crear cuenta y sincronizar" : "Iniciar sesión";
+  $("auth-feedback").textContent = "";
+}
+
+function openAuthModal() {
+  $("auth-db-warning").classList.toggle("hidden", state.auth.dbEnabled);
+  $("btn-google-signin").classList.toggle("hidden", !state.auth.googleEnabled);
+  $("auth-google-pending").classList.toggle("hidden", !state.auth.dbEnabled || state.auth.googleEnabled);
+  $("auth-feedback").textContent = "";
+  $("auth-modal").classList.remove("hidden");
+}
+
+function closeAuthModal() {
+  $("auth-modal").classList.add("hidden");
+}
+
+async function handleGoogleSignIn() {
+  if (!state.auth.googleEnabled) {
+    showToast("Configura GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET para activar Google.");
+    return;
+  }
+  try {
+    const res = await fetch("/api/auth/sign-in/social", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        provider: "google",
+        callbackURL: window.location.origin
+      })
+    });
+    const data = await res.json();
+    if (data?.url) {
+      window.location.href = data.url;
+      return;
+    }
+    $("auth-feedback").className = "feedback error";
+    $("auth-feedback").textContent = data?.message ?? data?.error ?? "No se pudo iniciar acceso con Google.";
+  } catch (err) {
+    $("auth-feedback").className = "feedback error";
+    $("auth-feedback").textContent = err.message;
+  }
+}
+
+async function handleEmailAuthSubmit(e) {
+  e.preventDefault();
+  if (!state.auth.dbEnabled) {
+    $("auth-feedback").className = "feedback error";
+    $("auth-feedback").textContent = "Conecta Neon Postgres (DATABASE_URL) para habilitar cuentas.";
+    return;
+  }
+
+  const email = $("auth-email").value.trim();
+  const password = $("auth-password").value;
+  const name = $("auth-name").value.trim() || email.split("@")[0];
+  const isSignup = state.authMode === "signup";
+  const endpoint = isSignup ? "/api/auth/sign-up/email" : "/api/auth/sign-in/email";
+
+  $("auth-feedback").className = "feedback";
+  $("auth-feedback").textContent = isSignup ? "Creando cuenta en SQL…" : "Iniciando sesión…";
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(isSignup ? { name, email, password } : { email, password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      $("auth-feedback").className = "feedback error";
+      $("auth-feedback").textContent =
+        data?.message ?? data?.error ?? "Revisa tu correo y contraseña (mínimo 8 caracteres).";
+      return;
+    }
+
+    closeAuthModal();
+    await loadAccountState({ migrateLocalData: true });
+    showToast(`Sesión iniciada como ${state.user?.name || email}.`);
+  } catch (err) {
+    $("auth-feedback").className = "feedback error";
+    $("auth-feedback").textContent = err.message;
+  }
+}
+
+async function handleSignOut() {
+  try {
+    await fetch("/api/auth/sign-out", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({})
+    });
+  } catch {
+    // ignorar
+  }
+  state.user = null;
+  loadGuestDataFromStorage();
+  updateProfileChrome();
+  renderSavedSearches();
+  renderTracker();
+  await runMatch();
+  showToast("Sesión cerrada.");
+}
+
+async function migrateGuestDataToSql(serverHasProfile, serverApps, serverSearches) {
+  let migrated = 0;
+
+  // 1. Migrar perfil local si el usuario aún no tiene uno en SQL
+  if (!serverHasProfile) {
+    const rawProfile = localStorage.getItem(STORAGE_PROFILE_KEY);
+    if (rawProfile) {
+      try {
+        const localProfile = JSON.parse(rawProfile);
+        const localCvText = localStorage.getItem(STORAGE_CV_TEXT_KEY) || "";
+        const res = await fetch("/api/me/profile", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profile: localProfile, cvText: localCvText })
+        });
+        if (res.ok) migrated += 1;
+      } catch {
+        // ignorar
+      }
+    }
+  }
+
+  // 2. Migrar candidaturas locales no existentes en SQL
+  const existingFps = new Set((serverApps ?? []).map((a) => a.offerFingerprint));
+  const localApps = JSON.parse(localStorage.getItem(STORAGE_TRACKER_KEY) || "[]");
+  for (const app of localApps) {
+    if (!app?.offerFingerprint || existingFps.has(app.offerFingerprint)) continue;
+    try {
+      const res = await fetch("/api/me/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          offerId: app.offerId,
+          offerFingerprint: app.offerFingerprint,
+          offerTitle: app.offerTitle,
+          company: app.company,
+          location: app.location,
+          sector: app.sector,
+          applyUrl: app.applyUrl,
+          applyEmail: app.applyEmail,
+          salarySummary: app.salarySummary,
+          status: app.status || "guardada",
+          notes: app.notes || "",
+          nextActionDate: app.nextActionDate
+        })
+      });
+      if (res.ok) migrated += 1;
+    } catch {
+      // ignorar
+    }
+  }
+
+  // 3. Migrar alertas locales si la cuenta SQL aún no tiene
+  if ((serverSearches ?? []).length === 0) {
+    const localSearches = JSON.parse(localStorage.getItem(STORAGE_SEARCHES_KEY) || "[]");
+    for (const s of localSearches.slice(0, 10)) {
+      if (!s?.name) continue;
+      try {
+        await fetch("/api/me/searches", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: s.name,
+            query: s.query,
+            sector: s.sector,
+            municipality: s.municipality,
+            radiusKm: s.radiusKm ?? 40,
+            onlyDirectEmail: Boolean(s.onlyDirectEmail)
+          })
+        });
+        migrated += 1;
+      } catch {
+        // ignorar
+      }
+    }
+  }
+
+  if (migrated > 0) {
+    showToast("Tus datos previos del navegador se han sincronizado con tu cuenta SQL.");
+  }
+}
+
+function loadGuestDataFromStorage() {
+  try {
+    const rawP = localStorage.getItem(STORAGE_PROFILE_KEY);
+    state.profile = rawP ? JSON.parse(rawP) : null;
+  } catch {
+    state.profile = null;
+  }
+  state.cvText = localStorage.getItem(STORAGE_CV_TEXT_KEY) || "";
+  $("cv-paste-text").value = state.cvText;
+  if (state.profile) fillFormFromProfile(state.profile);
+
+  try {
+    state.trackedApplications = JSON.parse(localStorage.getItem(STORAGE_TRACKER_KEY) || "[]");
+  } catch {
+    state.trackedApplications = [];
+  }
+  try {
+    state.savedSearches = JSON.parse(localStorage.getItem(STORAGE_SEARCHES_KEY) || "[]");
+  } catch {
+    state.savedSearches = [];
+  }
+}
+
+async function loadAccountState({ migrateLocalData = false } = {}) {
+  const meRes = await fetch("/api/me");
+  const me = await meRes.json();
+  state.auth = me.auth ?? state.auth;
+
+  if (me.authenticated && me.user) {
+    state.user = me.user;
+
+    const [appsRes, searchesRes] = await Promise.all([
+      fetch("/api/me/applications"),
+      fetch("/api/me/searches")
+    ]);
+    const appsData = appsRes.ok ? await appsRes.json() : { applications: [] };
+    const searchesData = searchesRes.ok ? await searchesRes.json() : { searches: [] };
+
+    if (migrateLocalData) {
+      await migrateGuestDataToSql(Boolean(me.profile), appsData.applications, searchesData.searches);
+      return loadAccountState({ migrateLocalData: false });
+    }
+
+    state.trackedApplications = appsData.applications ?? [];
+    state.savedSearches = searchesData.searches ?? [];
+    state.cvText = me.cvText ?? "";
+    $("cv-paste-text").value = state.cvText;
+
+    if (me.profile) {
+      state.profile = me.profile;
+      fillFormFromProfile(me.profile);
+    } else {
+      // Pre-rellena nombre y correo de la cuenta para que sea instantáneo
+      if (!$("p-fullname").value) $("p-fullname").value = me.user.name ?? "";
+      if (!$("p-email").value) $("p-email").value = me.user.email ?? "";
+    }
+  } else {
+    state.user = null;
+    loadGuestDataFromStorage();
+    if (!state.profile && state.health?.mode === "local") {
+      const pRes = await fetch("/api/profile");
+      const pData = await pRes.json();
+      if (pData.found && pData.profile) {
+        state.profile = pData.profile;
+        fillFormFromProfile(pData.profile);
+      }
+    }
+  }
+
+  updateProfileChrome();
+  renderSavedSearches();
+  renderTracker();
+  await Promise.all([runMatch(), runCvCoach()]);
+}
+
+// =========================================================================
+// PERFIL & CV
+// =========================================================================
 function collectProfileFromForm() {
   const splitCsv = (val) =>
     val
@@ -199,7 +569,7 @@ function collectProfileFromForm() {
 
   const minSalaryVal = Number($("p-salary").value);
   return {
-    id: "default",
+    id: state.user?.id || "default",
     active: $("p-active").checked,
     fullName: $("p-fullname").value.trim(),
     replyToEmail: $("p-email").value.trim(),
@@ -305,11 +675,564 @@ async function handleCvFile(file) {
       state.cv = data.cv;
       renderCvStatus();
       showToast(`CV "${data.cv.attachmentName}" validado correctamente.`);
+      void runCvCoach();
     } catch (err) {
       renderCvStatus(err.message);
     }
   };
   reader.readAsDataURL(file);
+}
+
+// =========================================================================
+// CV COACH (MEJORADOR DE CV BASADO EN EL MERCADO REAL ESPAÑOL + BOE)
+// =========================================================================
+async function runCvCoach() {
+  const formProfile = collectProfileFromForm();
+  const partialProfile = {
+    ...formProfile,
+    fullName: formProfile.fullName || undefined,
+    replyToEmail: formProfile.replyToEmail.includes("@") ? formProfile.replyToEmail : undefined
+  };
+  const cvText = $("cv-paste-text").value.trim() || state.cvText;
+
+  try {
+    const res = await fetch("/api/cv-coach", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ profile: partialProfile, cvText })
+    });
+    if (!res.ok) return;
+    const report = await res.json();
+    state.lastCoachReport = report;
+
+    // Completitud arriba
+    $("profile-completion-pct").textContent = `${report.profileCompletionPct}%`;
+    $("profile-completion-bar").style.width = `${report.profileCompletionPct}%`;
+    $("profile-completion-hint").textContent =
+      report.profileCompletionPct >= 90
+        ? "Tu perfil está prácticamente completo y optimizado para el emparejamiento."
+        : `Analizado frente a ${report.analyzedOffersCount} ofertas reales activas en España. Revisa el plan de mejora abajo.`;
+
+    // Score & grade
+    $("coach-score").textContent = String(report.overallScore);
+    const gradeEl = $("coach-grade");
+    gradeEl.textContent = report.grade;
+    gradeEl.classList.toggle("ready", report.overallScore >= 65);
+    $("coach-subtitle").textContent =
+      `Comparado frente a ${report.analyzedOffersCount} ofertas reales activas en tu sector y las tablas oficiales del BOE.`;
+
+    // Pilares
+    $("coach-pillars").innerHTML = report.pillars
+      .map((p) => {
+        const pct = Math.round((p.score / p.maxScore) * 100);
+        return `
+        <div class="pillar-row">
+          <div class="pillar-top">
+            <span>${escapeHtml(p.label)}</span>
+            <span class="mono-val">${p.score}/${p.maxScore}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <p class="pillar-summary">${escapeHtml(p.summary)}</p>
+        </div>`;
+      })
+      .join("");
+
+    // Keywords de mercado
+    $("coach-keywords").innerHTML = report.topMarketKeywords
+      .map(
+        (k) =>
+          `<span class="pill-tag ${k.presentInCv ? "kw-present" : "kw-missing"}" title="Aparece en ${k.count} ofertas">${escapeHtml(k.keyword)} · ${k.count}</span>`
+      )
+      .join("");
+
+    // Requisitos de mercado
+    $("coach-reqs").innerHTML =
+      report.requirementGaps.length > 0
+        ? report.requirementGaps
+            .map(
+              (r) => `
+          <div class="coach-req-item">
+            <span>${escapeHtml(r.label)}</span>
+            <span class="pill-tag ${r.presentInProfile ? "pill-direct" : "pill-warn"}">${r.demandPct}% ofertas · ${r.presentInProfile ? "En tu perfil" : "Falta"}</span>
+          </div>`
+            )
+            .join("")
+        : `<p class="hint">Sin requisitos obligatorios dominantes en las ofertas filtradas.</p>`;
+
+    // Acciones
+    $("coach-actions").innerHTML =
+      report.actions.length > 0
+        ? report.actions
+            .map(
+              (a) => `
+          <div class="coach-action-card prio-${escapeHtml(a.priority)}">
+            <strong>[${a.priority.toUpperCase()}] ${escapeHtml(a.title)}</strong>
+            <p>${escapeHtml(a.detail)}</p>
+          </div>`
+            )
+            .join("")
+        : `<div class="coach-action-card prio-baja"><strong>CV muy competitivo</strong><p>Tu perfil cubre los elementos clave de las ofertas actuales.</p></div>`;
+
+    // Referencia salarial BOE
+    $("coach-salary").innerHTML =
+      report.salaryBenchmarks.length > 0
+        ? report.salaryBenchmarks
+            .map(
+              (b) => `
+          <div class="coach-salary-item">
+            <strong>${escapeHtml(b.agreementName)} <span class="mono-val">(${escapeHtml(b.boeReference)})</span></strong>
+            <span>${escapeHtml(b.assessment)}</span>
+          </div>`
+            )
+            .join("")
+        : `<p class="hint">Selecciona un sector para comparar tu salario con el convenio BOE correspondiente.</p>`;
+  } catch {
+    // degradar limpiamente
+  }
+}
+
+// =========================================================================
+// TABLERO DE CANDIDATURAS (SQL + FALLBACK LOCALSTORAGE)
+// =========================================================================
+function findTrackedByFingerprint(fp) {
+  return state.trackedApplications.find((a) => a.offerFingerprint === fp);
+}
+
+function computeLocalTrackerStats(apps) {
+  const counts = {
+    total: apps.length,
+    guardada: 0,
+    solicitada: 0,
+    en_proceso: 0,
+    entrevista: 0,
+    oferta: 0,
+    descartada: 0
+  };
+  for (const a of apps) {
+    if (counts[a.status] !== undefined) counts[a.status] += 1;
+  }
+  const submitted =
+    counts.solicitada + counts.en_proceso + counts.entrevista + counts.oferta + counts.descartada;
+  const progressed = counts.en_proceso + counts.entrevista + counts.oferta;
+  return {
+    ...counts,
+    submitted,
+    activeProcess: counts.en_proceso + counts.entrevista + counts.oferta,
+    responseRatePct: submitted > 0 ? Math.round((progressed / submitted) * 100) : 0
+  };
+}
+
+async function trackOffer(offerPayload, status) {
+  const body = {
+    offerId: offerPayload.offerId,
+    offerFingerprint: offerPayload.fingerprint || offerPayload.offerId,
+    offerTitle: offerPayload.title,
+    company: offerPayload.company,
+    location: offerPayload.locationText || "España",
+    sector: offerPayload.sector || "otros",
+    applyUrl: offerPayload.applyUrl || undefined,
+    applyEmail: offerPayload.applyEmail || undefined,
+    salarySummary: offerPayload.salarySummary || undefined,
+    status
+  };
+
+  if (state.user) {
+    const res = await fetch("/api/me/applications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const idx = state.trackedApplications.findIndex(
+        (a) => a.offerFingerprint === data.application.offerFingerprint
+      );
+      if (idx >= 0) state.trackedApplications[idx] = data.application;
+      else state.trackedApplications.unshift(data.application);
+      showToast(`"${body.offerTitle}" marcada como ${TRACKER_STATUS_LABEL[status]} (guardado en SQL).`);
+    }
+  } else {
+    const nowIso = new Date().toISOString();
+    const idx = state.trackedApplications.findIndex(
+      (a) => a.offerFingerprint === body.offerFingerprint
+    );
+    if (idx >= 0) {
+      state.trackedApplications[idx] = {
+        ...state.trackedApplications[idx],
+        ...body,
+        appliedAt:
+          state.trackedApplications[idx].appliedAt ?? (status === "guardada" ? undefined : nowIso),
+        updatedAt: nowIso
+      };
+    } else {
+      state.trackedApplications.unshift({
+        id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        userId: "guest",
+        ...body,
+        notes: "",
+        appliedAt: status === "guardada" ? undefined : nowIso,
+        createdAt: nowIso,
+        updatedAt: nowIso
+      });
+    }
+    localStorage.setItem(STORAGE_TRACKER_KEY, JSON.stringify(state.trackedApplications));
+    showToast(`"${body.offerTitle}" marcada como ${TRACKER_STATUS_LABEL[status]}.`);
+  }
+
+  renderTracker();
+  renderOffersFromCache();
+}
+
+async function updateTrackedApp(id, patch) {
+  if (state.user) {
+    const res = await fetch(`/api/me/applications/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const idx = state.trackedApplications.findIndex((a) => a.id === id);
+      if (idx >= 0) state.trackedApplications[idx] = data.application;
+    }
+  } else {
+    const idx = state.trackedApplications.findIndex((a) => a.id === id);
+    if (idx >= 0) {
+      state.trackedApplications[idx] = {
+        ...state.trackedApplications[idx],
+        ...patch,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_TRACKER_KEY, JSON.stringify(state.trackedApplications));
+    }
+  }
+  renderTracker();
+  renderOffersFromCache();
+  showToast("Progreso actualizado.");
+}
+
+async function removeTrackedApp(id) {
+  if (state.user) {
+    await fetch(`/api/me/applications/${encodeURIComponent(id)}`, { method: "DELETE" });
+  }
+  state.trackedApplications = state.trackedApplications.filter((a) => a.id !== id);
+  if (!state.user) {
+    localStorage.setItem(STORAGE_TRACKER_KEY, JSON.stringify(state.trackedApplications));
+  }
+  renderTracker();
+  renderOffersFromCache();
+  showToast("Candidatura eliminada del tablero.");
+}
+
+function renderTracker() {
+  const stats = computeLocalTrackerStats(state.trackedApplications);
+  $("tracker-count").textContent = String(stats.total);
+  $("kpi-total").textContent = String(stats.total);
+  $("kpi-submitted").textContent = String(stats.submitted);
+  $("kpi-interviews").textContent = String(stats.activeProcess);
+  $("kpi-rate").textContent = `${stats.responseRatePct}%`;
+
+  const filterBar = $("tracker-status-filters");
+  filterBar.innerHTML = "";
+  const filterOptions = [{ id: "", label: `Todas (${stats.total})` }].concat(
+    TRACKER_STATUSES.map((s) => ({ id: s.id, label: `${s.label} (${stats[s.id] ?? 0})` }))
+  );
+  for (const opt of filterOptions) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `rail-pill${state.trackerFilter === opt.id ? " active" : ""}`;
+    btn.textContent = opt.label;
+    btn.addEventListener("click", () => {
+      state.trackerFilter = opt.id;
+      renderTracker();
+    });
+    filterBar.appendChild(btn);
+  }
+
+  const listEl = $("tracker-list");
+  const visible = state.trackerFilter
+    ? state.trackedApplications.filter((a) => a.status === state.trackerFilter)
+    : state.trackedApplications;
+
+  if (visible.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <h3>Todavía no hay candidaturas en esta vista</h3>
+        <p>Pulsa «Guardar» o «Solicitada» en cualquier oferta de la pestaña Ofertas para llevar el control completo de tu proceso aquí.</p>
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = visible
+    .map(
+      (app) => `
+    <article class="tracker-card" data-app-id="${escapeHtml(app.id)}">
+      <div class="offer-card-head">
+        <div class="company-mono" aria-hidden="true">${escapeHtml(getInitials(app.company))}</div>
+        <div class="offer-heading">
+          <h3 class="offer-title">${escapeHtml(app.offerTitle)}</h3>
+          <div class="offer-meta">
+            <strong>${escapeHtml(app.company)}</strong>
+            <span>· ${escapeHtml(app.location)}</span>
+          </div>
+        </div>
+        <span class="pill-tag status-badge-${escapeHtml(app.status)}">${escapeHtml(TRACKER_STATUS_LABEL[app.status] ?? app.status)}</span>
+      </div>
+
+      ${app.salarySummary ? `<div class="offer-pills"><span class="pill-tag pill-salary">${escapeHtml(app.salarySummary)}</span></div>` : ""}
+
+      <div class="tracker-controls">
+        <label>
+          Estado actual
+          <select class="js-tracker-status">
+            ${TRACKER_STATUSES.map(
+              (s) => `<option value="${s.id}" ${s.id === app.status ? "selected" : ""}>${s.label}</option>`
+            ).join("")}
+          </select>
+        </label>
+        <label>
+          Próximo seguimiento
+          <input type="date" class="js-tracker-date" value="${escapeHtml(app.nextActionDate ?? "")}" />
+        </label>
+      </div>
+
+      <textarea class="tracker-notes js-tracker-notes" placeholder="Apunta contacto de RRHH, fecha de entrevista, sensaciones o salario negociado…">${escapeHtml(app.notes ?? "")}</textarea>
+
+      <div class="offer-foot">
+        <span class="offer-sector-label">${escapeHtml(formatSector(app.sector))}</span>
+        <div class="offer-actions">
+          <button type="button" class="btn btn-secondary btn-sm js-tracker-save">Guardar cambios</button>
+          ${app.applyUrl ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(app.applyUrl)}" target="_blank" rel="noopener noreferrer">Oferta ↗</a>` : ""}
+          <button type="button" class="btn btn-ghost btn-sm js-tracker-del">Quitar</button>
+        </div>
+      </div>
+    </article>`
+    )
+    .join("");
+
+  listEl.querySelectorAll(".tracker-card").forEach((card) => {
+    const id = card.dataset.appId;
+    card.querySelector(".js-tracker-status").addEventListener("change", (e) => {
+      void updateTrackedApp(id, { status: e.target.value });
+    });
+    card.querySelector(".js-tracker-save").addEventListener("click", () => {
+      void updateTrackedApp(id, {
+        status: card.querySelector(".js-tracker-status").value,
+        nextActionDate: card.querySelector(".js-tracker-date").value || null,
+        notes: card.querySelector(".js-tracker-notes").value
+      });
+    });
+    card.querySelector(".js-tracker-del").addEventListener("click", () => {
+      void removeTrackedApp(id);
+    });
+  });
+}
+
+// =========================================================================
+// ALERTAS / BÚSQUEDAS GUARDADAS
+// =========================================================================
+function renderSavedSearches() {
+  const bar = $("saved-searches-bar");
+  const list = $("saved-searches-list");
+  if (!state.savedSearches.length) {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.classList.remove("hidden");
+  list.innerHTML = state.savedSearches
+    .map(
+      (s) => `
+    <span class="saved-chip">
+      <button type="button" class="saved-chip-apply" data-search-id="${escapeHtml(s.id)}">
+        <span>${escapeHtml(s.name)}</span>
+        ${typeof s.matchingOffersCount === "number" ? `<span class="saved-chip-count">${s.matchingOffersCount}</span>` : ""}
+      </button>
+      <button type="button" class="saved-chip-del" data-del-search="${escapeHtml(s.id)}" aria-label="Eliminar alerta">×</button>
+    </span>`
+    )
+    .join("");
+
+  list.querySelectorAll("[data-search-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const s = state.savedSearches.find((x) => x.id === btn.dataset.searchId);
+      if (!s) return;
+      $("filter-query").value = s.query ?? "";
+      $("filter-location").value = s.municipality ?? "";
+      $("filter-radius").value = String(s.radiusKm ?? 40);
+      $("filter-direct-only").checked = Boolean(s.onlyDirectEmail);
+      state.quickSector = s.sector ?? "";
+      if ($("filter-use-profile")) $("filter-use-profile").checked = false;
+      renderQuickSectors();
+      void runMatch();
+      showToast(`Alerta "${s.name}" aplicada.`);
+    });
+  });
+
+  list.querySelectorAll("[data-del-search]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.delSearch;
+      if (state.user) {
+        await fetch(`/api/me/searches/${encodeURIComponent(id)}`, { method: "DELETE" });
+      }
+      state.savedSearches = state.savedSearches.filter((s) => s.id !== id);
+      if (!state.user) {
+        localStorage.setItem(STORAGE_SEARCHES_KEY, JSON.stringify(state.savedSearches));
+      }
+      renderSavedSearches();
+      showToast("Alerta eliminada.");
+    });
+  });
+}
+
+async function handleSaveCurrentSearch() {
+  const query = $("filter-query").value.trim() || undefined;
+  const municipality = $("filter-location").value.trim() || undefined;
+  const radiusKm = Number($("filter-radius").value) || 40;
+  const sector = state.quickSector || undefined;
+  const onlyDirectEmail = $("filter-direct-only").checked;
+
+  const nameParts = [
+    query,
+    sector ? formatSector(sector) : null,
+    municipality ? `${municipality} (${radiusKm} km)` : null,
+    onlyDirectEmail ? "Email directo" : null
+  ].filter(Boolean);
+  const name = nameParts.length > 0 ? nameParts.join(" · ").slice(0, 90) : "Todas las ofertas en España";
+
+  if (state.user) {
+    const res = await fetch("/api/me/searches", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, query, sector, municipality, radiusKm, onlyDirectEmail })
+    });
+    if (res.ok) {
+      const listRes = await fetch("/api/me/searches");
+      if (listRes.ok) {
+        const listData = await listRes.json();
+        state.savedSearches = listData.searches ?? [];
+      }
+      renderSavedSearches();
+      showToast(`Alerta "${name}" guardada en tu cuenta SQL.`);
+    }
+  } else {
+    const created = {
+      id: `local-s-${Date.now()}`,
+      name,
+      query,
+      sector,
+      municipality,
+      radiusKm,
+      onlyDirectEmail,
+      createdAt: new Date().toISOString()
+    };
+    state.savedSearches.unshift(created);
+    localStorage.setItem(STORAGE_SEARCHES_KEY, JSON.stringify(state.savedSearches.slice(0, 15)));
+    renderSavedSearches();
+    showToast(`Alerta "${name}" guardada en este navegador.`);
+  }
+}
+
+// =========================================================================
+// EXPLORADOR DE OFERTAS Y MATCHING 0-100
+// =========================================================================
+function renderOffersFromCache() {
+  if (!state.lastRenderedOffers.length) return;
+  const listEl = $("offers-list");
+
+  listEl.innerHTML = state.lastRenderedOffers
+    .map((item, idx) => {
+      const tracked = findTrackedByFingerprint(item.fingerprint || item.offerId);
+      const isDirect = item.canAutoEmail;
+      return `
+      <article class="offer-card">
+        <div class="offer-card-head">
+          <div class="company-mono" aria-hidden="true">${escapeHtml(getInitials(item.company))}</div>
+          <div class="offer-heading">
+            <h3 class="offer-title">${escapeHtml(item.title)}</h3>
+            <div class="offer-meta">
+              <strong>${escapeHtml(item.company)}</strong>
+              <span>· ${escapeHtml(item.locationText)}</span>
+            </div>
+          </div>
+          ${
+            typeof item.score === "number"
+              ? `<div class="score-ring ${item.score >= 70 ? "high" : ""}" title="Compatibilidad con tu perfil">
+                  <strong>${item.score}</strong>
+                  <span>encaje</span>
+                </div>`
+              : ""
+          }
+        </div>
+
+        <div class="offer-pills">
+          <span class="pill-tag pill-salary">${escapeHtml(item.salarySummary)}</span>
+          <span class="pill-tag ${isDirect ? "pill-direct" : ""}">${isDirect ? "Email directo" : "Portal oficial"}</span>
+          ${item.workplaceMode ? `<span class="pill-tag">${escapeHtml(WORKPLACE_LABELS[item.workplaceMode] ?? item.workplaceMode)}</span>` : ""}
+          ${tracked ? `<span class="pill-tag status-badge-${escapeHtml(tracked.status)}">${escapeHtml(TRACKER_STATUS_LABEL[tracked.status] ?? tracked.status)}</span>` : ""}
+        </div>
+
+        ${
+          item.reasons?.length
+            ? `<ul class="reasons-list">${item.reasons.slice(0, 3).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
+            : item.snippet
+              ? `<p class="offer-snippet">${escapeHtml(item.snippet)}</p>`
+              : ""
+        }
+
+        ${
+          item.missingRequirements?.length
+            ? `<div class="offer-pills"><span class="pill-tag pill-warn">Pendiente: ${escapeHtml(item.missingRequirements.join(", "))}</span></div>`
+            : ""
+        }
+
+        <div class="offer-foot">
+          <span class="offer-sector-label">${escapeHtml(formatSector(item.sector))}</span>
+          <div class="offer-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-track-save="${idx}">
+              ${tracked ? "En tablero" : "Guardar"}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" data-track-applied="${idx}">
+              Solicitada
+            </button>
+            ${
+              isDirect
+                ? `<button type="button" class="btn btn-primary btn-sm" data-email-idx="${idx}">Correo con CV</button>`
+                : item.applyUrl
+                  ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.applyUrl)}" target="_blank" rel="noopener noreferrer">Ver oferta ↗</a>`
+                  : ""
+            }
+          </div>
+        </div>
+      </article>`;
+    })
+    .join("");
+
+  listEl.querySelectorAll("[data-track-save]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = state.lastRenderedOffers[Number(btn.dataset.trackSave)];
+      if (item) void trackOffer(item, "guardada");
+    });
+  });
+
+  listEl.querySelectorAll("[data-track-applied]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = state.lastRenderedOffers[Number(btn.dataset.trackApplied)];
+      if (item) void trackOffer(item, "solicitada");
+    });
+  });
+
+  listEl.querySelectorAll("[data-email-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = state.lastRenderedOffers[Number(btn.dataset.emailIdx)];
+      if (!item) return;
+      if (!hasValidProfile()) {
+        showTab("perfil");
+        showToast("Completa tu nombre y correo en Mi Perfil para generar tu carta con CV.");
+        return;
+      }
+      void openEmailModal(item);
+    });
+  });
 }
 
 async function runMatch() {
@@ -348,6 +1271,7 @@ async function runMatch() {
       `Mostrando ${results.length} de ${data.totalMatches ?? results.length} ofertas encontradas${locNote}${secNote} (${totalAll} indexadas).`;
 
     if (results.length === 0) {
+      state.lastRenderedOffers = [];
       listEl.innerHTML = `
         <div class="empty-state">
           <h3>Sin resultados con estos filtros</h3>
@@ -356,60 +1280,27 @@ async function runMatch() {
       return;
     }
 
-    listEl.innerHTML = results
-      .map((o) => {
-        const isDirect = o.applicationChannel === "email_directo";
-        const distLabel = typeof o.location?.distanceKm === "number" ? ` · a ${o.location.distanceKm} km` : "";
-        return `
-      <article class="offer-card">
-        <div class="offer-card-head">
-          <div class="company-mono" aria-hidden="true">${escapeHtml(getInitials(o.company))}</div>
-          <div class="offer-heading">
-            <h3 class="offer-title">${escapeHtml(o.title)}</h3>
-            <div class="offer-meta">
-              <strong>${escapeHtml(o.company)}</strong>
-              <span>· ${escapeHtml(o.location?.municipality ?? "")}${o.location?.province ? `, ${escapeHtml(o.location.province)}` : ""}${distLabel}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="offer-pills">
-          <span class="pill-tag pill-salary">${escapeHtml(o.salary?.label ?? "Según convenio")}</span>
-          <span class="pill-tag ${isDirect ? "pill-direct" : ""}">${isDirect ? "Email directo" : "Portal oficial"}</span>
-          ${o.workplaceMode ? `<span class="pill-tag">${escapeHtml(WORKPLACE_LABELS[o.workplaceMode] ?? o.workplaceMode)}</span>` : ""}
-        </div>
-
-        ${o.descriptionSnippet ? `<p class="offer-snippet">${escapeHtml(o.descriptionSnippet)}</p>` : ""}
-
-        <div class="offer-foot">
-          <span class="offer-sector-label">${escapeHtml(formatSector(o.sector))}</span>
-          <div class="offer-actions">
-            ${
-              o.applyUrl
-                ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(o.applyUrl)}" target="_blank" rel="noopener noreferrer">Ver oferta ↗</a>`
-                : ""
-            }
-            ${
-              isDirect
-                ? `<button type="button" class="btn btn-primary btn-sm" data-need-profile="1">Preparar correo</button>`
-                : ""
-            }
-          </div>
-        </div>
-      </article>`;
-      })
-      .join("");
-
-    listEl.querySelectorAll("[data-need-profile]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        showTab("perfil");
-        showToast("Completa tu nombre y correo en el perfil para generar tu carta y adjuntar CV.");
-      });
+    state.lastRenderedOffers = results.map((o) => {
+      const distLabel = typeof o.location?.distanceKm === "number" ? ` · a ${o.location.distanceKm} km` : "";
+      return {
+        offerId: o.id,
+        fingerprint: o.fingerprint || o.id,
+        title: o.title,
+        company: o.company,
+        sector: o.sector,
+        locationText: `${o.location?.municipality ?? ""}${o.location?.province ? `, ${o.location.province}` : ""}${distLabel}`,
+        salarySummary: o.salary?.label ?? "Según convenio",
+        canAutoEmail: o.applicationChannel === "email_directo",
+        applyEmail: o.applyEmail ?? null,
+        applyUrl: o.applyUrl ?? null,
+        workplaceMode: o.workplaceMode ?? null,
+        snippet: o.descriptionSnippet ?? null
+      };
     });
+    renderOffersFromCache();
     return;
   }
 
-  // Modo personalizado con scoring 0–100 del perfil
   const effectiveProfile = {
     ...state.profile,
     location: {
@@ -450,69 +1341,30 @@ async function runMatch() {
     `${filtered.length} ofertas compatibles para ${effectiveProfile.fullName} (radio ${effectiveProfile.location.maxRadiusKm} km desde ${effectiveProfile.location.municipalityOrPostalCode}).`;
 
   if (filtered.length === 0) {
+    state.lastRenderedOffers = [];
     listEl.innerHTML = `
       <div class="empty-state">
         <h3>Sin ofertas compatibles con este filtro</h3>
         <p>Prueba a ampliar el radio en kilómetros, bajar el encaje mínimo o desactivar «Ordenar por mi perfil» para explorar las ${state.health?.totalOffers ?? ""} vacantes.</p>
       </div>`;
   } else {
-    listEl.innerHTML = filtered
-      .map(
-        (m, idx) => `
-      <article class="offer-card">
-        <div class="offer-card-head">
-          <div class="company-mono" aria-hidden="true">${escapeHtml(getInitials(m.company))}</div>
-          <div class="offer-heading">
-            <h3 class="offer-title">${escapeHtml(m.title)}</h3>
-            <div class="offer-meta">
-              <strong>${escapeHtml(m.company)}</strong>
-              <span>· ${escapeHtml(m.location)}${m.distanceKm !== null ? ` · a ${m.distanceKm} km` : ""}</span>
-            </div>
-          </div>
-          <div class="score-ring ${m.score >= 70 ? "high" : ""}" title="Compatibilidad con tu perfil">
-            <strong>${m.score}</strong>
-            <span>encaje</span>
-          </div>
-        </div>
-
-        <div class="offer-pills">
-          <span class="pill-tag pill-salary">${escapeHtml(m.salaryContext.summary)}</span>
-          <span class="pill-tag ${m.canAutoEmail ? "pill-direct" : ""}">${m.canAutoEmail ? "Email directo" : "Portal oficial"}</span>
-          <span class="pill-tag">${escapeHtml(WORKPLACE_LABELS[m.workplaceMode] ?? m.workplaceMode)}</span>
-        </div>
-
-        <ul class="reasons-list">
-          ${m.reasons.slice(0, 3).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
-        </ul>
-
-        ${
-          m.missingRequirements.length > 0
-            ? `<div class="offer-pills"><span class="pill-tag pill-warn">Pendiente: ${escapeHtml(m.missingRequirements.join(", "))}</span></div>`
-            : ""
-        }
-
-        <div class="offer-foot">
-          <span class="offer-sector-label">${escapeHtml(formatSector(m.sector))}</span>
-          <div class="offer-actions">
-            ${
-              m.canAutoEmail
-                ? `<button type="button" class="btn btn-primary btn-sm" data-email-idx="${idx}">Preparar correo con CV</button>`
-                : m.applyUrl
-                  ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(m.applyUrl)}" target="_blank" rel="noopener noreferrer">Inscribirme en portal ↗</a>`
-                  : ""
-            }
-          </div>
-        </div>
-      </article>`
-      )
-      .join("");
-
-    listEl.querySelectorAll("[data-email-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const match = state.lastMatches[Number(btn.dataset.emailIdx)];
-        if (match) void openEmailModal(match);
-      });
-    });
+    state.lastRenderedOffers = filtered.map((m) => ({
+      offerId: m.offerId,
+      fingerprint: m.fingerprint || m.offerId,
+      title: m.title,
+      company: m.company,
+      sector: m.sector,
+      score: m.score,
+      locationText: `${m.location}${m.distanceKm !== null ? ` · a ${m.distanceKm} km` : ""}`,
+      salarySummary: m.salaryContext.summary,
+      canAutoEmail: m.canAutoEmail,
+      applyEmail: m.applyEmail ?? null,
+      applyUrl: m.applyUrl ?? null,
+      workplaceMode: m.workplaceMode ?? null,
+      reasons: m.reasons ?? [],
+      missingRequirements: m.missingRequirements ?? []
+    }));
+    renderOffersFromCache();
   }
 
   const discarded = data.discarded ?? [];
@@ -524,17 +1376,20 @@ async function runMatch() {
     .join("");
 }
 
-async function openEmailModal(match) {
-  state.currentModalOffer = match;
-  $("modal-title").textContent = match.title;
-  $("modal-subtitle").textContent = `${match.company} · ${match.location}`;
+// =========================================================================
+// MODAL DE CORREO, CONVENIOS BOE E IA
+// =========================================================================
+async function openEmailModal(offer) {
+  state.currentModalOffer = offer;
+  $("modal-title").textContent = offer.title;
+  $("modal-subtitle").textContent = `${offer.company} · ${offer.locationText}`;
   $("modal-result").textContent = "";
   $("modal-warnings").classList.add("hidden");
 
   const res = await fetch("/api/draft-email", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ profile: state.profile, offerId: match.offerId })
+    body: JSON.stringify({ profile: state.profile, offerId: offer.offerId })
   });
   const data = await res.json();
   if (!res.ok) {
@@ -616,7 +1471,7 @@ async function sendModalEmail(dryRun) {
       recipientEmail: state.currentModalOffer.applyEmail,
       status: data.status
     });
-    showToast("Candidatura validada y registrada en tu historial.");
+    await trackOffer(state.currentModalOffer, data.sent ? "solicitada" : "guardada");
   }
 }
 
@@ -706,8 +1561,6 @@ function refreshAiPrompt() {
       `Resumen: ${profile.experienceSummary || "Sin resumen"}`,
       ""
     );
-  } else {
-    lines.push("Todavía no he rellenado mi perfil. Ayúdame a definirlo primero.", "");
   }
   if (top.length > 0) {
     lines.push("MIS MEJORES OFERTAS DETECTADAS HOY:");
@@ -727,11 +1580,11 @@ function refreshAiPrompt() {
 function renderHistory() {
   const items = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
   if (items.length === 0) {
-    $("history-summary").textContent = "Aún no has preparado ni simulado candidaturas en este navegador.";
+    $("history-summary").textContent = "Aún no has preparado ni simulado correos en este navegador.";
     $("history-list").innerHTML = "";
     return;
   }
-  $("history-summary").textContent = `${items.length} registros recientes guardados en este navegador:`;
+  $("history-summary").textContent = `${items.length} registros recientes:`;
   $("history-list").innerHTML = items
     .slice(0, 15)
     .map(
@@ -741,16 +1594,17 @@ function renderHistory() {
     .join("");
 }
 
-function loadDemoProfile(switchToOffers = false) {
+function loadDemoProfile() {
   const demo = {
-    id: "default",
+    id: state.user?.id || "default",
     active: true,
     fullName: "Laura Sánchez Gómez",
     replyToEmail: "laura.sanchez@ejemplo.es",
     phone: "+34 622 333 444",
     location: { municipalityOrPostalCode: "Madrid", maxRadiusKm: 40 },
     education: ["Grado en ADE", "Máster en Dirección Comercial"],
-    experienceSummary: "4 años en retail, coordinación de tienda y análisis administrativo en Madrid.",
+    experienceSummary:
+      "Gestioné durante 4 años equipos de 8 personas en retail y control administrativo, aumentando las ventas un 18% en Madrid.",
     experienceYears: 4,
     requirements: ["carnet_b", "tpv_caja"],
     languages: [{ language: "inglés", level: "B2" }],
@@ -759,7 +1613,7 @@ function loadDemoProfile(switchToOffers = false) {
     workSchedules: [],
     contractTypes: [],
     workplaceModes: [],
-    minAnnualGrossEur: 20000,
+    minAnnualGrossEur: 21000,
     exclusions: { blockedCompanies: [], blockedDomains: [], noOwnVehicle: false, excludedTags: [] },
     sendingPolicy: { mode: "dry_run", paused: false, maxPerDay: 10, maxPerHour: 5, cooldownDaysPerRecipient: 30 },
     updatedAt: new Date().toISOString()
@@ -768,24 +1622,14 @@ function loadDemoProfile(switchToOffers = false) {
   localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(demo));
   fillFormFromProfile(demo);
   $("filter-use-profile").checked = true;
-  showToast("Perfil de ejemplo cargado. Calculando encaje sobre las ofertas…");
-  if (switchToOffers) showTab("ofertas");
-  void runMatch();
+  showToast("Perfil de ejemplo cargado. Calculando encaje y CV Coach…");
+  void Promise.all([runMatch(), runCvCoach()]);
 }
 
 let searchTimer = null;
 function scheduleSearch() {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => void runMatch(), 240);
-}
-
-async function copyText(text, successMsg) {
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast(successMsg);
-  } catch {
-    showToast("No se pudo acceder al portapapeles.");
-  }
 }
 
 async function init() {
@@ -803,23 +1647,44 @@ async function init() {
   });
 
   $("btn-banner-profile").addEventListener("click", () => showTab("perfil"));
-  $("btn-banner-demo").addEventListener("click", () => loadDemoProfile(false));
-  $("btn-demo-profile").addEventListener("click", () => loadDemoProfile(false));
-  $("btn-clear-profile").addEventListener("click", () => {
+  $("btn-banner-auth").addEventListener("click", openAuthModal);
+  $("btn-profile-login-cta").addEventListener("click", openAuthModal);
+  $("btn-banner-demo").addEventListener("click", loadDemoProfile);
+  $("btn-demo-profile").addEventListener("click", loadDemoProfile);
+  $("btn-tracker-explore").addEventListener("click", () => showTab("ofertas"));
+
+  $("btn-clear-profile").addEventListener("click", async () => {
+    if (state.user) {
+      await fetch("/api/me/profile", { method: "DELETE" });
+    }
     state.profile = null;
     state.cv = null;
+    state.cvText = "";
     state.selectedSectors.clear();
     state.selectedReqs.clear();
     localStorage.removeItem(STORAGE_PROFILE_KEY);
+    localStorage.removeItem(STORAGE_CV_TEXT_KEY);
     $("profile-form").reset();
+    $("cv-paste-text").value = "";
     $("radius-label").textContent = "40 km";
     renderChips("sectors-chips", SECTOR_OPTIONS, state.selectedSectors);
     renderChips("reqs-chips", REQUIREMENT_OPTIONS, state.selectedReqs);
     renderCvStatus();
     updateProfileChrome();
-    showToast("Perfil eliminado del navegador.");
-    void runMatch();
+    showToast("Perfil limpiado.");
+    await Promise.all([runMatch(), runCvCoach()]);
   });
+
+  // Auth modal events
+  $("auth-modal-close").addEventListener("click", closeAuthModal);
+  $("auth-modal").addEventListener("click", (e) => {
+    if (e.target === $("auth-modal")) closeAuthModal();
+  });
+  document.querySelectorAll(".auth-tab").forEach((btn) => {
+    btn.addEventListener("click", () => setAuthMode(btn.dataset.authMode));
+  });
+  $("btn-google-signin").addEventListener("click", () => void handleGoogleSignIn());
+  $("auth-email-form").addEventListener("submit", (e) => void handleEmailAuthSubmit(e));
 
   $("p-radius").addEventListener("input", () => {
     $("radius-label").textContent = `${$("p-radius").value} km`;
@@ -855,6 +1720,8 @@ async function init() {
       $("profile-feedback").textContent = "Pega al menos un párrafo de tu CV para analizarlo.";
       return;
     }
+    state.cvText = text;
+    localStorage.setItem(STORAGE_CV_TEXT_KEY, text);
     const res = await fetch("/api/parse-cv-text", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -874,17 +1741,26 @@ async function init() {
     renderChips("reqs-chips", REQUIREMENT_OPTIONS, state.selectedReqs);
     $("profile-feedback").className = "feedback ok";
     $("profile-feedback").textContent = "Datos detectados. Revisa tu nombre y pulsa Guardar perfil.";
-    showToast("Datos extraídos automáticamente de tu CV.");
+    showToast("Datos extraídos y CV Coach actualizado.");
+    void runCvCoach();
   });
 
-  // Guardar perfil
+  // Guardar perfil (SQL si autenticado, localStorage/local file si invitado)
   $("profile-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const profile = collectProfileFromForm();
-    const res = await fetch("/api/profile", {
-      method: "POST",
+    const cvText = $("cv-paste-text").value.trim();
+    state.cvText = cvText;
+    localStorage.setItem(STORAGE_CV_TEXT_KEY, cvText);
+
+    const endpoint = state.user ? "/api/me/profile" : "/api/profile";
+    const method = state.user ? "PUT" : "POST";
+    const payload = state.user ? { profile, cvText } : profile;
+
+    const res = await fetch(endpoint, {
+      method,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(profile)
+      body: JSON.stringify(payload)
     });
     const data = await res.json();
     if (!res.ok) {
@@ -897,14 +1773,40 @@ async function init() {
     $("filter-use-profile").checked = true;
     updateProfileChrome();
     $("profile-feedback").className = "feedback ok";
-    $("profile-feedback").textContent = "Perfil guardado correctamente.";
-    showToast("Perfil guardado. Calculando tus mejores ofertas…");
+    $("profile-feedback").textContent = state.user
+      ? "Perfil guardado en PostgreSQL (tu cuenta)."
+      : "Perfil guardado en este navegador.";
+    showToast(
+      state.user
+        ? "Perfil sincronizado en tu cuenta SQL."
+        : "Perfil guardado. Inicia sesión cuando quieras sincronizarlo en la nube."
+    );
+    await runCvCoach();
     showTab("ofertas");
     await runMatch();
   });
 
-  // Filtros de ofertas
+  // CV Coach buttons
+  $("btn-run-coach").addEventListener("click", async () => {
+    await runCvCoach();
+    $("cv-coach-section").scrollIntoView({ behavior: "smooth" });
+    showToast("Diagnóstico de CV actualizado frente a las ofertas de hoy.");
+  });
+  $("btn-refresh-coach").addEventListener("click", () => void runCvCoach());
+  $("btn-copy-coach-prompt").addEventListener("click", () => {
+    if (!state.lastCoachReport?.aiRewritePrompt) {
+      showToast("Analiza primero tu CV para generar el diagnóstico.");
+      return;
+    }
+    void copyText(
+      state.lastCoachReport.aiRewritePrompt,
+      "Diagnóstico de CV copiado. Pégalo en ChatGPT, Claude o Gemini."
+    );
+  });
+
+  // Filtros de ofertas y alertas
   $("btn-run-match").addEventListener("click", () => void runMatch());
+  $("btn-save-search").addEventListener("click", () => void handleSaveCurrentSearch());
   $("filter-min-score").addEventListener("change", () => void runMatch());
   $("filter-direct-only").addEventListener("change", () => void runMatch());
   $("filter-use-profile").addEventListener("change", () => void runMatch());
@@ -929,6 +1831,9 @@ async function init() {
   });
   $("btn-send-dry").addEventListener("click", () => void sendModalEmail(true));
   $("btn-send-smtp").addEventListener("click", () => void sendModalEmail(false));
+  $("btn-open-gmail").addEventListener("click", () => {
+    if (state.currentModalOffer) void trackOffer(state.currentModalOffer, "solicitada");
+  });
 
   // IA / MCP copy buttons
   $("btn-copy-prompt").addEventListener("click", () => {
@@ -947,7 +1852,10 @@ async function init() {
 
   // Atajos de teclado
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeEmailModal();
+    if (e.key === "Escape") {
+      closeEmailModal();
+      closeAuthModal();
+    }
     if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName ?? "")) {
       e.preventDefault();
       showTab("ofertas");
@@ -955,10 +1863,19 @@ async function init() {
     }
   });
 
-  // Cargar salud del servidor
+  // Cargar salud del servidor y estado de cuenta
   const healthRes = await fetch("/api/health");
   state.health = await healthRes.json();
-  const modeLabel = state.health.mode === "cloud" ? "Web pública" : "Modo local";
+  state.auth = {
+    dbEnabled: Boolean(state.health.dbEnabled),
+    authEnabled: Boolean(state.health.authEnabled),
+    googleEnabled: Boolean(state.health.googleEnabled)
+  };
+  const modeLabel = state.health.dbEnabled
+    ? "SQL activo"
+    : state.health.mode === "cloud"
+      ? "Web pública"
+      : "Modo local";
   $("server-status").innerHTML = `
     <span class="live-chip">
       <span class="pulse-dot" aria-hidden="true"></span>
@@ -966,26 +1883,7 @@ async function init() {
     </span>
   `;
 
-  // Cargar perfil guardado
-  const localStored = localStorage.getItem(STORAGE_PROFILE_KEY);
-  if (localStored) {
-    try {
-      state.profile = JSON.parse(localStored);
-      fillFormFromProfile(state.profile);
-    } catch {
-      // ignorar JSON corrupto
-    }
-  } else if (state.health.mode === "local") {
-    const pRes = await fetch("/api/profile");
-    const pData = await pRes.json();
-    if (pData.found && pData.profile) {
-      state.profile = pData.profile;
-      fillFormFromProfile(pData.profile);
-    }
-  }
-
-  updateProfileChrome();
-  await Promise.all([runMatch(), loadConventions()]);
+  await Promise.all([loadAccountState(), loadConventions()]);
   refreshAiPrompt();
 }
 

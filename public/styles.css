@@ -1514,3 +1514,570 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================================================
+   AUTH HEADER, SAVED SEARCHES, CANDIDATURAS TRACKER & CV COACH
+   ========================================================================= */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.nav-counter-neutral {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.22rem 0.45rem 0.22rem 0.28rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f7f4ee;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-signout {
+  border: none;
+  background: var(--paper-soft);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.user-signout:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* SAVED SEARCHES BAR */
+.saved-searches-bar {
+  margin-top: 0.85rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.saved-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.saved-searches-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.saved-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.24rem 0.35rem 0.24rem 0.68rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.saved-chip-apply {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.saved-chip-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: var(--surface);
+  color: var(--accent);
+  padding: 0.06rem 0.38rem;
+  border-radius: 999px;
+}
+
+.saved-chip-del {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+  line-height: 1;
+  padding: 0.1rem 0.32rem;
+  border-radius: 999px;
+}
+
+.saved-chip-del:hover {
+  background: rgba(22, 21, 19, 0.08);
+  color: var(--ink);
+}
+
+/* KPI STRIP & TRACKER */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.kpi-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.kpi-value.kpi-accent {
+  color: var(--accent);
+}
+
+.kpi-value.kpi-emerald {
+  color: var(--emerald);
+}
+
+.kpi-sub {
+  font-size: 0.77rem;
+  color: var(--ink-soft);
+}
+
+.tracker-filter-bar {
+  margin-bottom: 1rem;
+}
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1rem;
+}
+
+.tracker-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.tracker-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.tracker-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.tracker-controls select,
+.tracker-controls input,
+.tracker-notes {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+  font-size: 0.82rem;
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.tracker-notes {
+  resize: vertical;
+  min-height: 58px;
+}
+
+.status-badge-guardada {
+  background: var(--paper-soft);
+  color: var(--ink-soft);
+}
+.status-badge-solicitada {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+.status-badge-en_proceso {
+  background: var(--ochre-bg);
+  color: var(--ochre);
+  border-color: var(--ochre-line);
+}
+.status-badge-entrevista {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+.status-badge-oferta {
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  border-color: var(--emerald-line);
+}
+.status-badge-descartada {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-line);
+}
+
+/* PROFILE COMPLETION STRIP */
+.completion-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.05rem 1.3rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-xs);
+}
+
+.completion-left {
+  flex: 1 1 320px;
+}
+
+.completion-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 0.45rem;
+}
+
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--emerald));
+  transition: width 0.35s ease;
+}
+
+.completion-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.completion-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* CV COACH STUDIO */
+.coach-section {
+  margin-top: 1.35rem;
+}
+
+.coach-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.2rem;
+}
+
+.coach-header h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+}
+
+.coach-header p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+}
+
+.coach-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.coach-score-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 2.5px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.coach-score-ring strong {
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.coach-score-ring span {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.coach-subhead {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.pillars-list,
+.coach-actions-list,
+.coach-reqs-list,
+.coach-salary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pillar-row {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.68rem 0.8rem;
+}
+
+.pillar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.pillar-summary {
+  margin: 0.35rem 0 0;
+  font-size: 0.77rem;
+  color: var(--ink-soft);
+}
+
+.kw-present {
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  border-color: var(--emerald-line);
+}
+
+.kw-missing {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px dashed var(--accent-line);
+}
+
+.coach-action-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.88rem;
+}
+
+.coach-action-card.prio-media {
+  border-left-color: var(--ochre);
+}
+
+.coach-action-card.prio-baja {
+  border-left-color: var(--emerald);
+}
+
+.coach-action-card strong {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+
+.coach-action-card p {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--ink-soft);
+}
+
+.coach-req-item,
+.coach-salary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.58rem 0.78rem;
+  font-size: 0.81rem;
+}
+
+.coach-salary-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+/* AUTH MODAL */
+.modal-compact {
+  max-width: 460px;
+}
+
+.btn-google {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-google:hover {
+  background: var(--surface-subtle);
+  border-color: var(--ink);
+}
+
+.auth-google-note {
+  font-size: 0.79rem;
+  color: var(--ink-soft);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  background: var(--paper-soft);
+  padding: 0.25rem;
+  border-radius: 10px;
+  margin-bottom: 0.95rem;
+}
+
+.auth-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.auth-footnote {
+  margin: 0.95rem 0 0;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-grid,
+  .tracker-grid,
+  .tracker-controls {
+    grid-template-columns: 1fr;
+  }
+}
