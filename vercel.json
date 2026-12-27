@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "{dist/**,data/convenios/**,data/geo/**,data/index/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.mjs" },
+    { "source": "/mcp", "destination": "/api/index.mjs" },
+    { "source": "/health", "destination": "/api/index.mjs" }
+  ]
+}

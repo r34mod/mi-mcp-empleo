@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSourcesConfig, runIndexingPipeline } from "../indexer/pipeline.js";
 import { readJobIndex, writeJobIndexAtomic } from "../indexer/store.js";
+import { loadLocalEnvIfPresent } from "./check-sources.js";
 
 function parseArgs(argv: string[]) {
   const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -10,6 +11,7 @@ function parseArgs(argv: string[]) {
   let outPath = resolve(projectRoot, "data/index/jobs.json");
   let onlySourceId: string | undefined;
   let offlineOnly = false;
+  let forceRefresh = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -21,16 +23,19 @@ function parseArgs(argv: string[]) {
       onlySourceId = argv[++i];
     } else if (arg === "--offline") {
       offlineOnly = true;
+    } else if (arg === "--force") {
+      forceRefresh = true;
     }
   }
 
-  return { projectRoot, sourcesPath, outPath, onlySourceId, offlineOnly };
+  return { projectRoot, sourcesPath, outPath, onlySourceId, offlineOnly, forceRefresh };
 }
 
 async function main() {
-  const { projectRoot, sourcesPath, outPath, onlySourceId, offlineOnly } = parseArgs(
+  const { projectRoot, sourcesPath, outPath, onlySourceId, offlineOnly, forceRefresh } = parseArgs(
     process.argv.slice(2)
   );
+  loadLocalEnvIfPresent(projectRoot);
 
   let sources = loadSourcesConfig(sourcesPath);
   if (onlySourceId) {
@@ -46,7 +51,8 @@ async function main() {
   const index = await runIndexingPipeline({
     sources,
     previousIndex,
-    baseDir: projectRoot
+    baseDir: projectRoot,
+    forceRefresh
   });
 
   writeJobIndexAtomic(outPath, index);

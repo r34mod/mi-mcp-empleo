@@ -3,6 +3,7 @@ dist/
 coverage/
 .env
 .env.local
+.vercel
 data/private/
 *.log
 .DS_Store

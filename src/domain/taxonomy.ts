@@ -2,6 +2,7 @@ export const SECTORS = [
   "comercio_retail",
   "hosteleria_turismo",
   "administracion_finanzas",
+  "juridico_legal",
   "educacion_formacion",
   "logistica_transporte",
   "sanidad_cuidados",
@@ -57,6 +58,7 @@ export const NON_TECH_REQUIREMENTS = [
   "tpv_caja",
   "prl_basico",
   "colegiacion_sanitaria",
+  "colegiacion_abogacia",
   "tpc_construccion",
   "tip_seguridad",
   "carnet_fitosanitarios"

@@ -86,13 +86,13 @@ export const ApplicationInfoSchema = z
   .refine(
     (data) => {
       if (data.channel === "email_directo") {
-        return Boolean(data.email || data.url);
+        return Boolean(data.email);
       }
       return Boolean(data.url);
     },
     {
       message:
-        "Las ofertas con canal ats_web o portal_externo requieren url; email_directo requiere email o url."
+        "Las ofertas con canal email_directo requieren email válido; ats_web y portal_externo requieren url."
     }
   );
 
@@ -136,8 +136,9 @@ export const JobIndexSchema = z.object({
     z.object({
       sourceId: z.string().min(1),
       adapter: z.string().min(1),
-      status: z.enum(["ok", "stale", "error"]),
+      status: z.enum(["ok", "stale", "error", "skipped_fresh"]),
       offerCount: z.number().int().nonnegative(),
+      lastFetchedAt: z.string().datetime({ offset: true }).optional(),
       errorMessage: z.string().optional()
     })
   ),

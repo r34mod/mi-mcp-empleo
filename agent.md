@@ -24,7 +24,7 @@ El objetivo final es un flujo **fluido, sencillo y fiable**:
 ### Ya implementado (MVP actual)
 
 - **Esquema de dominio (`src/domain/`)**: `JobOffer` validado con Zod, taxonomía laboral española (`SECTORS`, jornadas, contratos, requisitos no-tech, canales `ats_web` / `email_directo` / `portal_externo`).
-- **Conectores ATS y agregadores modulares (`src/adapters/`)**: `Workday`, `SAP SuccessFactors`, `TalentClue`, `Viterbit`, `Greenhouse`, `Lever`, `Personio`, `Adzuna España` y `GenericFeed` (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local/remoto), con cliente HTTP respetuoso (`PoliteHttpClient`).
+- **Conectores ATS y agregadores modulares (`src/adapters/`)**: `Workday`, `SAP SuccessFactors`, `TalentClue`, `Viterbit`, `Greenhouse`, `Lever`, `Personio`, `SmartRecruiters`, `Adzuna España` y `GenericFeed` (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local/remoto), con cliente HTTP respetuoso (`PoliteHttpClient`), metadatos de fuentes (`category`, `sectors`, `scope`, `refreshIntervalHours`) y auditoría sin escritura (`npm run sources:check`).
 - **Pipeline de indexación (`src/indexer/`, `src/cli/crawl.ts`)**: normalización, deduplicación por `fingerprint`, persistencia atómica y *stale carry-over* cuando una fuente falla.
 - **Geolocalización española (`src/geo/`)**: resolución de municipios, provincias, códigos INE y códigos postales con cálculo de distancia Haversine por radio en km.
 - **Normalizador y clasificador (`src/normalizer/`)**: detección de 13 sectores españoles, jornada, contrato, idiomas (MCER), requisitos no-tech (incl. TIP seguridad, TPC construcción, ADR, carnet D, fitosanitarios), salario publicado y extracción inteligente de email de candidatura (ignorando `noreply`/`rgpd`/`dpo`).

@@ -67,11 +67,15 @@ export class SpanishGeoResolver {
     }
   }
 
-  static fromDefaultDataset(): SpanishGeoResolver {
-    const filePath = fileURLToPath(new URL("../../data/geo/municipios-es.json", import.meta.url));
+  static fromFile(filePath: string): SpanishGeoResolver {
     const raw = JSON.parse(readFileSync(filePath, "utf8"));
     const entries = z.array(MunicipalityEntrySchema).parse(raw);
     return new SpanishGeoResolver(entries);
+  }
+
+  static fromDefaultDataset(): SpanishGeoResolver {
+    const filePath = fileURLToPath(new URL("../../data/geo/municipios-es.json", import.meta.url));
+    return SpanishGeoResolver.fromFile(filePath);
   }
 
   extractPostalCode(text?: string): string | undefined {

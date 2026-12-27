@@ -19,6 +19,8 @@ export interface IndexingOptions {
   baseDir?: string;
   staleDays?: number;
   concurrency?: number;
+  /** Si es true, omite el refreshIntervalHours y consulta todas las fuentes habilitadas. */
+  forceRefresh?: boolean;
 }
 
 export function loadSourcesConfig(filePath: string): JobSourceConfig[] {
@@ -27,11 +29,63 @@ export function loadSourcesConfig(filePath: string): JobSourceConfig[] {
 }
 
 /**
+ * Determina si una fuente debe volver a consultarse según su `refreshIntervalHours`
+ * y la marca temporal de su última descarga exitosa en el índice previo.
+ */
+export function isSourceDueForRefresh(
+  source: JobSourceConfig,
+  previousSummary: JobIndex["sourcesSummary"][number] | undefined,
+  now: Date = new Date(),
+  fallbackGeneratedAt?: string
+): boolean {
+  if (!source.refreshIntervalHours || !previousSummary) {
+    return true;
+  }
+  if (previousSummary.status !== "ok" && previousSummary.status !== "skipped_fresh") {
+    return true;
+  }
+  const refIso = previousSummary.lastFetchedAt ?? fallbackGeneratedAt;
+  if (!refIso) return true;
+  const lastMs = Date.parse(refIso);
+  if (!Number.isFinite(lastMs)) return true;
+  const elapsedMs = now.getTime() - lastMs;
+  return elapsedMs >= source.refreshIntervalHours * 3_600_000;
+}
+
+/**
+ * Filtra las fuentes habilitadas devolviendo cuáles toca refrescar ahora y cuáles
+ * siguen vigentes dentro de su `refreshIntervalHours`.
+ */
+export function filterSourcesDueForRefresh(
+  sources: readonly JobSourceConfig[],
+  previousIndex?: JobIndex,
+  now: Date = new Date()
+): { due: JobSourceConfig[]; fresh: JobSourceConfig[] } {
+  const summaryById = new Map(
+    (previousIndex?.sourcesSummary ?? []).map((entry) => [entry.sourceId, entry])
+  );
+  const due: JobSourceConfig[] = [];
+  const fresh: JobSourceConfig[] = [];
+
+  for (const source of sources) {
+    if (!source.enabled) continue;
+    const prev = summaryById.get(source.id);
+    if (isSourceDueForRefresh(source, prev, now, previousIndex?.generatedAt)) {
+      due.push(source);
+    } else {
+      fresh.push(source);
+    }
+  }
+
+  return { due, fresh };
+}
+
+/**
  * Ejecuta el pipeline completo de indexación:
- * 1. Invoca cada conector habilitado de forma acotada
+ * 1. Invoca cada conector habilitado cuya ventana `refreshIntervalHours` haya vencido
  * 2. Normaliza ofertas crudas a JobOffer (geo + requisitos no-tech + convenio BOE)
  * 3. Deduplica por fingerprint conservando `firstSeenAt` histórico
- * 4. Mantiene ofertas previas (`stale carry-over`) si un origen falla temporalmente
+ * 4. Mantiene ofertas previas (`stale carry-over` o `skipped_fresh`) si un origen falla o sigue vigente
  */
 export async function runIndexingPipeline(options: IndexingOptions): Promise<JobIndex> {
   const now = options.now ?? new Date();
@@ -46,6 +100,9 @@ export async function runIndexingPipeline(options: IndexingOptions): Promise<Job
 
   const previousById = new Map<string, JobOffer>();
   const previousBySource = new Map<string, JobOffer[]>();
+  const previousSummaryBySource = new Map(
+    (options.previousIndex?.sourcesSummary ?? []).map((entry) => [entry.sourceId, entry])
+  );
   for (const prevOffer of options.previousIndex?.offers ?? []) {
     previousById.set(prevOffer.id, prevOffer);
     const list = previousBySource.get(prevOffer.source.boardId) ?? [];
@@ -58,6 +115,27 @@ export async function runIndexingPipeline(options: IndexingOptions): Promise<Job
   const offersByFingerprint = new Map<string, JobOffer>();
 
   const processSource = async (source: JobSourceConfig): Promise<void> => {
+    const prevSummary = previousSummaryBySource.get(source.id);
+    if (
+      !options.forceRefresh &&
+      !isSourceDueForRefresh(source, prevSummary, now, options.previousIndex?.generatedAt)
+    ) {
+      const cached = previousBySource.get(source.id) ?? [];
+      for (const offer of cached) {
+        if (!offersByFingerprint.has(offer.fingerprint)) {
+          offersByFingerprint.set(offer.fingerprint, offer);
+        }
+      }
+      sourcesSummary.push({
+        sourceId: source.id,
+        adapter: source.adapter,
+        status: "skipped_fresh",
+        offerCount: cached.length,
+        lastFetchedAt: prevSummary?.lastFetchedAt ?? options.previousIndex?.generatedAt
+      });
+      return;
+    }
+
     const adapter = registry.get(source.adapter);
     try {
       adapter.validateConfig(source);
@@ -90,7 +168,8 @@ export async function runIndexingPipeline(options: IndexingOptions): Promise<Job
         sourceId: source.id,
         adapter: source.adapter,
         status: "ok",
-        offerCount: acceptedCount
+        offerCount: acceptedCount,
+        lastFetchedAt: nowIso
       });
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : String(err);
@@ -109,6 +188,7 @@ export async function runIndexingPipeline(options: IndexingOptions): Promise<Job
         adapter: source.adapter,
         status: carried.length > 0 ? "stale" : "error",
         offerCount: carried.length,
+        lastFetchedAt: prevSummary?.lastFetchedAt,
         errorMessage
       });
     }

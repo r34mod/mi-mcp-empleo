@@ -24,11 +24,25 @@ export const ADAPTER_NAMES = [
   "greenhouse",
   "lever",
   "personio",
+  "smartrecruiters",
   "adzuna",
   "generic-feed"
 ] as const;
 
 export type AdapterName = (typeof ADAPTER_NAMES)[number];
+
+export const SOURCE_CATEGORIES = [
+  "gran_empresa",
+  "pyme_agregador",
+  "sector_publico",
+  "ett"
+] as const;
+
+export type SourceCategory = (typeof SOURCE_CATEGORIES)[number];
+
+export const SOURCE_SCOPES = ["nacional", "autonomico", "provincial"] as const;
+
+export type SourceScope = (typeof SOURCE_SCOPES)[number];
 
 export const JobSourceConfigSchema = z.object({
   id: z.string().min(2),
@@ -41,10 +55,19 @@ export const JobSourceConfigSchema = z.object({
    * - successfactors: "careers.empresa.com" o "host/ruta"
    * - talentclue: "tenant/clientId"
    * - viterbit: "empresa.viterbit.site" o URL del portal
+   * - greenhouse: "boardToken"
+   * - lever: "companySlug"
+   * - personio: "empresa" o "empresa.jobs.personio.de"
+   * - smartrecruiters: "CompanyIdentifier" o "CompanyIdentifier/es"
+   * - adzuna: "es" o "es/<provincia>"
    * - generic-feed: URL pública (HTML JSON-LD / RSS / JSON) o ruta local "file://..."
    */
   board: z.string().min(1),
   query: z.string().optional(),
+  category: z.enum(SOURCE_CATEGORIES).optional(),
+  sectors: z.array(z.enum(SECTORS)).optional(),
+  scope: z.enum(SOURCE_SCOPES).optional(),
+  refreshIntervalHours: z.number().positive().max(720).optional(),
   defaultSector: z.enum(SECTORS).optional(),
   defaultProvince: z.string().optional(),
   maxPostings: z.number().int().positive().max(1000).optional(),

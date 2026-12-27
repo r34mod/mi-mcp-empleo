@@ -16,37 +16,43 @@ const SECTOR_RULES: ReadonlyArray<{ sector: Sector; patterns: RegExp[] }> = [
   {
     sector: "educacion_formacion",
     patterns: [
-      /\b(profesor|maestro|docente|educador|orientador escolar|pedagog|colegio|instituto|academia|escuela infantil|guarderia|formacion profesional|eso|bachillerato)\b/
+      /\b(profesora?|maestr[oa]|docente|educadora?|orientadora? escolar|pedagog[oa]?|colegio|colegio privado|colegio concertado|concertad[oa]|oposiciones|instituto|academia|escuela infantil|guarderia|formacion profesional|eso|bachillerato|tutora? escolar|centro concertado)\b/
     ]
   },
   {
     sector: "hosteleria_turismo",
     patterns: [
-      /\b(camarero|cocinero|barista|bartender|ayudante de cocina|jefe de cocina|jefe de sala|maitre|restaurante|cafeteria|hotel|recepcionista de hotel|camarera de pisos|hosteleria|fregaplatos|pizzero)\b/
+      /\b(camarer[oa]|cociner[oa]|barista|bartender|ayudante de cocina|jef[ea] de cocina|jef[ea] de sala|maitre|restaurante|cafeteria|hotel|recepcionista de hotel|camarera de pisos|hosteleria|fregaplatos|pizzer[oa])\b/
     ]
   },
   {
     sector: "comercio_retail",
     patterns: [
-      /\b(cajero|reponedor|dependiente|vendedor de tienda|encargado de tienda|store manager|supermercado|hipermercado|retail|comercio|escaparatista|charcutero|carnicero|pescadero|frutero|panadero tienda)\b/
+      /\b(cajer[oa]|reponedora?|dependient[ae]|vendedora? de tienda|tienda de ropa|moda|textil|boutique|encargad[oa] de tienda|store manager|supermercado|hipermercado|retail|comercio|escaparatista|visual merchandiser|charcuter[oa]|carnicer[oa]|pescader[oa]|fruter[oa]|panader[oa] tienda|sales assistant|alimentacion tienda)\b/
     ]
   },
   {
     sector: "logistica_transporte",
     patterns: [
-      /\b(mozo de almacen|carretillero|repartidor|conductor|chofer|transportista|logistica|almacen|preparador de pedidos|picking|paqueteria|ultima milla|trafico y transporte|conductor autobus|conductor autocar|mensajero)\b/
+      /\b(moz[oa] de almacen|carretiller[oa]|repartidora?|conductora?|chofer|transportista|logistica|almacen|preparadora? de pedidos|picking|paqueteria|ultima milla|trafico y transporte|conductora? autobus|conductora? autocar|mensajer[oa])\b/
+    ]
+  },
+  {
+    sector: "juridico_legal",
+    patterns: [
+      /\b(abogad[oa]|letrad[oa]|jurista|despacho de abogados|asesoria juridica|procuradora?|derecho laboral|derecho mercantil|derecho fiscal|derecho civil|derecho penal|derecho procesal|compliance officer|abogacia|paralegal|colegio de abogados|icam|icab)\b/
     ]
   },
   {
     sector: "administracion_finanzas",
     patterns: [
-      /\b(administrativo|auxiliar administrativo|oficial administrativo|contable|contabilidad|ade|fiscal|asesor laboral|nominas|facturacion|tesoreria|auditor|controller|back office|secretariado|banca|gestor bancario|abogado|juridico|recursos humanos|rrhh|tecnico de seleccion)\b/
+      /\b(administrativ[oa]|auxiliar administrativ[oa]|oficial administrativ[oa]|contable|contabilidad|ade|fiscal|asesora? laboral|nominas|facturacion|tesoreria|auditora?|auditoria|controller|back office|secretariado|banca|gestora? bancari[oa]|recursos humanos|rrhh|tecnic[oa] de seleccion|analista financiero|financier[oa])\b/
     ]
   },
   {
     sector: "sanidad_cuidados",
     patterns: [
-      /\b(enfermero|medico|fisioterapeuta|farmaceutico|auxiliar de enfermeria|tcae|gerocultor|clinica|hospital|odontologo|psicologo|nutricionista|cuidados|residencia mayores|terapeuta ocupacional|higienista dental|optico|veterinario clinica)\b/
+      /\b(farmaceutic[oa]|farmacia|oficina de farmacia|tecnic[oa] de farmacia|tecnic[oa] en farmacia|auxiliar de farmacia|parafarmacia|adjunt[oa] de farmacia|sustitut[oa] de farmacia|enfermer[oa]|medic[oa]|fisioterapeuta|auxiliar de enfermeria|tcae|gerocultora?|clinica|hospital|odontolog[oa]|psicolog[oa]|nutricionista|cuidados|residencia mayores|terapeuta ocupacional|higienista dental|optic[oa]|veterinari[oa] clinica)\b/
     ]
   },
   {
@@ -193,7 +199,8 @@ const REQUIREMENT_PATTERNS: ReadonlyArray<{ tag: NonTechRequirement; pattern: Re
   { tag: "disponibilidad_turnos", pattern: /\b(disponibilidad para turnos|disponibilidad horaria|turnos rotativos|fines de semana y festivos)\b/ },
   { tag: "tpv_caja", pattern: /\b(manejo de tpv|tpv|arqueo de caja|cobro en caja|manejo de caja)\b/ },
   { tag: "prl_basico", pattern: /\b(prl|prevencion de riesgos laborales|curso 60 horas|curso 20 horas)\b/ },
-  { tag: "colegiacion_sanitaria", pattern: /\b(colegiacion|colegiado|numero de colegiado)\b/ },
+  { tag: "colegiacion_sanitaria", pattern: /\b(colegiacion sanitaria|colegio de farmaceuticos|colegio de enfermeria|colegio de medicos|colegiacion farmaceutica)\b/ },
+  { tag: "colegiacion_abogacia", pattern: /\b(colegiacion abogacia|colegio de abogados|icam|icab|abogad[oa] colegiad[oa]|letrad[oa] colegiad[oa]|master de acceso a la abogacia|colegiad[oa] ejerciente)\b/ },
   { tag: "tpc_construccion", pattern: /\b(tpc|tarjeta profesional de la construccion)\b/ },
   { tag: "tip_seguridad", pattern: /\b(tip en vigor|tip de vigilante|tarjeta de identidad profesional|habilitacion vigilante|vigilante habilitado)\b/ },
   { tag: "carnet_fitosanitarios", pattern: /\b(carnet de fitosanitarios|aplicador de fitosanitarios|productos fitosanitarios|manipulador fitosanitarios)\b/ }
@@ -218,6 +225,19 @@ export function extractRequirements(text: string): JobRequirements {
   for (const { tag, pattern } of REQUIREMENT_PATTERNS) {
     if (pattern.test(norm)) {
       tags.add(tag);
+    }
+  }
+
+  // Desambiguación de "colegiado/a" o "colegiación" genérica entre abogacía y sanidad/farmacia
+  if (
+    /\b(colegiacion|colegiad[oa]|numero de colegiad[oa])\b/.test(norm) &&
+    !tags.has("colegiacion_sanitaria") &&
+    !tags.has("colegiacion_abogacia")
+  ) {
+    if (/\b(abogad[oa]|letrad[oa]|jurista|despacho de abogados|derecho|procuradora?|abogacia)\b/.test(norm)) {
+      tags.add("colegiacion_abogacia");
+    } else {
+      tags.add("colegiacion_sanitaria");
     }
   }
 
@@ -266,6 +286,12 @@ export function extractRequirements(text: string): JobRequirements {
   let educationLevel: string | undefined;
   if (/\b(grado en ade|licenciatura en ade|administracion y direccion de empresas)\b/.test(norm)) {
     educationLevel = "Grado en ADE / Economía";
+  } else if (/\b(master de acceso a la abogacia|grado en derecho|licenciatura en derecho)\b/.test(norm)) {
+    educationLevel = "Grado en Derecho / Abogacía";
+  } else if (/\b(grado en farmacia|licenciatura en farmacia)\b/.test(norm)) {
+    educationLevel = "Grado en Farmacia";
+  } else if (/\b(tecnico de farmacia|tecnico en farmacia|farmacia y parafarmacia)\b/.test(norm)) {
+    educationLevel = "FP Grado Medio Farmacia y Parafarmacia";
   } else if (/\b(master de profesorado|master del profesorado|master en formacion del profesorado)\b/.test(norm)) {
     educationLevel = "Grado + Máster de Profesorado";
   } else if (/\b(grado en educacion infantil|grado en educacion primaria|magisterio)\b/.test(norm)) {

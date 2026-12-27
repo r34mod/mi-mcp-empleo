@@ -1,0 +1,6 @@
+data/private/
+.env
+.env.local
+tests/
+coverage/
+*.log

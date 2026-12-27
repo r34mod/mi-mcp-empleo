@@ -12,7 +12,7 @@ Servidor **MCP (Model Context Protocol)** open-source en **TypeScript / Node.js*
   - **Canal de inscripción** (`ats_web`, `email_directo`, `portal_externo`).
 - **Conectores ATS y agregadores modulares (`src/adapters/`):**
   - Interfaz común `JobSourceAdapter` con cliente HTTP respetuoso (*throttling* por dominio y reintentos con `Retry-After`).
-  - Conectores incluidos: **Workday**, **SAP SuccessFactors**, **TalentClue**, **Viterbit**, **Greenhouse**, **Lever**, **Personio**, **Adzuna España** y **GenericFeed** (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local/remoto).
+  - Conectores incluidos: **Workday**, **SAP SuccessFactors**, **TalentClue**, **Viterbit**, **Greenhouse**, **Lever**, **Personio**, **SmartRecruiters**, **Adzuna España** y **GenericFeed** (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local/remoto).
 - **Módulo de Convenios Colectivos BOE (`src/salaries/` + `data/convenios/`):**
   - Cubre las 13 ramas principales de empleo en España con tablas oficiales BOE (Comercio/Grandes Almacenes, Hostelería ALEH, Oficinas y Despachos, Enseñanza Concertada, Logística y Transporte, Sanidad Privada y Cuidados, Industria/Metal, Contact Center, Construcción, Consultoría y TIC, Seguridad y Servicios Auxiliares, Comercial/Publicidad y Agroalimentario/Industrias Cárnicas).
 - **Perfil, CV validado y envío autónomo sin fallos (`src/profile/`, `src/matching/`, `src/mailer/`):**
@@ -30,13 +30,25 @@ Requisitos: **Node.js >= 22**.
 
 ```bash
 npm install
-npm run crawl      # Genera data/index/jobs.json desde data/sources.json
-npm run cycle      # Ejecuta un ciclo autónomo (crawl si está obsoleto -> match -> envío/simulación + enlaces ATS)
-npm test           # Ejecuta la batería completa de tests (dominio, geo, convenios, ATS, perfil, matching, mailer, scheduler y MCP)
-npm run build      # Compila TypeScript a dist/
+npm run sources:check  # Audita las fuentes habilitadas en data/sources.json sin modificar jobs.json
+npm run crawl          # Genera data/index/jobs.json desde data/sources.json (respeta refreshIntervalHours)
+npm run cycle          # Ejecuta un ciclo autónomo (crawl si está obsoleto -> match -> envío/simulación + enlaces ATS)
+npm test               # Ejecuta la batería completa de tests
+npm run build          # Compila TypeScript a dist/
 ```
 
-### Arrancar el servidor MCP
+### Arrancar la versión web (y despliegue gratuito en Vercel)
+
+```bash
+# En local (http://127.0.0.1:3334 + endpoint MCP en /api/mcp)
+npm run web
+```
+
+Para alojarla **gratis en Vercel** (sin base de datos ni APIs de pago):
+1. Sube este repositorio a GitHub y conéctalo en [vercel.com](https://vercel.com) (o ejecuta `npx vercel --prod`).
+2. `vercel.json` compila automáticamente TypeScript (`npm run build`), sirve la interfaz desde `public/` y expone `/api/*` y `/mcp` mediante `api/index.mjs`.
+
+### Arrancar solo el servidor MCP
 
 ```bash
 # Modo stdio (para clientes MCP locales)

@@ -16,7 +16,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "crawl": "tsx src/cli/crawl.ts",
+    "sources:check": "tsx src/cli/check-sources.ts",
     "cycle": "tsx src/cli/run-cycle.ts",
+    "web": "tsx src/web/server.ts",
     "mcp:stdio": "tsx src/mcp/transports/stdio.ts",
     "mcp:http": "tsx src/mcp/transports/http.ts"
   },

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empleo España IA — Buscador inteligente con Convenios BOE y envío de CV</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">EE</div>
+          <div>
+            <h1>Empleo España IA</h1>
+            <p class="subtitle">Encuentra ofertas reales cerca de ti, compara con el BOE y envía tu CV sin errores</p>
+          </div>
+        </div>
+        <div class="status-pills" id="server-status">
+          <span class="pill pill-muted">Cargando estado…</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs-bar">
+      <div class="container tabs">
+        <button class="tab active" data-tab="perfil">1. Mi Perfil y CV</button>
+        <button class="tab" data-tab="ofertas">2. Ofertas para Mí <span class="badge" id="matches-count">0</span></button>
+        <button class="tab" data-tab="convenios">3. Convenios BOE</button>
+        <button class="tab" data-tab="ia">4. Trabajar con mi IA</button>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <!-- TAB 1: PERFIL Y CV -->
+      <section class="panel active" id="tab-perfil">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>⚡ Rellenar automáticamente con tu CV</h2>
+              <p>Pega el texto de tu currículum o sube tu archivo PDF/DOCX y rellenaremos tus datos sin esfuerzo.</p>
+            </div>
+
+            <div class="dropzone" id="cv-dropzone">
+              <input type="file" id="cv-file-input" accept=".pdf,.docx" hidden />
+              <div class="dropzone-icon">📄</div>
+              <div class="dropzone-text">
+                <strong>Arrastra tu CV aquí (.pdf o .docx)</strong>
+                <span>o haz clic para seleccionarlo (máx. 5 MB · verificación real de integridad)</span>
+              </div>
+            </div>
+            <div id="cv-status" class="cv-status hidden"></div>
+
+            <label class="field" style="margin-top: 1rem;">
+              <span>O pega el texto de tu CV para detectar estudios, sector, ciudad y carnets</span>
+              <textarea id="cv-paste-text" rows="5" placeholder="Ej.: Farmacéutica adjunta colegiada en Madrid (28001), Grado en Farmacia, 4 años de experiencia en oficina de farmacia, inglés B2. Tel: 600 123 456, correo: ana@ejemplo.es"></textarea>
+            </label>
+            <button type="button" class="btn btn-secondary" id="btn-parse-cv">✨ Detectar datos automáticamente</button>
+          </div>
+
+          <form class="card" id="profile-form">
+            <div class="card-header">
+              <h2>👤 Tu perfil de búsqueda</h2>
+              <p>Tus datos se guardan de forma privada en tu navegador (o en local si ejecutas el servidor en tu PC).</p>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Nombre completo *</span>
+                <input type="text" id="p-fullname" required placeholder="Ej.: Laura Sánchez Gómez" />
+              </label>
+              <label class="field">
+                <span>Correo para recibir respuestas *</span>
+                <input type="email" id="p-email" required placeholder="tu.correo@gmail.com" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Teléfono (opcional)</span>
+                <input type="text" id="p-phone" placeholder="+34 600 111 222" />
+              </label>
+              <label class="field">
+                <span>Municipio o Código Postal *</span>
+                <input type="text" id="p-location" required placeholder="Madrid, Córdoba, 28901…" value="Madrid" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Radio máximo: <strong id="radius-label">35 km</strong></span>
+                <input type="range" id="p-radius" min="5" max="150" step="5" value="35" />
+              </label>
+              <label class="field">
+                <span>Salario bruto anual mínimo (€, opcional)</span>
+                <input type="number" id="p-salary" min="0" step="500" placeholder="Ej.: 20000" />
+              </label>
+            </div>
+
+            <div class="field">
+              <span>Sectores que te interesan (deja vacío para buscar en todos)</span>
+              <div class="chips" id="sectors-chips"></div>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Puestos buscados (separados por coma)</span>
+                <input type="text" id="p-roles" placeholder="Ej.: Farmacéutico, Dependiente, Abogado, Controller" />
+              </label>
+              <label class="field">
+                <span>Estudios / Titulaciones (separados por coma)</span>
+                <input type="text" id="p-education" placeholder="Ej.: Grado en ADE, FP Electricidad" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Resumen breve de tu experiencia real</span>
+              <textarea id="p-summary" rows="3" placeholder="Se usará para redactar cartas breves y veraces sin inventar nada."></textarea>
+            </label>
+
+            <div class="field">
+              <span>Carnets y certificaciones que tienes en vigor</span>
+              <div class="chips" id="reqs-chips"></div>
+            </div>
+
+            <div class="form-row">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="p-no-car" />
+                <span>No dispongo de vehículo propio (excluir ofertas que lo exijan)</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="p-active" checked />
+                <span>Perfil activo (desmarca para pausar envíos — <em>kill switch</em>)</span>
+              </label>
+            </div>
+
+            <div class="actions-row">
+              <button type="submit" class="btn btn-primary">Guardar perfil y buscar mis ofertas →</button>
+              <button type="button" class="btn btn-ghost" id="btn-demo-profile">Cargar ejemplo rápido</button>
+            </div>
+            <div id="profile-feedback" class="feedback"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: OFERTAS COMPATIBLES -->
+      <section class="panel" id="tab-ofertas">
+        <div class="card toolbar-card">
+          <div class="toolbar">
+            <label class="field compact">
+              <span>Buscar texto</span>
+              <input type="text" id="filter-query" placeholder="Puesto, empresa, ciudad…" />
+            </label>
+            <label class="field compact">
+              <span>Puntuación mínima</span>
+              <select id="filter-min-score">
+                <option value="0">Todas (0+)</option>
+                <option value="25" selected>Compatibles (25+)</option>
+                <option value="50">Buenas (50+)</option>
+                <option value="70">Excelentes (70+)</option>
+              </select>
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="filter-direct-only" />
+              <span>Solo con email directo</span>
+            </label>
+            <button type="button" class="btn btn-primary" id="btn-run-match">🔄 Actualizar ofertas</button>
+          </div>
+          <p class="hint" id="match-summary">Configura tu perfil o explora las ofertas activas en España.</p>
+        </div>
+
+        <div id="offers-list" class="offers-grid"></div>
+
+        <details class="card discarded-box" id="discarded-box">
+          <summary>Ver ofertas descartadas y motivo (<span id="discarded-count">0</span>)</summary>
+          <ul id="discarded-list" class="discarded-list"></ul>
+        </details>
+      </section>
+
+      <!-- TAB 3: CONVENIOS BOE -->
+      <section class="panel" id="tab-convenios">
+        <div class="card toolbar-card">
+          <div class="toolbar">
+            <label class="field compact">
+              <span>Buscar puesto o sector</span>
+              <input type="text" id="boe-query" placeholder="Ej.: enfermero, cajero, carretillero, electricista, programador…" />
+            </label>
+            <button type="button" class="btn btn-primary" id="btn-search-boe">Buscar en BOE</button>
+          </div>
+          <p class="hint">Referencias salariales mínimas base (2025) de 13 Convenios Colectivos oficiales publicados en el BOE.</p>
+        </div>
+        <div id="conventions-list" class="conventions-grid"></div>
+      </section>
+
+      <!-- TAB 4: CONECTAR CON IA -->
+      <section class="panel" id="tab-ia">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>🤖 Opción 1: Usar con ChatGPT, Gemini o Claude en 1 clic</h2>
+              <p>Sin instalar nada ni configurar servidores. Copia este bloque con tu perfil y tus mejores ofertas y pégalo en tu IA favorita.</p>
+            </div>
+            <textarea id="ai-prompt-box" rows="12" readonly></textarea>
+            <div class="actions-row" style="margin-top: 0.75rem;">
+              <button type="button" class="btn btn-primary" id="btn-copy-prompt">📋 Copiar prompt listo para mi IA</button>
+              <button type="button" class="btn btn-secondary" id="btn-refresh-prompt">Actualizar contexto</button>
+            </div>
+            <div id="prompt-feedback" class="feedback"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>🔌 Opción 2: Conectar como servidor MCP nativo</h2>
+              <p>Para que Claude Desktop, Cursor, Antigravity o clientes MCP remotos busquen ofertas, consulten convenios BOE y preparen envíos directamente.</p>
+            </div>
+
+            <div class="info-block">
+              <strong>Endpoint Streamable HTTP (esta misma web):</strong>
+              <code id="mcp-http-url"></code>
+            </div>
+
+            <div class="info-block">
+              <strong>Configuración local (`stdio`) para Claude Desktop / Cursor:</strong>
+              <pre id="mcp-stdio-config"></pre>
+            </div>
+
+            <div class="info-block">
+              <strong>Historial de envíos guardados:</strong>
+              <div id="history-summary" class="hint">Aún no has enviado ni simulado candidaturas.</div>
+              <ul id="history-list" class="history-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL DE CORREO CON CV -->
+    <div class="modal-backdrop hidden" id="email-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h3 id="modal-title">Preparar candidatura por correo</h3>
+            <p class="subtitle" id="modal-subtitle"></p>
+          </div>
+          <button type="button" class="btn-close" id="modal-close">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="email-meta">
+            <div><strong>Para:</strong> <span id="modal-to"></span></div>
+            <div><strong>Adjunto CV:</strong> <span id="modal-attachment"></span></div>
+          </div>
+
+          <div id="modal-warnings" class="alert hidden"></div>
+
+          <label class="field">
+            <span>Asunto</span>
+            <input type="text" id="modal-subject" />
+          </label>
+
+          <label class="field">
+            <span>Mensaje (puedes ajustarlo antes de enviar)</span>
+            <textarea id="modal-body" rows="9"></textarea>
+          </label>
+
+          <div id="modal-result" class="feedback"></div>
+        </div>
+
+        <div class="modal-footer">
+          <a class="btn btn-primary" id="btn-open-gmail" target="_blank" rel="noopener noreferrer">📧 Abrir en Gmail (1 clic)</a>
+          <a class="btn btn-secondary" id="btn-open-mailto">✉️ Abrir app de correo</a>
+          <button type="button" class="btn btn-secondary" id="btn-copy-email">📋 Copiar carta</button>
+          <button type="button" class="btn btn-secondary" id="btn-send-dry">🧪 Validar / Simular</button>
+          <button type="button" class="btn btn-success hidden" id="btn-send-smtp">🚀 Enviar ahora con CV (SMTP)</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

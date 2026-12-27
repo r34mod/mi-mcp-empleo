@@ -134,18 +134,47 @@ export function normalizeRawOffer(
     conventions
   );
 
-  const detectedEmail = raw.applyEmail ?? extractFirstEmail(descriptionPlain);
+  const detectedEmail =
+    (raw.applyEmail ? extractFirstEmail(raw.applyEmail) : undefined) ??
+    extractFirstEmail(descriptionPlain);
+
+  const isPdfUrl = Boolean(raw.applyUrl && /\.pdf(?:$|[?#])/i.test(raw.applyUrl.trim()));
   const explicitEmailApply =
     Boolean(detectedEmail) &&
-    /\b(enviar?\s+(?:tu\s+)?cv|remitir\s+cv|env[ií]a\s+tu\s+curr[ií]culum|mandar?\s+cv|interesados?\s+enviar|correo\s+electr[oó]nico)\b/i.test(
+    /\b(enviar?\s+(?:tu\s+)?cv|remitir\s+cv|env[ií]a\s+tu\s+curr[ií]culum|mandar?\s+cv|interesados?\s+enviar|inscripci[oó]n\s+por\s+correo|correo\s+electr[oó]nico)\b/i.test(
+      `${raw.applicationInstructions ?? ""}\n${descriptionPlain}`
+    );
+  const portalOnlyInstruction =
+    /\b(inscribir(?:se|te)\s+(?:en|a\s+trav[eé]s\s+de)\s+(?:el\s+)?(?:portal|web|formulario)|no\s+se\s+aceptan\s+cv\s+por\s+(?:email|correo)|bases\s+en\s+pdf)\b/i.test(
       descriptionPlain
     );
-  const channel =
-    raw.applicationChannel === "email_directo"
-      ? "email_directo"
-      : detectedEmail && (!raw.applyUrl || explicitEmailApply)
-        ? "email_directo"
-        : raw.applicationChannel ?? "ats_web";
+
+  // Filtro estricto de calidad para `email_directo`:
+  // - Sin correo explícito válido NUNCA puede quedar como `email_directo`.
+  // - Con enlace a portal o PDF sin instrucción explícita de envío por email queda en `portal_externo` o `ats_web`.
+  let channel: "ats_web" | "email_directo" | "portal_externo";
+  if (!detectedEmail) {
+    if (!raw.applyUrl) {
+      return undefined;
+    }
+    if (isPdfUrl || raw.applicationChannel === "portal_externo") {
+      channel = "portal_externo";
+    } else if (raw.applicationChannel === "ats_web") {
+      channel = "ats_web";
+    } else {
+      channel = source.adapter === "generic-feed" ? "portal_externo" : "ats_web";
+    }
+  } else if (raw.applicationChannel === "email_directo" && !isPdfUrl) {
+    channel = "email_directo";
+  } else if (!raw.applyUrl) {
+    channel = "email_directo";
+  } else if (explicitEmailApply && !portalOnlyInstruction && !isPdfUrl) {
+    channel = "email_directo";
+  } else if (isPdfUrl) {
+    channel = "portal_externo";
+  } else {
+    channel = raw.applicationChannel === "ats_web" ? "ats_web" : "portal_externo";
+  }
 
   const externalId = raw.externalId || shortHash(`${raw.title}|${raw.applyUrl ?? ""}`, 12);
   const id = `${source.adapter}:${source.id}:${externalId}`;
@@ -192,7 +221,7 @@ export function normalizeRawOffer(
     application: {
       channel,
       url: raw.applyUrl,
-      email: detectedEmail,
+      email: channel === "email_directo" ? detectedEmail : undefined,
       instructions: raw.applicationInstructions
     },
     descriptionSnippet: descriptionPlain ? truncateSnippet(descriptionPlain, 600) : undefined,

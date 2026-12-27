@@ -4,6 +4,7 @@ import { genericFeedAdapter } from "./generic-feed.js";
 import { greenhouseAdapter } from "./greenhouse.js";
 import { leverAdapter } from "./lever.js";
 import { personioAdapter } from "./personio.js";
+import { smartRecruitersAdapter } from "./smartrecruiters.js";
 import { successFactorsAdapter } from "./successfactors.js";
 import { talentClueAdapter } from "./talentclue.js";
 import type { AdapterName, JobSourceAdapter } from "./types.js";
@@ -46,6 +47,7 @@ export function createDefaultAdapterRegistry(): AdapterRegistry {
     greenhouseAdapter,
     leverAdapter,
     personioAdapter,
+    smartRecruitersAdapter,
     adzunaAdapter,
     genericFeedAdapter
   ]);
