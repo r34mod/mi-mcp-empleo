@@ -1,0 +1,112 @@
+{
+  "id": "convenio-comercial-publicidad",
+  "name": "Convenio Colectivo Estatal de Empresas de Publicidad y Referencia Comercial/Ventas",
+  "sector": "comercial_ventas",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2026-9501",
+  "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-9501",
+  "year": 2025,
+  "annualHours": 1760,
+  "paymentsPerYear": 14,
+  "notes": "Referencia salarial mínima base orientativa 2025 para puestos comerciales, ventas, captación y marketing en España basada en el Convenio Estatal de Empresas de Publicidad (BOE-A-2016-1290 / revisión BOE-A-2026-9501, 14 pagas, jornada completa). No incluye comisiones variables, incentivos sobre objetivos ni coche de empresa.",
+  "categories": [
+    {
+      "code": "VNT-PROM",
+      "name": "Promotor/a Comercial / Azafato/a / Captador/a",
+      "group": "Grupo Base - Promoción y Captación",
+      "aliases": [
+        "promotor",
+        "promotora",
+        "azafato",
+        "azafata",
+        "captador",
+        "captadora",
+        "promotor comercial"
+      ],
+      "keywords": [
+        "promocion",
+        "stand",
+        "eventos",
+        "captacion",
+        "punto de venta"
+      ],
+      "annualGrossMinEur": 16800,
+      "monthlyGrossMinEur": 1200
+    },
+    {
+      "code": "VNT-COM",
+      "name": "Comercial / Agente Inmobiliario / Asesor/a Comercial / SDR",
+      "group": "Grupo Profesional - Ventas",
+      "aliases": [
+        "comercial",
+        "agente comercial",
+        "asesor comercial",
+        "agente inmobiliario",
+        "asesor inmobiliario",
+        "sdr",
+        "bdr",
+        "delegado comercial",
+        "visitador medico"
+      ],
+      "keywords": [
+        "ventas",
+        "cartera clientes",
+        "prospeccion",
+        "inmobiliaria",
+        "b2b",
+        "crm",
+        "comisiones"
+      ],
+      "annualGrossMinEur": 19600,
+      "monthlyGrossMinEur": 1400
+    },
+    {
+      "code": "VNT-MKT",
+      "name": "Especialista en Marketing Digital / Community Manager / Ejecutivo/a de Cuentas",
+      "group": "Grupo Técnico - Marketing y Publicidad",
+      "aliases": [
+        "marketing digital",
+        "community manager",
+        "ejecutivo de cuentas",
+        "ejecutiva de cuentas",
+        "social media manager",
+        "especialista seo",
+        "trafico digital"
+      ],
+      "keywords": [
+        "marketing",
+        "publicidad",
+        "seo",
+        "sem",
+        "google ads",
+        "meta ads",
+        "redes sociales"
+      ],
+      "annualGrossMinEur": 22400,
+      "monthlyGrossMinEur": 1600
+    },
+    {
+      "code": "VNT-KAM",
+      "name": "Account Executive / Key Account Manager (KAM) / Director/a Comercial",
+      "group": "Grupo Mandos - Grandes Cuentas y Dirección Comercial",
+      "aliases": [
+        "account executive",
+        "key account manager",
+        "kam",
+        "director comercial",
+        "directora comercial",
+        "jefe de ventas",
+        "responsable comercial"
+      ],
+      "keywords": [
+        "grandes cuentas",
+        "negociacion",
+        "direccion comercial",
+        "ventas b2b",
+        "equipo comercial"
+      ],
+      "annualGrossMinEur": 26600,
+      "monthlyGrossMinEur": 1900
+    }
+  ]
+}

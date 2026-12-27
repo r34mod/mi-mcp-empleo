@@ -255,12 +255,19 @@ export const genericFeedAdapter: JobSourceAdapter = {
         );
       }
 
-      // Si no es JSON-LD, validamos como feed JSON nativo (array o { offers: [...] })
+      // Si no es JSON-LD, validamos como feed JSON nativo (array o { offers|jobs|results|items: [...] })
+      const obj = typeof json === "object" && json !== null ? (json as Record<string, unknown>) : null;
       const list = Array.isArray(json)
         ? json
-        : typeof json === "object" && json !== null && Array.isArray((json as Record<string, unknown>).offers)
-          ? (json as Record<string, unknown>).offers
-          : null;
+        : Array.isArray(obj?.offers)
+          ? obj.offers
+          : Array.isArray(obj?.jobs)
+            ? obj.jobs
+            : Array.isArray(obj?.results)
+              ? obj.results
+              : Array.isArray(obj?.items)
+                ? obj.items
+                : null;
 
       if (!list) {
         throw new AdapterError(

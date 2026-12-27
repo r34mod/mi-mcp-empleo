@@ -1,16 +1,374 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T22:00:54.886Z",
-  "totalOffers": 14,
+  "generatedAt": "2026-12-27T17:29:54.450Z",
+  "totalOffers": 19,
   "sourcesSummary": [
     {
       "sourceId": "muestra-espana-generalista",
       "adapter": "generic-feed",
       "status": "ok",
-      "offerCount": 14
+      "offerCount": 19
     }
   ],
   "offers": [
+    {
+      "id": "generic-feed:muestra-espana-generalista:tic-santander-019",
+      "fingerprint": "77c8bc086df43821",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "tic-santander-019"
+      },
+      "title": "Desarrollador/a Fullstack TypeScript / Node.js",
+      "company": "Soluciones Digitales Cantabria",
+      "sector": "tecnologia_digital",
+      "location": {
+        "postalCode": "39001",
+        "municipality": "Santander",
+        "province": "Cantabria",
+        "provinceCode": "39",
+        "autonomousCommunity": "Cantabria",
+        "coordinates": {
+          "lat": 43.4623,
+          "lon": -3.8099
+        },
+        "rawText": "Santander, 39001 Desarrollador/a Fullstack TypeScript / Node.js"
+      },
+      "workplaceMode": "hibrido",
+      "schedule": "completa",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "B2"
+          }
+        ],
+        "minExperienceYears": 2,
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-consultoria-tic-xix",
+        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
+        "boeReference": "BOE-A-2025-7766",
+        "categoryCode": "TIC-DEV",
+        "categoryName": "Desarrollador/a de Software / Programador/a / QA Engineer",
+        "annualGrossMinEur": 25802,
+        "monthlyGrossMinEur": 1843,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://digitalescantabria.example.es/jobs/tic-santander-019"
+      },
+      "descriptionSnippet": "Incorporamos desarrollador/a fullstack con 2 años de experiencia en TypeScript, Node.js y React. Modalidad 100% remoto o híbrida en Santander, contrato indefinido y jornada completa intensiva en verano. Inglés B2 valorado.",
+      "keywords": [
+        "desarrollador",
+        "fullstack",
+        "typescript",
+        "node.js",
+        "soluciones",
+        "digitales",
+        "cantabria",
+        "santander",
+        "tecnologia_digital",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-23T13:00:00Z",
+      "firstSeenAt": "2026-12-27T17:29:54.450Z",
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:vnt-vigo-018",
+      "fingerprint": "124cc400f91e5b50",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "vnt-vigo-018"
+      },
+      "title": "Comercial / Asesor/a Inmobiliario",
+      "company": "Inmobiliaria Rías Baixas S.L.",
+      "sector": "comercial_ventas",
+      "location": {
+        "postalCode": "36201",
+        "municipality": "Vigo",
+        "province": "Pontevedra",
+        "provinceCode": "36",
+        "autonomousCommunity": "Galicia",
+        "coordinates": {
+          "lat": 42.2406,
+          "lon": -8.7207
+        },
+        "rawText": "Vigo, Pontevedra Comercial / Asesor/a Inmobiliario"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "carnet_b",
+          "vehiculo_propio"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-comercial-publicidad",
+        "conventionName": "Convenio Colectivo Estatal de Empresas de Publicidad y Referencia Comercial/Ventas",
+        "boeReference": "BOE-A-2026-9501",
+        "categoryCode": "VNT-COM",
+        "categoryName": "Comercial / Agente Inmobiliario / Asesor/a Comercial / SDR",
+        "annualGrossMinEur": 19600,
+        "monthlyGrossMinEur": 1400,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://riasbaixas.example.es/empleo/vnt-vigo-018"
+      },
+      "descriptionSnippet": "Buscamos agente comercial inmobiliario para captación y venta de viviendas en Vigo. Contrato indefinido a jornada completa, fijo según convenio más comisiones por ventas. Imprescindible carnet B y vehículo propio.",
+      "keywords": [
+        "comercial",
+        "asesor",
+        "inmobiliario",
+        "inmobiliaria",
+        "rias",
+        "baixas",
+        "s.l.",
+        "vigo",
+        "pontevedra",
+        "comercial_ventas",
+        "carnet_b",
+        "vehiculo_propio"
+      ],
+      "publishedAt": "2026-12-23T12:15:00Z",
+      "firstSeenAt": "2026-12-27T17:29:54.450Z",
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:agro-murcia-017",
+      "fingerprint": "2afe94124aaab881",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "agro-murcia-017"
+      },
+      "title": "Tractorista y Operario/a Agrícola de Finca",
+      "company": "Cooperativa Hortofrutícola del Segura",
+      "sector": "agroalimentario",
+      "location": {
+        "postalCode": "30001",
+        "municipality": "Murcia",
+        "province": "Murcia",
+        "provinceCode": "30",
+        "autonomousCommunity": "Región de Murcia",
+        "coordinates": {
+          "lat": 37.9922,
+          "lon": -1.1307
+        },
+        "rawText": "Murcia, 30001 Tractorista y Operario/a Agrícola de Finca"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "fijo_discontinuo",
+      "requirements": {
+        "tags": [
+          "carnet_b",
+          "vehiculo_propio",
+          "carnet_fitosanitarios"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-industrias-carnicas-agro",
+        "conventionName": "Convenio Colectivo Estatal de Industrias Cárnicas (Referencia Sector Agroalimentario)",
+        "boeReference": "BOE-A-2026-3593",
+        "categoryCode": "AGRO-OF2",
+        "categoryName": "Oficial de 2ª Alimentario / Tractorista / Operario/a de Maquinaria Agrícola",
+        "annualGrossMinEur": 21084,
+        "monthlyGrossMinEur": 1506,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "email_directo",
+        "email": "empleo@cooperativasegura.example.es"
+      },
+      "descriptionSnippet": "Cooperativa agroalimentaria en Murcia incorpora tractorista para labores de campo y manejo de maquinaria agrícola. Contrato fijo discontinuo a jornada completa. Imprescindible carnet B, carnet de fitosanitarios y vehículo propio.",
+      "keywords": [
+        "tractorista",
+        "operario",
+        "agricola",
+        "finca",
+        "cooperativa",
+        "hortofruticola",
+        "del",
+        "segura",
+        "murcia",
+        "agroalimentario",
+        "carnet_b",
+        "vehiculo_propio",
+        "carnet_fitosanitarios"
+      ],
+      "publishedAt": "2026-12-23T11:45:00Z",
+      "firstSeenAt": "2026-12-27T17:29:54.450Z",
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:seg-granada-016",
+      "fingerprint": "fe04c8eb344875a3",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "seg-granada-016"
+      },
+      "title": "Vigilante de Seguridad con TIP en vigor",
+      "company": "Seguridad Integral Sierra Nevada",
+      "sector": "limpieza_seguridad",
+      "location": {
+        "postalCode": "18001",
+        "municipality": "Granada",
+        "province": "Granada",
+        "provinceCode": "18",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 37.1773,
+          "lon": -3.5986
+        },
+        "rawText": "Granada, 18001 Vigilante de Seguridad con TIP en vigor"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "disponibilidad_turnos",
+          "tip_seguridad"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-seguridad-servicios",
+        "conventionName": "Convenio Colectivo Estatal de Empresas de Seguridad y Servicios Auxiliares (Referencia Estatal)",
+        "boeReference": "BOE-A-2022-21175",
+        "categoryCode": "SEG-VIG",
+        "categoryName": "Vigilante de Seguridad (Sin Arma)",
+        "annualGrossMinEur": 19500,
+        "monthlyGrossMinEur": 1300,
+        "paymentsPerYear": 15,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "email_directo",
+        "email": "rrhh@seguridadsierranevada.example.es"
+      },
+      "descriptionSnippet": "Seleccionamos vigilante de seguridad para centro comercial y rondas en Granada. Contrato indefinido a jornada completa en turnos rotativos (mañana, tarde y noche). Imprescindible TIP en vigor y disponibilidad para turnos.",
+      "keywords": [
+        "vigilante",
+        "seguridad",
+        "con",
+        "tip",
+        "vigor",
+        "integral",
+        "sierra",
+        "nevada",
+        "granada",
+        "limpieza_seguridad",
+        "disponibilidad_turnos",
+        "tip_seguridad"
+      ],
+      "publishedAt": "2026-12-23T11:00:00Z",
+      "firstSeenAt": "2026-12-27T17:29:54.450Z",
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
+    },
+    {
+      "id": "generic-feed:muestra-espana-generalista:cons-cordoba-015",
+      "fingerprint": "e0c605f16906aab8",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "muestra-espana-generalista",
+        "externalId": "cons-cordoba-015"
+      },
+      "title": "Oficial de 1ª Electricista y Climatización",
+      "company": "Instalaciones y Reformas Guadalquivir S.L.",
+      "sector": "construccion_oficios",
+      "location": {
+        "postalCode": "14001",
+        "municipality": "Córdoba",
+        "province": "Córdoba",
+        "provinceCode": "14",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 37.8882,
+          "lon": -4.7794
+        },
+        "rawText": "Córdoba, 14001 Oficial de 1ª Electricista y Climatización"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "weeklyHours": 20,
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "carnet_b",
+          "prl_basico",
+          "tpc_construccion"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-construccion-vii",
+        "conventionName": "VII Convenio Colectivo General del Sector de la Construcción (Referencia Estatal)",
+        "boeReference": "BOE-A-2025-25234",
+        "categoryCode": "CONS-OF1",
+        "categoryName": "Oficial de 1ª (Albañil, Electricista, Fontanero, Climatización/HVAC, Carpintero)",
+        "annualGrossMinEur": 24360,
+        "monthlyGrossMinEur": 1740,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "email_directo",
+        "email": "seleccion@reformasguadalquivir.example.es",
+        "instructions": "Indicar en el asunto 'Oficial Electricista Córdoba'."
+      },
+      "descriptionSnippet": "Empresa de instalaciones en Córdoba busca electricista / técnico de climatización con experiencia en obra nueva y reformas. Jornada completa de lunes a viernes, contrato indefinido. Imprescindible TPC (Tarjeta Profesional de la Construcción), PRL básico 20 horas y carnet B. Enviar CV a seleccion@reformasguadalquivir.example.es.",
+      "keywords": [
+        "oficial",
+        "electricista",
+        "climatizacion",
+        "instalaciones",
+        "reformas",
+        "guadalquivir",
+        "s.l.",
+        "cordoba",
+        "construccion_oficios",
+        "carnet_b",
+        "prl_basico",
+        "tpc_construccion"
+      ],
+      "publishedAt": "2026-12-23T10:30:00Z",
+      "firstSeenAt": "2026-12-27T17:29:54.450Z",
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
+    },
     {
       "id": "generic-feed:muestra-espana-generalista:atc-coruna-014",
       "fingerprint": "6a0f3441e9fe202a",
@@ -54,6 +412,19 @@
         ],
         "summary": []
       },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-contact-center",
+        "conventionName": "III Convenio Colectivo de Ámbito Estatal del Sector de Contact Center (Telemarketing)",
+        "boeReference": "BOE-A-2025-8781",
+        "categoryCode": "CC-TELEOP",
+        "categoryName": "Teleoperador/a / Agente de Atención al Cliente",
+        "annualGrossMinEur": 16576,
+        "monthlyGrossMinEur": 1184,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
       "application": {
         "channel": "ats_web",
         "url": "https://ccatlantico.example.es/ofertas/atc-coruna-014"
@@ -76,7 +447,7 @@
       ],
       "publishedAt": "2026-12-23T09:15:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:ade-madrid-009",
@@ -156,7 +527,7 @@
       ],
       "publishedAt": "2026-12-23T08:00:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:edu-bilbao-010",
@@ -235,7 +606,7 @@
       ],
       "publishedAt": "2026-12-22T17:10:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:rep-leganes-004",
@@ -277,6 +648,19 @@
         "period": "mensual",
         "rawText": "1.500 €/mes"
       },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-logistica-transporte",
+        "conventionName": "II Acuerdo General de Transporte de Mercancías por Carretera y Logística (Referencia Estatal)",
+        "boeReference": "BOE-A-2026-15644",
+        "categoryCode": "LOG-REPART",
+        "categoryName": "Repartidor/a / Conductor/a de Furgoneta (Última Milla)",
+        "annualGrossMinEur": 21000,
+        "monthlyGrossMinEur": 1400,
+        "paymentsPerYear": 15,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
       "application": {
         "channel": "portal_externo",
         "url": "https://portal.enviosrapidos.example.es/oferta/rep-leganes-004"
@@ -298,7 +682,7 @@
       ],
       "publishedAt": "2026-12-22T14:00:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:ade-sevilla-008",
@@ -363,7 +747,7 @@
       ],
       "publishedAt": "2026-12-22T09:30:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:log-illescas-003",
@@ -409,6 +793,19 @@
         "period": "anual",
         "rawText": "21.000 € - 23.000 € bruto"
       },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-logistica-transporte",
+        "conventionName": "II Acuerdo General de Transporte de Mercancías por Carretera y Logística (Referencia Estatal)",
+        "boeReference": "BOE-A-2026-15644",
+        "categoryCode": "LOG-CARRET",
+        "categoryName": "Carretillero/a / Mozo/a Especialista de Almacén",
+        "annualGrossMinEur": 20400,
+        "monthlyGrossMinEur": 1360,
+        "paymentsPerYear": 15,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
       "application": {
         "channel": "ats_web",
         "url": "https://logisticaiberica.example.es/jobs/log-illescas-003"
@@ -432,7 +829,7 @@
       ],
       "publishedAt": "2026-12-22T08:15:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:san-alicante-012",
@@ -476,6 +873,19 @@
         "period": "anual",
         "rawText": "27.000 € - 31.000 € brutos"
       },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-sanidad-privada",
+        "conventionName": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
+        "boeReference": "BOE-A-2023-13742",
+        "categoryCode": "SAN-ENF",
+        "categoryName": "Enfermero/a (DUE / Grado en Enfermería)",
+        "annualGrossMinEur": 21952,
+        "monthlyGrossMinEur": 1568,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
       "application": {
         "channel": "ats_web",
         "url": "https://levantesalud.example.es/empleo/san-alicante-012"
@@ -496,7 +906,7 @@
       ],
       "publishedAt": "2026-12-21T13:00:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:moda-bcn-002",
@@ -576,7 +986,7 @@
       ],
       "publishedAt": "2026-12-21T11:30:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:host-valencia-006",
@@ -645,7 +1055,7 @@
       ],
       "publishedAt": "2026-12-21T10:00:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:edu-zaragoza-011",
@@ -721,7 +1131,7 @@
       ],
       "publishedAt": "2026-12-20T15:20:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:super-getafe-001",
@@ -796,7 +1206,7 @@
       ],
       "publishedAt": "2026-12-20T09:00:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:ind-vitoria-013",
@@ -841,6 +1251,19 @@
         "period": "anual",
         "rawText": "28.000 € - 32.000 € bruto"
       },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-industria-metal",
+        "conventionName": "IV Convenio Colectivo Estatal de la Industria, las Nuevas Tecnologías y los Servicios del Sector del Metal (CEM - Referencia Estatal)",
+        "boeReference": "BOE-A-2022-479",
+        "categoryCode": "IND-TEC",
+        "categoryName": "Técnico/a de Mantenimiento Industrial / Ingeniero/a de Planta",
+        "annualGrossMinEur": 28000,
+        "monthlyGrossMinEur": 2000,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
       "application": {
         "channel": "ats_web",
         "url": "https://industriasalavesas.example.es/jobs/ind-vitoria-013"
@@ -863,7 +1286,7 @@
       ],
       "publishedAt": "2026-12-20T07:45:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:host-malaga-005",
@@ -939,7 +1362,7 @@
       ],
       "publishedAt": "2026-12-19T16:45:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     },
     {
       "id": "generic-feed:muestra-espana-generalista:hotel-palma-007",
@@ -1023,7 +1446,7 @@
       ],
       "publishedAt": "2026-12-18T12:00:00Z",
       "firstSeenAt": "2026-12-23T22:00:54.886Z",
-      "lastSeenAt": "2026-12-23T22:00:54.886Z"
+      "lastSeenAt": "2026-12-27T17:29:54.450Z"
     }
   ]
 }

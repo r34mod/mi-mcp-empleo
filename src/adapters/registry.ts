@@ -1,5 +1,9 @@
 import { AdapterError } from "../domain/errors.js";
+import { adzunaAdapter } from "./adzuna.js";
 import { genericFeedAdapter } from "./generic-feed.js";
+import { greenhouseAdapter } from "./greenhouse.js";
+import { leverAdapter } from "./lever.js";
+import { personioAdapter } from "./personio.js";
 import { successFactorsAdapter } from "./successfactors.js";
 import { talentClueAdapter } from "./talentclue.js";
 import type { AdapterName, JobSourceAdapter } from "./types.js";
@@ -39,6 +43,10 @@ export function createDefaultAdapterRegistry(): AdapterRegistry {
     successFactorsAdapter,
     viterbitAdapter,
     talentClueAdapter,
+    greenhouseAdapter,
+    leverAdapter,
+    personioAdapter,
+    adzunaAdapter,
     genericFeedAdapter
   ]);
 }

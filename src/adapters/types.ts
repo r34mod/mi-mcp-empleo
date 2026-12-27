@@ -21,6 +21,10 @@ export const ADAPTER_NAMES = [
   "successfactors",
   "viterbit",
   "talentclue",
+  "greenhouse",
+  "lever",
+  "personio",
+  "adzuna",
   "generic-feed"
 ] as const;
 

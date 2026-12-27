@@ -3,5 +3,6 @@ dist/
 coverage/
 .env
 .env.local
+data/private/
 *.log
 .DS_Store

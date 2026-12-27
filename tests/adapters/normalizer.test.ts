@@ -8,6 +8,7 @@ import {
   extractRequirements
 } from "../../src/normalizer/classifier.js";
 import { normalizeRawOffer } from "../../src/normalizer/normalize-offer.js";
+import { extractFirstEmail } from "../../src/normalizer/text.js";
 
 describe("Normalizador y clasificador de empleo generalista español", () => {
   it("clasifica correctamente sectores, jornadas, contratos y requisitos no-tech", () => {
@@ -83,5 +84,117 @@ describe("Normalizador y clasificador de empleo generalista español", () => {
     expect(offer?.publishedSalary).toBeUndefined();
     expect(offer?.conventionSalaryRef?.boeReference).toBe("BOE-A-2021-15759");
     expect(offer?.conventionSalaryRef?.annualGrossMinEur).toBe(29120);
+  });
+
+  it("enriquece ofertas de logística y sanidad sin sueldo publicado con sus convenios BOE", () => {
+    const source: JobSourceConfig = {
+      id: "bolsa-general",
+      company: "Empresa Demo",
+      adapter: "generic-feed",
+      enabled: true,
+      board: "local"
+    };
+
+    const logOffer = normalizeRawOffer(
+      {
+        externalId: "log-ce-1",
+        title: "Conductor/a C+E para Tráiler Nacional",
+        locationsRaw: ["Illescas, 45200"],
+        descriptionText:
+          "Buscamos conductor/a con carnet C+E, CAP en vigor y tacógrafo digital. Contrato indefinido a jornada completa en turnos rotativos.",
+        applyUrl: "https://transportesdemo.example.es/ofertas/log-ce-1"
+      },
+      source,
+      { nowIso: "2026-12-23T12:00:00Z" }
+    );
+
+    expect(logOffer?.sector).toBe("logistica_transporte");
+    expect(logOffer?.requirements.tags).toContain("carnet_c_ce");
+    expect(logOffer?.publishedSalary).toBeUndefined();
+    expect(logOffer?.conventionSalaryRef).toMatchObject({
+      conventionId: "convenio-logistica-transporte",
+      boeReference: "BOE-A-2026-15644",
+      categoryCode: "LOG-COND-CE",
+      annualGrossMinEur: 23400,
+      confidence: "alta"
+    });
+
+    const sanOffer = normalizeRawOffer(
+      {
+        externalId: "san-enf-1",
+        title: "Enfermero/a de Planta y Consultas Externas",
+        locationsRaw: ["Alicante, 03001"],
+        descriptionText:
+          "Clínica privada precisa Grado en Enfermería con colegiación sanitaria en vigor. Contrato indefinido a turnos rotativos.",
+        applyUrl: "https://clinicademo.example.es/ofertas/san-enf-1"
+      },
+      source,
+      { nowIso: "2026-12-23T12:00:00Z" }
+    );
+
+    expect(sanOffer?.sector).toBe("sanidad_cuidados");
+    expect(sanOffer?.requirements.tags).toContain("colegiacion_sanitaria");
+    expect(sanOffer?.publishedSalary).toBeUndefined();
+    expect(sanOffer?.conventionSalaryRef).toMatchObject({
+      conventionId: "convenio-sanidad-privada",
+      boeReference: "BOE-A-2023-13742",
+      categoryCode: "SAN-ENF",
+      annualGrossMinEur: 21952,
+      confidence: "alta"
+    });
+  });
+
+  it("clasifica todos los sectores nuevos, detecta certificaciones y filtra correos noreply/RGPD al extraer email de candidatura", () => {
+    expect(classifySector("Vigilante de Seguridad Centro Comercial")).toBe("limpieza_seguridad");
+    expect(classifySector("Limpiador/a de Edificios y Oficinas")).toBe("limpieza_seguridad");
+    expect(classifySector("Tractorista con experiencia en viñedo")).toBe("agroalimentario");
+    expect(classifySector("Asesor/a Inmobiliario y Comercial B2B")).toBe("comercial_ventas");
+    expect(classifySector("Oficial de 1ª Electricista y Climatización")).toBe("construccion_oficios");
+
+    const reqs = extractRequirements(
+      "Necesario TIP en vigor, TPC, carnet de fitosanitarios, carnet ADR cisternas y carnet D con CAP viajeros."
+    );
+    expect(reqs.tags).toEqual(
+      expect.arrayContaining([
+        "tip_seguridad",
+        "tpc_construccion",
+        "carnet_fitosanitarios",
+        "carnet_adr",
+        "carnet_autobus_d"
+      ])
+    );
+
+    // Debe ignorar noreply/dpo/lopd y elegir el correo real de selección
+    const extracted = extractFirstEmail(
+      "Aviso legal: consulta RGPD en dpo@empresa.es o noreply@portal.es. Para inscribirte envía tu CV a seleccion@empresa.es."
+    );
+    expect(extracted).toBe("seleccion@empresa.es");
+    expect(extractFirstEmail("No responder a noreply@empresa.es ni a privacidad@empresa.es")).toBeUndefined();
+
+    // Una oferta de portal con instrucción explícita de enviar CV a un email real se marca como email_directo
+    const source: JobSourceConfig = {
+      id: "bolsa-local",
+      company: "Reformas Sur",
+      adapter: "generic-feed",
+      enabled: true,
+      board: "local"
+    };
+    const emailOffer = normalizeRawOffer(
+      {
+        externalId: "elec-1",
+        title: "Electricista Oficial de 1ª",
+        locationsRaw: ["Córdoba, 14001"],
+        descriptionText:
+          "Protección de datos: lopd@reformassur.example.es. Interesados enviar CV a rrhh@reformassur.example.es indicando experiencia.",
+        applicationChannel: "portal_externo",
+        applyUrl: "https://bolsa.example.es/oferta/elec-1"
+      },
+      source,
+      { nowIso: "2026-12-23T12:00:00Z" }
+    );
+
+    expect(emailOffer?.application.channel).toBe("email_directo");
+    expect(emailOffer?.application.email).toBe("rrhh@reformassur.example.es");
+    expect(emailOffer?.conventionSalaryRef?.categoryCode).toBe("CONS-OF1");
   });
 });

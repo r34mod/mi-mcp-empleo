@@ -4,7 +4,34 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { JobIndex } from "../domain/job-offer.js";
 import { getDefaultGeoResolver, type SpanishGeoResolver } from "../geo/resolver.js";
 import { readJobIndex } from "../indexer/store.js";
+import type { MxResolver } from "../mailer/preflight.js";
+import { ApplicationSenderService } from "../mailer/sender.js";
+import { ApplicationLedgerStore } from "../mailer/store.js";
+import type { MailTransport } from "../mailer/transport.js";
+import { CandidateProfileStore } from "../profile/store.js";
 import { getDefaultConventionRepository, type ConventionRepository } from "../salaries/repository.js";
+import {
+  executeListApplications,
+  executePreviewApplicationEmail,
+  executeRunAutonomousCycle,
+  executeSendApplication,
+  ListApplicationsInputSchema,
+  PreviewApplicationEmailInputSchema,
+  RunAutonomousCycleInputSchema,
+  SendApplicationInputSchema
+} from "./tools/applications.js";
+import {
+  executeMatchJobsForProfile,
+  MatchJobsForProfileInputSchema
+} from "./tools/match-jobs-for-profile.js";
+import {
+  executeGetCandidateProfile,
+  executeRegisterCv,
+  executeUpsertCandidateProfile,
+  GetCandidateProfileInputSchema,
+  RegisterCvInputSchema,
+  UpsertCandidateProfileInputSchema
+} from "./tools/candidate-profile.js";
 import { executeFindJobs, FindJobsInputSchema } from "./tools/find-jobs.js";
 import { executeGetJobDetails, GetJobDetailsInputSchema } from "./tools/get-job-details.js";
 import {
@@ -14,9 +41,15 @@ import {
 
 export interface EmpleoServerDependencies {
   indexPath?: string;
+  privateDir?: string;
   loadIndex?: () => JobIndex;
   geoResolver?: SpanishGeoResolver;
   conventionRepository?: ConventionRepository;
+  profileStore?: CandidateProfileStore;
+  ledgerStore?: ApplicationLedgerStore;
+  mailTransport?: MailTransport;
+  mxResolver?: MxResolver;
+  skipMxCheck?: boolean;
 }
 
 const READ_ONLY_ANNOTATIONS = {
@@ -24,6 +57,20 @@ const READ_ONLY_ANNOTATIONS = {
   destructiveHint: false,
   idempotentHint: true,
   openWorldHint: false
+};
+
+const LOCAL_WRITE_ANNOTATIONS = {
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false
+};
+
+const EXTERNAL_SEND_ANNOTATIONS = {
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: true
 };
 
 function defaultIndexPath(): string {
@@ -49,6 +96,15 @@ function asJsonToolResult(payload: unknown, isError = false) {
 export function createEmpleoMcpServer(deps: EmpleoServerDependencies = {}): McpServer {
   const geoResolver = deps.geoResolver ?? getDefaultGeoResolver();
   const conventionRepository = deps.conventionRepository ?? getDefaultConventionRepository();
+  const profileStore = deps.profileStore ?? new CandidateProfileStore(deps.privateDir);
+  const ledgerStore = deps.ledgerStore ?? new ApplicationLedgerStore(deps.privateDir);
+  const senderService = new ApplicationSenderService({
+    ledger: ledgerStore,
+    transport: deps.mailTransport,
+    mxResolver: deps.mxResolver,
+    skipMxCheck: deps.skipMxCheck,
+    geoResolver
+  });
   const indexPath = deps.indexPath ?? defaultIndexPath();
 
   let cachedIndex: JobIndex | undefined;
@@ -124,7 +180,7 @@ export function createEmpleoMcpServer(deps: EmpleoServerDependencies = {}): McpS
     {
       title: "Consultar salarios mínimos según Convenio Colectivo (BOE)",
       description:
-        "Consulta las tablas salariales mínimas de referencia según Convenio Colectivo oficial (BOE) en España por sector (comercio, hostelería, oficinas y despachos, enseñanza concertada), puesto o categoría profesional.",
+        "Consulta las tablas salariales mínimas de referencia según Convenio Colectivo oficial (BOE) en España para cualquier sector (comercio, hostelería, oficinas/ADE, educación, logística, sanidad, industria/metal, contact center, construcción, TIC, seguridad/limpieza, comercial/marketing y agroalimentario), puesto o categoría profesional.",
       inputSchema: SalaryConventionLookupInputSchema.shape,
       annotations: READ_ONLY_ANNOTATIONS
     },
@@ -132,6 +188,204 @@ export function createEmpleoMcpServer(deps: EmpleoServerDependencies = {}): McpS
       try {
         const result = executeSalaryConventionLookup(args, conventionRepository);
         return asJsonToolResult(result);
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "upsert_candidate_profile",
+    {
+      title: "Crear o actualizar perfil de candidato",
+      description:
+        "Guarda en almacenamiento privado local el perfil del usuario (estudios, experiencia, carnets/certificaciones, idiomas, municipio y radio en km, sectores objetivo y política de envío de CV).",
+      inputSchema: UpsertCandidateProfileInputSchema.shape,
+      annotations: LOCAL_WRITE_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        return asJsonToolResult(executeUpsertCandidateProfile(args, profileStore));
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "get_candidate_profile",
+    {
+      title: "Consultar perfil de candidato",
+      description: "Devuelve el perfil guardado del candidato, sus preferencias y el estado de su CV registrado.",
+      inputSchema: GetCandidateProfileInputSchema.shape,
+      annotations: READ_ONLY_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        return asJsonToolResult(executeGetCandidateProfile(args, profileStore));
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "register_cv",
+    {
+      title: "Registrar y validar archivo CV (PDF/DOCX)",
+      description:
+        "Valida un archivo CV local (.pdf o .docx) comprobando tamaño, cabecera mágica e integridad SHA-256, guarda una copia protegida en la bóveda privada y lo vincula al perfil para envíos sin fallos.",
+      inputSchema: RegisterCvInputSchema.shape,
+      annotations: LOCAL_WRITE_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        const result = executeRegisterCv(args, profileStore);
+        return asJsonToolResult(result, !result.registered);
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "match_jobs_for_profile",
+    {
+      title: "Emparejar ofertas de empleo con el perfil del candidato",
+      description:
+        "Analiza todas las ofertas indexadas contra el perfil del usuario (estudios, experiencia, requisitos no-tech, idiomas, distancia por radio y salario/convenio BOE), devolviendo puntuación explicable y canal de candidatura.",
+      inputSchema: MatchJobsForProfileInputSchema.shape,
+      annotations: READ_ONLY_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        const index = getIndex();
+        return asJsonToolResult(
+          executeMatchJobsForProfile(
+            args,
+            index,
+            profileStore,
+            ledgerStore,
+            geoResolver,
+            conventionRepository
+          )
+        );
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "preview_application_email",
+    {
+      title: "Previsualizar y validar correo con CV antes de enviar",
+      description:
+        "Redacta el correo personalizado respetando instrucciones de asunto de la oferta y ejecuta todas las validaciones pre-envío (CV íntegro, email destino, MX, idempotencia, límites y ausencia de placeholders) sin enviar nada.",
+      inputSchema: PreviewApplicationEmailInputSchema.shape,
+      annotations: READ_ONLY_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        const index = getIndex();
+        const result = await executePreviewApplicationEmail(
+          args,
+          index,
+          profileStore,
+          senderService
+        );
+        return asJsonToolResult(result, !result.found);
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "send_application",
+    {
+      title: "Enviar candidatura por correo adjuntando el CV validado",
+      description:
+        "Envía (o simula en dry_run / encola en confirm_before_send) una candidatura por correo electrónico adjuntando el CV verificado del candidato, con idempotencia estricta, comprobación SHA-256 y registro de auditoría.",
+      inputSchema: SendApplicationInputSchema.shape,
+      annotations: EXTERNAL_SEND_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        const index = getIndex();
+        const result = await executeSendApplication(args, index, profileStore, senderService);
+        return asJsonToolResult(result, !result.found);
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "list_applications",
+    {
+      title: "Consultar historial y auditoría de candidaturas",
+      description:
+        "Lista los envíos de CV realizados, en cola, simulados o fallidos, incluyendo destinatario, huella SHA-256 del CV enviado y messageId confirmado por el servidor.",
+      inputSchema: ListApplicationsInputSchema.shape,
+      annotations: READ_ONLY_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        return asJsonToolResult(executeListApplications(args, ledgerStore));
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "run_autonomous_cycle",
+    {
+      title: "Ejecutar ciclo autónomo de búsqueda y envío de CV",
+      description:
+        "Empareja automáticamente ofertas compatibles para el perfil, procesa candidaturas email_directo respetando el modo y límites diarios/horarios (dry_run, confirm_before_send o autonomous), y devuelve enlaces listos para portales ATS.",
+      inputSchema: RunAutonomousCycleInputSchema.shape,
+      annotations: EXTERNAL_SEND_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        const index = getIndex();
+        return asJsonToolResult(
+          await executeRunAutonomousCycle(
+            args,
+            index,
+            profileStore,
+            ledgerStore,
+            senderService,
+            geoResolver,
+            conventionRepository
+          )
+        );
       } catch (err) {
         return asJsonToolResult(
           { error: err instanceof Error ? err.message : String(err) },

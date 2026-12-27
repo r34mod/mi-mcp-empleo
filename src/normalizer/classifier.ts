@@ -34,43 +34,61 @@ const SECTOR_RULES: ReadonlyArray<{ sector: Sector; patterns: RegExp[] }> = [
   {
     sector: "logistica_transporte",
     patterns: [
-      /\b(mozo de almacen|carretillero|repartidor|conductor|chofer|transportista|logistica|almacen|preparador de pedidos|picking|paqueteria|ultima milla|trafico y transporte)\b/
+      /\b(mozo de almacen|carretillero|repartidor|conductor|chofer|transportista|logistica|almacen|preparador de pedidos|picking|paqueteria|ultima milla|trafico y transporte|conductor autobus|conductor autocar|mensajero)\b/
     ]
   },
   {
     sector: "administracion_finanzas",
     patterns: [
-      /\b(administrativo|auxiliar administrativo|oficial administrativo|contable|contabilidad|ade|fiscal|asesor laboral|nominas|facturacion|tesoreria|auditor|controller|back office|secretariado|banca|gestor bancario)\b/
+      /\b(administrativo|auxiliar administrativo|oficial administrativo|contable|contabilidad|ade|fiscal|asesor laboral|nominas|facturacion|tesoreria|auditor|controller|back office|secretariado|banca|gestor bancario|abogado|juridico|recursos humanos|rrhh|tecnico de seleccion)\b/
     ]
   },
   {
     sector: "sanidad_cuidados",
     patterns: [
-      /\b(enfermero|medico|fisioterapeuta|farmaceutico|auxiliar de enfermeria|tcae|gerocultor|clinica|hospital|odontologo|psicologo|nutricionista|cuidados|residencia mayores)\b/
+      /\b(enfermero|medico|fisioterapeuta|farmaceutico|auxiliar de enfermeria|tcae|gerocultor|clinica|hospital|odontologo|psicologo|nutricionista|cuidados|residencia mayores|terapeuta ocupacional|higienista dental|optico|veterinario clinica)\b/
+    ]
+  },
+  {
+    sector: "limpieza_seguridad",
+    patterns: [
+      /\b(vigilante de seguridad|escolta|seguridad privada|controlador de accesos|auxiliar de servicios|limpiador|limpieza|cristalero|conserje|portero|jardinero|mantenimiento de jardines|socorrista|control de plagas)\b/
+    ]
+  },
+  {
+    sector: "agroalimentario",
+    patterns: [
+      /\b(peon agricola|agricultor|tractorista|ganadero|industria carnica|matadero|despiece|carnicero industrial|operario alimentario|industria alimentaria|bodega|enologo|almazara|invernadero|recoleccion|fruta|hortofruticola|ingeniero agronomo|calidad alimentaria)\b/
     ]
   },
   {
     sector: "industria_mantenimiento",
     patterns: [
-      /\b(operario de fabrica|operario de produccion|mantenimiento industrial|electromecanico|mecanico|soldador|tornero|calderero|tecnico de mantenimiento|planta industrial|automocion)\b/
+      /\b(operario de fabrica|operario de produccion|mantenimiento industrial|electromecanico|mecanico|soldador|tornero|fresador|calderero|tecnico de mantenimiento|planta industrial|automocion|cnc|metalurgia|siderurgia|chapista|pintor industrial|operario metal)\b/
     ]
   },
   {
     sector: "atencion_cliente",
     patterns: [
-      /\b(atencion al cliente|call center|teleoperador|contact center|soporte telefonico|recepcionista|gestor telefonico|customer service)\b/
+      /\b(atencion al cliente|call center|teleoperador|contact center|soporte telefonico|recepcionista|gestor telefonico|customer service|helpdesk telefonico|sac)\b/
+    ]
+  },
+  {
+    sector: "comercial_ventas",
+    patterns: [
+      /\b(comercial|agente comercial|agente inmobiliario|asesor inmobiliario|asesor comercial|ejecutivo de cuentas|account executive|key account|kam|sdr|bdr|promotor|azafato|captador|marketing digital|community manager|trafico digital|ventas b2b|delegado comercial|visitador medico)\b/
     ]
   },
   {
     sector: "construccion_oficios",
     patterns: [
-      /\b(albanil|electricista|fontanero|carpintero|pintor|jefe de obra|encargado de obra|ferralla|climatizacion|hvac|construccion|reformas)\b/
+      /\b(albanil|electricista|fontanero|carpintero|pintor|jefe de obra|encargado de obra|peon de obra|oficial de primera|oficial de segunda|ferralla|climatizacion|hvac|frigorista|construccion|reformas|pladur|yesero|gruista|instalador fotovoltaico|instalador solar|arquitecto tecnico|aparejador)\b/
     ]
   },
   {
     sector: "tecnologia_digital",
     patterns: [
-      /\b(desarrollador|programador|software engineer|devops|data scientist|analista de datos|soporte it|administrador de sistemas|ciberseguridad|frontend|backend|fullstack)\b/
+      /\b(desarrollador|programador|software engineer|devops|data scientist|analista de datos|soporte it|administrador de sistemas|ciberseguridad|frontend|backend|fullstack|qa engineer|tester|cloud engineer|sre|arquitecto software|consultor sap|consultor it|disenador ux|product manager)\b/
     ]
   }
 ];
@@ -164,6 +182,8 @@ export function classifyWorkplaceMode(text: string): WorkplaceMode {
 const REQUIREMENT_PATTERNS: ReadonlyArray<{ tag: NonTechRequirement; pattern: RegExp }> = [
   { tag: "carnet_b", pattern: /\b(carnet b|permiso b|permiso de conducir b|carnet de conducir|licencia b)\b/ },
   { tag: "carnet_c_ce", pattern: /\b(carnet c|carnet c\+e|permiso c|cap en vigor|tacografo|trailer)\b/ },
+  { tag: "carnet_autobus_d", pattern: /\b(carnet d|permiso d|cap viajeros|conductor de autobus|autocar)\b/ },
+  { tag: "carnet_adr", pattern: /\b(carnet adr|adr basico|adr cisternas|mercancias peligrosas)\b/ },
   { tag: "carnet_carretillero", pattern: /\b(carnet de carretillero|carretilla elevadora|carretilla frontal|retractil|transpaleta electrica)\b/ },
   { tag: "vehiculo_propio", pattern: /\b(vehiculo propio|coche propio|moto propia|disponer de vehiculo)\b/ },
   { tag: "manipulador_alimentos", pattern: /\b(manipulador de alimentos|manipulacion de alimentos|carnet de manipulador|appcc)\b/ },
@@ -174,7 +194,9 @@ const REQUIREMENT_PATTERNS: ReadonlyArray<{ tag: NonTechRequirement; pattern: Re
   { tag: "tpv_caja", pattern: /\b(manejo de tpv|tpv|arqueo de caja|cobro en caja|manejo de caja)\b/ },
   { tag: "prl_basico", pattern: /\b(prl|prevencion de riesgos laborales|curso 60 horas|curso 20 horas)\b/ },
   { tag: "colegiacion_sanitaria", pattern: /\b(colegiacion|colegiado|numero de colegiado)\b/ },
-  { tag: "tpc_construccion", pattern: /\b(tpc|tarjeta profesional de la construccion)\b/ }
+  { tag: "tpc_construccion", pattern: /\b(tpc|tarjeta profesional de la construccion)\b/ },
+  { tag: "tip_seguridad", pattern: /\b(tip en vigor|tip de vigilante|tarjeta de identidad profesional|habilitacion vigilante|vigilante habilitado)\b/ },
+  { tag: "carnet_fitosanitarios", pattern: /\b(carnet de fitosanitarios|aplicador de fitosanitarios|productos fitosanitarios|manipulador fitosanitarios)\b/ }
 ];
 
 const LANGUAGE_PATTERNS: ReadonlyArray<{ language: string; pattern: RegExp }> = [

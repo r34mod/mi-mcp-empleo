@@ -1,0 +1,106 @@
+{
+  "id": "convenio-seguridad-servicios",
+  "name": "Convenio Colectivo Estatal de Empresas de Seguridad y Servicios Auxiliares (Referencia Estatal)",
+  "sector": "limpieza_seguridad",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2022-21175",
+  "boeUrl": "https://www.boe.es/eli/es/res/2022/11/30/(25)",
+  "year": 2025,
+  "annualHours": 1782,
+  "paymentsPerYear": 15,
+  "notes": "Referencia salarial mínima 2025 basada en el Convenio Colectivo Estatal de Empresas de Seguridad 2023-2026 (BOE-A-2022-21175, 15 pagas: 12 mensuales + 3 extraordinarias de marzo, julio y Navidad; incluyendo plus transporte y vestuario base, sin nocturnidad, festivos, radioscopia ni antigüedad) y suelo estatal de Servicios Auxiliares y Limpieza (BOE-A-2024-6406).",
+  "categories": [
+    {
+      "code": "SEG-AUX",
+      "name": "Auxiliar de Servicios / Limpiador/a / Conserje / Controlador/a de Accesos",
+      "group": "Personal de Servicios Auxiliares y Limpieza",
+      "aliases": [
+        "limpiador",
+        "limpiadora",
+        "personal de limpieza",
+        "auxiliar de servicios",
+        "controlador de accesos",
+        "conserje",
+        "portero",
+        "jardinero",
+        "jardinera",
+        "cristalero",
+        "socorrista"
+      ],
+      "keywords": [
+        "limpieza",
+        "conserjeria",
+        "control de accesos",
+        "servicios auxiliares",
+        "jardineria",
+        "mantenimiento de jardines",
+        "comunidades"
+      ],
+      "annualGrossMinEur": 16800,
+      "monthlyGrossMinEur": 1120
+    },
+    {
+      "code": "SEG-VIG",
+      "name": "Vigilante de Seguridad (Sin Arma)",
+      "group": "Personal Operativo - Vigilancia",
+      "aliases": [
+        "vigilante de seguridad",
+        "vigilante seguridad",
+        "vigilante habilitado",
+        "guardia de seguridad"
+      ],
+      "keywords": [
+        "vigilante",
+        "seguridad privada",
+        "tip seguridad",
+        "rondas",
+        "cctv",
+        "acuda"
+      ],
+      "annualGrossMinEur": 19500,
+      "monthlyGrossMinEur": 1300
+    },
+    {
+      "code": "SEG-ARMA",
+      "name": "Vigilante de Seguridad con Arma / Escolta / Transporte de Fondos",
+      "group": "Personal Operativo - Especialidades",
+      "aliases": [
+        "vigilante con arma",
+        "vigilante armado",
+        "escolta",
+        "vigilante de explosivos",
+        "vigilante transporte de fondos"
+      ],
+      "keywords": [
+        "licencia c",
+        "arma",
+        "escolta",
+        "explosivos",
+        "transporte de fondos",
+        "radioscopia"
+      ],
+      "annualGrossMinEur": 21600,
+      "monthlyGrossMinEur": 1440
+    },
+    {
+      "code": "SEG-JEFE",
+      "name": "Jefe/a de Equipo / Inspector/a de Seguridad / Responsable de Servicios",
+      "group": "Mandos Intermedios",
+      "aliases": [
+        "inspector de seguridad",
+        "jefe de equipo seguridad",
+        "coordinador de servicios auxiliares",
+        "responsable de limpieza",
+        "jefe de seguridad"
+      ],
+      "keywords": [
+        "inspector seguridad",
+        "coordinacion cuadrantes",
+        "gestion servicios",
+        "supervisor limpieza"
+      ],
+      "annualGrossMinEur": 23400,
+      "monthlyGrossMinEur": 1560
+    }
+  ]
+}

@@ -6,11 +6,15 @@ export const SalaryConventionLookupInputSchema = z.object({
   sector: z
     .enum(SECTORS)
     .optional()
-    .describe("Sector del convenio: comercio_retail, hosteleria_turismo, administracion_finanzas o educacion_formacion."),
+    .describe(
+      "Sector del convenio: comercio_retail, hosteleria_turismo, administracion_finanzas, educacion_formacion, logistica_transporte, sanidad_cuidados, industria_mantenimiento, atencion_cliente, construccion_oficios, tecnologia_digital, limpieza_seguridad, comercial_ventas o agroalimentario."
+    ),
   query: z
     .string()
     .optional()
-    .describe("Puesto o término a consultar (p. ej. 'cajero', 'cocinero', 'profesor ESO', 'auxiliar administrativo')."),
+    .describe(
+      "Puesto o término a consultar (p. ej. 'cajero', 'cocinero', 'profesor ESO', 'carretillero', 'enfermero', 'electricista', 'vigilante', 'teleoperador', 'tractorista', 'desarrollador')."
+    ),
   category: z
     .string()
     .optional()

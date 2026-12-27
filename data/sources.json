@@ -48,5 +48,43 @@
     "defaultSector": "sanidad_cuidados",
     "maxPostings": 60,
     "notes": "Plantilla lista para portales públicos de Viterbit."
+  },
+  {
+    "id": "ejemplo-adzuna-espana-todos-sectores",
+    "company": "Adzuna España (Multisectorial)",
+    "adapter": "adzuna",
+    "enabled": false,
+    "board": "es",
+    "maxPostings": 200,
+    "notes": "Agrega ofertas reales de todas las ramas y provincias de España. Requiere ADZUNA_APP_ID y ADZUNA_APP_KEY en variables de entorno."
+  },
+  {
+    "id": "ejemplo-greenhouse-multidepartamento",
+    "company": "Empresa Internacional España (Greenhouse)",
+    "adapter": "greenhouse",
+    "enabled": false,
+    "board": "empresa-ejemplo",
+    "query": "Spain Madrid Barcelona Valencia",
+    "maxPostings": 100,
+    "notes": "Plantilla para API pública de Greenhouse filtrada a ubicaciones en España."
+  },
+  {
+    "id": "ejemplo-lever-multidepartamento",
+    "company": "Empresa Multidepartamento (Lever)",
+    "adapter": "lever",
+    "enabled": false,
+    "board": "empresa-ejemplo",
+    "query": "Spain Madrid Barcelona",
+    "maxPostings": 100,
+    "notes": "Plantilla para API pública JSON de Lever."
+  },
+  {
+    "id": "ejemplo-personio-pyme",
+    "company": "Pyme Multisectorial (Personio)",
+    "adapter": "personio",
+    "enabled": false,
+    "board": "empresa-ejemplo.jobs.personio.de",
+    "maxPostings": 100,
+    "notes": "Plantilla para el feed XML público en español de Personio."
   }
 ]

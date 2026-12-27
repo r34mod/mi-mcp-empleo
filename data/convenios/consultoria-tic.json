@@ -1,0 +1,118 @@
+{
+  "id": "convenio-consultoria-tic-xix",
+  "name": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
+  "sector": "tecnologia_digital",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2025-7766",
+  "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7766",
+  "year": 2025,
+  "annualHours": 1800,
+  "paymentsPerYear": 14,
+  "notes": "Tablas salariales oficiales 2025 del XIX Convenio Estatal de Consultoría y TIC (BOE-A-2025-7766, Área 3 de Desarrollo de Software y Explotación de Sistemas, 14 pagas incluyendo salario base + plus convenio). Son suelos legales mínimos; el salario real de mercado en IT suele ser superior.",
+  "categories": [
+    {
+      "code": "TIC-SOP",
+      "name": "Técnico/a de Soporte IT / Desarrollador/a Junior",
+      "group": "Área 3 - Grupo C3 / D",
+      "aliases": [
+        "soporte it",
+        "tecnico microinformatico",
+        "helpdesk it",
+        "programador junior",
+        "desarrollador junior",
+        "administrador de sistemas junior"
+      ],
+      "keywords": [
+        "soporte it",
+        "helpdesk",
+        "microinformatica",
+        "active directory",
+        "junior",
+        "sistemas"
+      ],
+      "annualGrossMinEur": 24080,
+      "monthlyGrossMinEur": 1720
+    },
+    {
+      "code": "TIC-DEV",
+      "name": "Desarrollador/a de Software / Programador/a / QA Engineer",
+      "group": "Área 3 - Grupo C2",
+      "aliases": [
+        "desarrollador",
+        "desarrolladora",
+        "programador",
+        "programadora",
+        "software engineer",
+        "frontend",
+        "backend",
+        "fullstack",
+        "qa engineer",
+        "tester"
+      ],
+      "keywords": [
+        "javascript",
+        "typescript",
+        "java",
+        "python",
+        "react",
+        "node",
+        "sql",
+        "qa",
+        "desarrollo software"
+      ],
+      "annualGrossMinEur": 25802,
+      "monthlyGrossMinEur": 1843
+    },
+    {
+      "code": "TIC-ANA",
+      "name": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
+      "group": "Área 3 - Grupo C1",
+      "aliases": [
+        "devops",
+        "data scientist",
+        "analista de datos",
+        "administrador de sistemas",
+        "ciberseguridad",
+        "cloud engineer",
+        "sre",
+        "disenador ux",
+        "consultor sap"
+      ],
+      "keywords": [
+        "aws",
+        "azure",
+        "kubernetes",
+        "docker",
+        "ciberseguridad",
+        "data",
+        "devops",
+        "linux",
+        "sap"
+      ],
+      "annualGrossMinEur": 27594,
+      "monthlyGrossMinEur": 1971
+    },
+    {
+      "code": "TIC-SR",
+      "name": "Arquitecto/a Software / Tech Lead / Consultor/a Senior IT / Product Manager",
+      "group": "Área 3 - Grupo A1",
+      "aliases": [
+        "arquitecto software",
+        "tech lead",
+        "consultor it senior",
+        "product manager",
+        "engineering manager",
+        "jefe de proyecto it"
+      ],
+      "keywords": [
+        "arquitectura",
+        "tech lead",
+        "product manager",
+        "lider tecnico",
+        "consultor senior"
+      ],
+      "annualGrossMinEur": 30002,
+      "monthlyGrossMinEur": 2143
+    }
+  ]
+}

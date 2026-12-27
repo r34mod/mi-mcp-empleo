@@ -9,6 +9,9 @@ export const SECTORS = [
   "atencion_cliente",
   "construccion_oficios",
   "tecnologia_digital",
+  "limpieza_seguridad",
+  "comercial_ventas",
+  "agroalimentario",
   "otros"
 ] as const;
 
@@ -41,6 +44,8 @@ export type WorkplaceMode = (typeof WORKPLACE_MODES)[number];
 export const NON_TECH_REQUIREMENTS = [
   "carnet_b",
   "carnet_c_ce",
+  "carnet_autobus_d",
+  "carnet_adr",
   "carnet_carretillero",
   "vehiculo_propio",
   "manipulador_alimentos",
@@ -52,7 +57,9 @@ export const NON_TECH_REQUIREMENTS = [
   "tpv_caja",
   "prl_basico",
   "colegiacion_sanitaria",
-  "tpc_construccion"
+  "tpc_construccion",
+  "tip_seguridad",
+  "carnet_fitosanitarios"
 ] as const;
 
 export type NonTechRequirement = (typeof NON_TECH_REQUIREMENTS)[number];

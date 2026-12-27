@@ -182,5 +182,71 @@
     "applicationChannel": "ats_web",
     "applyUrl": "https://ccatlantico.example.es/ofertas/atc-coruna-014",
     "publishedAt": "2026-12-23T09:15:00Z"
+  },
+  {
+    "externalId": "cons-cordoba-015",
+    "title": "Oficial de 1ª Electricista y Climatización",
+    "company": "Instalaciones y Reformas Guadalquivir S.L.",
+    "locationsRaw": ["Córdoba, 14001"],
+    "postalCode": "14001",
+    "municipality": "Córdoba",
+    "province": "Córdoba",
+    "descriptionText": "Empresa de instalaciones en Córdoba busca electricista / técnico de climatización con experiencia en obra nueva y reformas. Jornada completa de lunes a viernes, contrato indefinido. Imprescindible TPC (Tarjeta Profesional de la Construcción), PRL básico 20 horas y carnet B. Enviar CV a seleccion@reformasguadalquivir.example.es.",
+    "applicationChannel": "email_directo",
+    "applyEmail": "seleccion@reformasguadalquivir.example.es",
+    "applicationInstructions": "Indicar en el asunto 'Oficial Electricista Córdoba'.",
+    "publishedAt": "2026-12-23T10:30:00Z"
+  },
+  {
+    "externalId": "seg-granada-016",
+    "title": "Vigilante de Seguridad con TIP en vigor",
+    "company": "Seguridad Integral Sierra Nevada",
+    "locationsRaw": ["Granada, 18001"],
+    "postalCode": "18001",
+    "municipality": "Granada",
+    "province": "Granada",
+    "descriptionText": "Seleccionamos vigilante de seguridad para centro comercial y rondas en Granada. Contrato indefinido a jornada completa en turnos rotativos (mañana, tarde y noche). Imprescindible TIP en vigor y disponibilidad para turnos.",
+    "applicationChannel": "email_directo",
+    "applyEmail": "rrhh@seguridadsierranevada.example.es",
+    "publishedAt": "2026-12-23T11:00:00Z"
+  },
+  {
+    "externalId": "agro-murcia-017",
+    "title": "Tractorista y Operario/a Agrícola de Finca",
+    "company": "Cooperativa Hortofrutícola del Segura",
+    "locationsRaw": ["Murcia, 30001"],
+    "postalCode": "30001",
+    "municipality": "Murcia",
+    "province": "Murcia",
+    "descriptionText": "Cooperativa agroalimentaria en Murcia incorpora tractorista para labores de campo y manejo de maquinaria agrícola. Contrato fijo discontinuo a jornada completa. Imprescindible carnet B, carnet de fitosanitarios y vehículo propio.",
+    "applicationChannel": "email_directo",
+    "applyEmail": "empleo@cooperativasegura.example.es",
+    "publishedAt": "2026-12-23T11:45:00Z"
+  },
+  {
+    "externalId": "vnt-vigo-018",
+    "title": "Comercial / Asesor/a Inmobiliario",
+    "company": "Inmobiliaria Rías Baixas S.L.",
+    "locationsRaw": ["Vigo, Pontevedra"],
+    "postalCode": "36201",
+    "municipality": "Vigo",
+    "province": "Pontevedra",
+    "descriptionText": "Buscamos agente comercial inmobiliario para captación y venta de viviendas en Vigo. Contrato indefinido a jornada completa, fijo según convenio más comisiones por ventas. Imprescindible carnet B y vehículo propio.",
+    "applicationChannel": "ats_web",
+    "applyUrl": "https://riasbaixas.example.es/empleo/vnt-vigo-018",
+    "publishedAt": "2026-12-23T12:15:00Z"
+  },
+  {
+    "externalId": "tic-santander-019",
+    "title": "Desarrollador/a Fullstack TypeScript / Node.js",
+    "company": "Soluciones Digitales Cantabria",
+    "locationsRaw": ["Santander, 39001"],
+    "postalCode": "39001",
+    "municipality": "Santander",
+    "province": "Cantabria",
+    "descriptionText": "Incorporamos desarrollador/a fullstack con 2 años de experiencia en TypeScript, Node.js y React. Modalidad 100% remoto o híbrida en Santander, contrato indefinido y jornada completa intensiva en verano. Inglés B2 valorado.",
+    "applicationChannel": "ats_web",
+    "applyUrl": "https://digitalescantabria.example.es/jobs/tic-santander-019",
+    "publishedAt": "2026-12-23T13:00:00Z"
   }
 ]

@@ -1,0 +1,110 @@
+{
+  "id": "convenio-industrias-carnicas-agro",
+  "name": "Convenio Colectivo Estatal de Industrias Cárnicas (Referencia Sector Agroalimentario)",
+  "sector": "agroalimentario",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2026-3593",
+  "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3593",
+  "year": 2025,
+  "annualHours": 1770,
+  "paymentsPerYear": 14,
+  "notes": "Tablas salariales definitivas 2025 del Convenio Colectivo Estatal de Industrias Cárnicas (BOE-A-2025-13965 / definitivas BOE-A-2026-3593, 14 pagas, jornada completa) usadas como referencia estatal agroalimentaria (sin pluses de cámaras frigoríficas, nocturnidad, penosidad ni campañas provinciales agrícolas específicas).",
+  "categories": [
+    {
+      "code": "AGRO-PEON",
+      "name": "Peón Agrícola / Peón de Industria Alimentaria / Recolector/a",
+      "group": "Personal Obrero - Peón",
+      "aliases": [
+        "peon agricola",
+        "peon ganadero",
+        "peon alimentario",
+        "operario alimentario",
+        "recolector",
+        "recolectora",
+        "peon invernadero"
+      ],
+      "keywords": [
+        "agricultura",
+        "recoleccion",
+        "invernadero",
+        "hortofruticola",
+        "envasado alimentos",
+        "manipulador alimentos",
+        "industria alimentaria"
+      ],
+      "annualGrossMinEur": 19810,
+      "monthlyGrossMinEur": 1415
+    },
+    {
+      "code": "AGRO-OF2",
+      "name": "Oficial de 2ª Alimentario / Tractorista / Operario/a de Maquinaria Agrícola",
+      "group": "Personal Obrero - Oficial de 2ª",
+      "aliases": [
+        "tractorista",
+        "oficial 2 alimentario",
+        "operario de linea alimentaria",
+        "operario de bodega",
+        "operario de almazara",
+        "ganadero"
+      ],
+      "keywords": [
+        "tractor",
+        "maquinaria agricola",
+        "bodega",
+        "almazara",
+        "carnet fitosanitarios",
+        "ganaderia",
+        "produccion alimentaria"
+      ],
+      "annualGrossMinEur": 21084,
+      "monthlyGrossMinEur": 1506
+    },
+    {
+      "code": "AGRO-OF1",
+      "name": "Oficial de 1ª Carnicero Industrial / Despiece / Maestro de Bodega o Almazara",
+      "group": "Personal Obrero - Oficial de 1ª",
+      "aliases": [
+        "carnicero industrial",
+        "oficial de despiece",
+        "oficial 1 carnicas",
+        "maestro de almazara",
+        "bodeguero"
+      ],
+      "keywords": [
+        "despiece",
+        "matadero",
+        "industria carnica",
+        "chacineria",
+        "camaras frigorificas",
+        "appcc"
+      ],
+      "annualGrossMinEur": 21392,
+      "monthlyGrossMinEur": 1528
+    },
+    {
+      "code": "AGRO-TEC",
+      "name": "Técnico/a de Calidad Alimentaria / Ingeniero/a Agrónomo / Enólogo/a",
+      "group": "Personal Técnico Titulado",
+      "aliases": [
+        "tecnico de calidad alimentaria",
+        "ingeniero agronomo",
+        "ingeniera agronoma",
+        "enologo",
+        "enologa",
+        "veterinario de planta",
+        "responsable de calidad alimentaria"
+      ],
+      "keywords": [
+        "calidad alimentaria",
+        "ifs",
+        "brc",
+        "appcc",
+        "agronomia",
+        "enologia",
+        "seguridad alimentaria"
+      ],
+      "annualGrossMinEur": 25200,
+      "monthlyGrossMinEur": 1800
+    }
+  ]
+}

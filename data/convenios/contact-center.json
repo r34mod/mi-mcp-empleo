@@ -1,0 +1,119 @@
+{
+  "id": "convenio-contact-center",
+  "name": "III Convenio Colectivo de Ámbito Estatal del Sector de Contact Center (Telemarketing)",
+  "sector": "atencion_cliente",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2025-8781",
+  "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-8781",
+  "year": 2025,
+  "annualHours": 1764,
+  "paymentsPerYear": 14,
+  "notes": "Tablas salariales oficiales 2025 del III Convenio Estatal de Contact Center (BOE-A-2025-8781, 14 pagas, garantía SMI 2025 en nivel base; jornada completa, sin plus de idiomas de 126,64 €/mes, nocturnidad, festivos, domingos ni compensación por teletrabajo).",
+  "categories": [
+    {
+      "code": "CC-TELEOP",
+      "name": "Teleoperador/a / Agente de Atención al Cliente",
+      "group": "Nivel 10 - Operación",
+      "aliases": [
+        "teleoperador",
+        "teleoperadora",
+        "agente de atencion al cliente",
+        "agente call center",
+        "operador telefonico",
+        "atencion al cliente telefonica",
+        "customer service"
+      ],
+      "keywords": [
+        "call center",
+        "contact center",
+        "soporte telefonico",
+        "incidencias",
+        "atencion al cliente",
+        "telemarketing",
+        "sac"
+      ],
+      "annualGrossMinEur": 16576,
+      "monthlyGrossMinEur": 1184
+    },
+    {
+      "code": "CC-GEST",
+      "name": "Gestor/a Telefónico/a / Especialista de Soporte",
+      "group": "Nivel 9 - Gestión",
+      "aliases": [
+        "gestor telefonico",
+        "gestora telefonica",
+        "teleoperador especialista",
+        "gestor de cobros",
+        "gestor de incidencias",
+        "back office contact center"
+      ],
+      "keywords": [
+        "gestor telefonico",
+        "recobro",
+        "retencion",
+        "fidelizacion",
+        "helpdesk telefonico"
+      ],
+      "annualGrossMinEur": 17458,
+      "monthlyGrossMinEur": 1247
+    },
+    {
+      "code": "CC-COORD",
+      "name": "Coordinador/a / Formador/a / Técnico/a de Calidad (Quality)",
+      "group": "Nivel 8 - Coordinación y Calidad",
+      "aliases": [
+        "coordinador contact center",
+        "coordinador call center",
+        "formador contact center",
+        "quality analyst",
+        "tecnico de calidad call center"
+      ],
+      "keywords": [
+        "coordinador",
+        "quality",
+        "formador",
+        "monitorizacion llamadas",
+        "calidad servicio"
+      ],
+      "annualGrossMinEur": 18088,
+      "monthlyGrossMinEur": 1292
+    },
+    {
+      "code": "CC-SUP",
+      "name": "Supervisor/a de Contact Center / Team Leader",
+      "group": "Nivel 7 - Supervisión",
+      "aliases": [
+        "supervisor contact center",
+        "supervisor call center",
+        "team leader contact center",
+        "jefe de equipo atencion al cliente"
+      ],
+      "keywords": [
+        "supervisor",
+        "team leader",
+        "kpis",
+        "gestion de equipo"
+      ],
+      "annualGrossMinEur": 19040,
+      "monthlyGrossMinEur": 1360
+    },
+    {
+      "code": "CC-RESP",
+      "name": "Responsable de Servicio / Service Manager",
+      "group": "Nivel 5 - Mandos",
+      "aliases": [
+        "responsable de servicio",
+        "service manager",
+        "responsable de atencion al cliente",
+        "head of customer service"
+      ],
+      "keywords": [
+        "responsable servicio",
+        "direccion operaciones",
+        "cuentas contact center"
+      ],
+      "annualGrossMinEur": 23380,
+      "monthlyGrossMinEur": 1670
+    }
+  ]
+}

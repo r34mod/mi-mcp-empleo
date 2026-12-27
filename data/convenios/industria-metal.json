@@ -1,0 +1,111 @@
+{
+  "id": "convenio-industria-metal",
+  "name": "IV Convenio Colectivo Estatal de la Industria, las Nuevas Tecnologías y los Servicios del Sector del Metal (CEM - Referencia Estatal)",
+  "sector": "industria_mantenimiento",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2022-479",
+  "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-479",
+  "year": 2025,
+  "annualHours": 1760,
+  "paymentsPerYear": 14,
+  "notes": "Tabla de referencia mínima orientativa 2025 basada en el marco estatal del Sector del Metal (CEM) y convenios provinciales de referencia como Madrid (14 pagas, jornada completa, sin pluses de turnicidad, nocturnidad, toxicidad/peligrosidad ni antigüedad). Provincias como Barcelona, Vizcaya o Navarra fijan cuantías superiores.",
+  "categories": [
+    {
+      "code": "IND-OPER",
+      "name": "Operario/a de Producción / Peón Industrial",
+      "group": "Grupo 7 - Operarios Auxiliares",
+      "aliases": [
+        "operario de fabrica",
+        "operario de produccion",
+        "operaria de produccion",
+        "peon industrial",
+        "peon metal",
+        "operario metal"
+      ],
+      "keywords": [
+        "fabrica",
+        "produccion",
+        "linea de montaje",
+        "planta industrial",
+        "automocion",
+        "metalurgia"
+      ],
+      "annualGrossMinEur": 20720,
+      "monthlyGrossMinEur": 1480
+    },
+    {
+      "code": "IND-OF2",
+      "name": "Oficial de 2ª / 3ª Industrial / Operario/a CNC",
+      "group": "Grupo 6 - Especialistas y Oficiales",
+      "aliases": [
+        "oficial 2 metal",
+        "oficial de segunda industrial",
+        "operario cnc",
+        "fresador",
+        "chapista",
+        "pintor industrial"
+      ],
+      "keywords": [
+        "cnc",
+        "mecanizado",
+        "taller",
+        "prensa",
+        "fresadora",
+        "caldereria"
+      ],
+      "annualGrossMinEur": 22400,
+      "monthlyGrossMinEur": 1600
+    },
+    {
+      "code": "IND-OF1",
+      "name": "Oficial de 1ª / Electromecánico/a / Soldador/a / Tornero/a",
+      "group": "Grupo 5 - Oficiales de 1ª y Mantenimiento",
+      "aliases": [
+        "electromecanico",
+        "electromecanica",
+        "soldador",
+        "soldadora",
+        "tornero",
+        "calderero",
+        "mecanico industrial",
+        "oficial 1 metal"
+      ],
+      "keywords": [
+        "electromecanico",
+        "soldadura",
+        "tig",
+        "mig",
+        "torno",
+        "mantenimiento preventivo",
+        "mantenimiento correctivo",
+        "hidraulica",
+        "neumatica"
+      ],
+      "annualGrossMinEur": 24500,
+      "monthlyGrossMinEur": 1750
+    },
+    {
+      "code": "IND-TEC",
+      "name": "Técnico/a de Mantenimiento Industrial / Ingeniero/a de Planta",
+      "group": "Grupo 2/3 - Técnicos Titulados y Mandos",
+      "aliases": [
+        "tecnico de mantenimiento industrial",
+        "tecnico de mantenimiento",
+        "ingeniero industrial",
+        "ingeniero de planta",
+        "jefe de mantenimiento",
+        "responsable de produccion"
+      ],
+      "keywords": [
+        "mantenimiento industrial",
+        "mecatronica",
+        "automatizacion",
+        "plc",
+        "ingenieria industrial",
+        "jefe de taller"
+      ],
+      "annualGrossMinEur": 28000,
+      "monthlyGrossMinEur": 2000
+    }
+  ]
+}

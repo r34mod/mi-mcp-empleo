@@ -1,8 +1,11 @@
-import { resolve } from "node:path";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { InMemoryMailTransport } from "../../src/mailer/transport.js";
 import { createEmpleoMcpServer } from "../../src/mcp/server.js";
 
 function parseTextPayload(result: { content: unknown }): Record<string, unknown> {
@@ -17,8 +20,15 @@ function parseTextPayload(result: { content: unknown }): Record<string, unknown>
 describe("Servidor MCP mi-mcp-empleo (protocolo E2E)", () => {
   const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
   const indexPath = resolve(projectRoot, "data/index/jobs.json");
+  const privateDir = mkdtempSync(join(tmpdir(), "mi-mcp-empleo-e2e-"));
+  const mailTransport = new InMemoryMailTransport();
 
-  const server = createEmpleoMcpServer({ indexPath });
+  const server = createEmpleoMcpServer({
+    indexPath,
+    privateDir,
+    mailTransport,
+    mxResolver: async () => [{ exchange: "mail.test.es", priority: 10 }]
+  });
   const client = new Client({ name: "test-client", version: "0.1.0" });
 
   beforeAll(async () => {
@@ -29,13 +39,26 @@ describe("Servidor MCP mi-mcp-empleo (protocolo E2E)", () => {
   afterAll(async () => {
     await client.close();
     await server.close();
+    rmSync(privateDir, { recursive: true, force: true });
   });
 
-  it("expone las 3 herramientas iniciales (find_jobs, get_job_details, salary_convention_lookup)", async () => {
+  it("expone todas las herramientas MCP de búsqueda, convenios, perfil/CV y envío autónomo", async () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name);
     expect(names).toEqual(
-      expect.arrayContaining(["find_jobs", "get_job_details", "salary_convention_lookup"])
+      expect.arrayContaining([
+        "find_jobs",
+        "get_job_details",
+        "salary_convention_lookup",
+        "upsert_candidate_profile",
+        "get_candidate_profile",
+        "register_cv",
+        "match_jobs_for_profile",
+        "preview_application_email",
+        "send_application",
+        "list_applications",
+        "run_autonomous_cycle"
+      ])
     );
   });
 
@@ -135,5 +158,158 @@ describe("Servidor MCP mi-mcp-empleo (protocolo E2E)", () => {
     }>;
     expect(agreements[0]?.boeReference).toBe("BOE-A-2023-6344");
     expect(agreements[0]?.categories.some((c) => c.code === "HOST-CAM")).toBe(true);
+  });
+
+  it("salary_convention_lookup soporta los nuevos convenios de logística y sanidad", async () => {
+    const resLog = await client.callTool({
+      name: "salary_convention_lookup",
+      arguments: {
+        sector: "logistica_transporte",
+        query: "carretillero"
+      }
+    });
+
+    const dataLog = parseTextPayload(resLog);
+    expect(dataLog.totalAgreementsMatched).toBe(1);
+    const logAgreements = dataLog.agreements as Array<{
+      boeReference: string;
+      paymentsPerYear: number;
+      categories: Array<{ code: string; annualGrossMinEur: number }>;
+    }>;
+    expect(logAgreements[0]?.boeReference).toBe("BOE-A-2026-15644");
+    expect(logAgreements[0]?.paymentsPerYear).toBe(15);
+    expect(logAgreements[0]?.categories.some((c) => c.code === "LOG-CARRET" && c.annualGrossMinEur === 20400)).toBe(true);
+
+    const resSan = await client.callTool({
+      name: "salary_convention_lookup",
+      arguments: {
+        sector: "sanidad_cuidados",
+        query: "TCAE"
+      }
+    });
+
+    const dataSan = parseTextPayload(resSan);
+    expect(dataSan.totalAgreementsMatched).toBe(1);
+    const sanAgreements = dataSan.agreements as Array<{
+      boeReference: string;
+      paymentsPerYear: number;
+      categories: Array<{ code: string; annualGrossMinEur: number }>;
+    }>;
+    expect(sanAgreements[0]?.boeReference).toBe("BOE-A-2023-13742");
+    expect(sanAgreements[0]?.paymentsPerYear).toBe(14);
+    expect(sanAgreements[0]?.categories.some((c) => c.code === "SAN-AUX" && c.annualGrossMinEur === 17500)).toBe(true);
+  });
+
+  it("find_jobs busca ofertas de construcción, seguridad y agroalimentario con canal email_directo y convenio BOE", async () => {
+    const res = await client.callTool({
+      name: "find_jobs",
+      arguments: {
+        application_channel: "email_directo",
+        min_salary_eur: 19000,
+        include_convention_estimates: true
+      }
+    });
+
+    const data = parseTextPayload(res);
+    const results = data.results as Array<{
+      sector: string;
+      applyEmail: string | null;
+      salary: { source: string; annualGrossEur: number };
+    }>;
+
+    const sectors = results.map((r) => r.sector);
+    expect(sectors).toContain("construccion_oficios");
+    expect(sectors).toContain("limpieza_seguridad");
+    expect(sectors).toContain("agroalimentario");
+    expect(results.every((r) => Boolean(r.applyEmail && r.applyEmail.includes("@")))).toBe(true);
+  });
+
+  it("flujo completo MCP: crea perfil, valida CV PDF, empareja ofertas, previsualiza y ejecuta ciclo autónomo dry_run", async () => {
+    // 1. Crear perfil de electricista en Córdoba
+    const upsertRes = await client.callTool({
+      name: "upsert_candidate_profile",
+      arguments: {
+        profile_id: "e2e-elec",
+        full_name: "Javier Morales Ruiz",
+        reply_to_email: "javier.morales@candidato.es",
+        phone: "+34 612 345 678",
+        municipality_or_postal_code: "Córdoba",
+        max_radius_km: 30,
+        target_sectors: ["construccion_oficios"],
+        target_roles: ["Electricista", "Climatización"],
+        education: ["FP Grado Medio Instalaciones Eléctricas"],
+        experience_years: 4,
+        requirements: ["carnet_b", "tpc_construccion", "prl_basico"],
+        sending_mode: "dry_run"
+      }
+    });
+    const upsertData = parseTextPayload(upsertRes);
+    expect(upsertData.saved).toBe(true);
+
+    // 2. Registrar CV PDF real
+    const pdfPath = join(privateDir, "javier-cv.pdf");
+    writeFileSync(pdfPath, "%PDF-1.7\n% CV de Javier Morales\n%%EOF\n");
+    const cvRes = await client.callTool({
+      name: "register_cv",
+      arguments: {
+        profile_id: "e2e-elec",
+        file_path: pdfPath
+      }
+    });
+    const cvData = parseTextPayload(cvRes);
+    expect(cvData.registered).toBe(true);
+
+    // 3. Emparejar ofertas
+    const matchRes = await client.callTool({
+      name: "match_jobs_for_profile",
+      arguments: {
+        profile_id: "e2e-elec",
+        only_email_direct: true
+      }
+    });
+    const matchData = parseTextPayload(matchRes);
+    const matches = matchData.matches as Array<{ offerId: string; title: string; canAutoEmail: boolean }>;
+    expect(matches.length).toBeGreaterThanOrEqual(1);
+    expect(matches[0]?.offerId).toContain("cons-cordoba-015");
+    expect(matches[0]?.canAutoEmail).toBe(true);
+
+    // 4. Previsualizar correo con asunto literal de la oferta
+    const prevRes = await client.callTool({
+      name: "preview_application_email",
+      arguments: {
+        profile_id: "e2e-elec",
+        offer_id: matches[0]!.offerId,
+        dry_run: true
+      }
+    });
+    const prevData = parseTextPayload(prevRes);
+    const preview = prevData.preview as {
+      readyToSend: boolean;
+      email: { subject: string };
+      attachment: { filename: string };
+    };
+    expect(preview.readyToSend).toBe(true);
+    expect(preview.email.subject).toBe("Oficial Electricista Córdoba");
+    expect(preview.attachment.filename).toBe("CV_Javier_Morales_Ruiz.pdf");
+
+    // 5. Ejecutar ciclo autónomo en dry_run y comprobar auditoría
+    const cycleRes = await client.callTool({
+      name: "run_autonomous_cycle",
+      arguments: {
+        profile_id: "e2e-elec",
+        dry_run: true
+      }
+    });
+    const cycleData = parseTextPayload(cycleRes);
+    expect(cycleData.simulatedCount).toBe(1);
+
+    const listRes = await client.callTool({
+      name: "list_applications",
+      arguments: {
+        profile_id: "e2e-elec"
+      }
+    });
+    const listData = parseTextPayload(listRes);
+    expect(listData.total).toBe(1);
   });
 });

@@ -34,10 +34,39 @@ export function shortHash(input: string, length = 12): string {
   return createHash("sha256").update(input).digest("hex").slice(0, length);
 }
 
+const IGNORED_EMAIL_LOCAL_RE =
+  /^(?:no[-_.]?reply|donotreply|do[-_.]?not[-_.]?reply|noreply|lopd|rgpd|gdpr|dpo|dpd|privacidad|privacy|protecciondedatos|legal|compliance|unsubscribe|bajas|webmaster|postmaster|abuse|mailer-daemon|newsletter|notificaciones)$/i;
+
+const PREFERRED_EMAIL_LOCAL_RE =
+  /(?:rrhh|recursos\.?humanos|seleccion|empleo|talento|talent|jobs|careers|hr|cv|curricul|candidat|personas|people|recruiting)/i;
+
+/**
+ * Extrae el mejor correo electrónico de candidatura presente en un texto,
+ * ignorando direcciones no válidas para enviar CV (noreply, RGPD/DPO, legal)
+ * y priorizando buzones de RRHH/selección.
+ */
 export function extractFirstEmail(text?: string): string | undefined {
   if (!text) return undefined;
-  const match = /\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/.exec(text);
-  return match?.[0]?.toLowerCase();
+  const matches = text.match(/\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g);
+  if (!matches || matches.length === 0) return undefined;
+
+  const validCandidates: string[] = [];
+  for (const raw of matches) {
+    const email = raw.toLowerCase();
+    const localPart = email.split("@")[0] ?? "";
+    if (IGNORED_EMAIL_LOCAL_RE.test(localPart)) {
+      continue;
+    }
+    if (!validCandidates.includes(email)) {
+      validCandidates.push(email);
+    }
+  }
+
+  if (validCandidates.length === 0) return undefined;
+  return (
+    validCandidates.find((email) => PREFERRED_EMAIL_LOCAL_RE.test(email.split("@")[0] ?? "")) ??
+    validCandidates[0]
+  );
 }
 
 export function truncateSnippet(text: string, maxLength = 600): string {

@@ -1,0 +1,133 @@
+{
+  "id": "convenio-sanidad-privada",
+  "name": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
+  "sector": "sanidad_cuidados",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2023-13742",
+  "boeUrl": "https://www.boe.es/eli/es/res/2023/05/30/(6)",
+  "year": 2025,
+  "annualHours": 1772,
+  "paymentsPerYear": 14,
+  "notes": "Referencia salarial mínima base estatal 2025 para sanidad privada y cuidados basada en el VIII Convenio Marco Estatal de Atención a las Personas Dependientes (BOE-A-2023-13742, 14 pagas, garantía SMI 2025 de 16.576 €) y suelo de clínicas privadas (jornada completa, sin pluses de nocturnidad, festivos, especialidad UCI/quirófano ni antigüedad). Los establecimientos sanitarios privados no tienen convenio estatal único y se rigen además por convenios autonómicos/provinciales (p. ej. Madrid BOCM o Cataluña DOGC).",
+  "categories": [
+    {
+      "code": "SAN-REC",
+      "name": "Recepcionista de Clínica / Auxiliar Administrativo/a Sanitario",
+      "group": "Grupo D - Personal de Administración y Recepción",
+      "aliases": [
+        "recepcionista de clinica",
+        "recepcionista clinica",
+        "recepcionista",
+        "auxiliar administrativo sanitario",
+        "administrativo clinica",
+        "admision pacientes"
+      ],
+      "keywords": [
+        "recepcion",
+        "admision",
+        "citas medicas",
+        "atencion al paciente",
+        "clinica",
+        "mostrador",
+        "historia clinica"
+      ],
+      "annualGrossMinEur": 16576,
+      "monthlyGrossMinEur": 1184
+    },
+    {
+      "code": "SAN-AUX",
+      "name": "Auxiliar de Enfermería (TCAE) / Gerocultor/a",
+      "group": "Grupo C - Personal de Atención Directa y Cuidados",
+      "aliases": [
+        "auxiliar de enfermeria",
+        "auxiliar enfermeria",
+        "tcae",
+        "gerocultor",
+        "gerocultora",
+        "auxiliar de geriatria",
+        "auxiliar de clinica",
+        "tecnico en cuidados auxiliares de enfermeria"
+      ],
+      "keywords": [
+        "tcae",
+        "gerocultor",
+        "cuidados auxiliares",
+        "geriatria",
+        "residencia",
+        "asistencia sanitaria",
+        "planta hospitalaria"
+      ],
+      "annualGrossMinEur": 17500,
+      "monthlyGrossMinEur": 1250
+    },
+    {
+      "code": "SAN-FIS",
+      "name": "Fisioterapeuta / Terapeuta Ocupacional",
+      "group": "Grupo B - Titulados de Grado Sanitario",
+      "aliases": [
+        "fisioterapeuta",
+        "terapeuta ocupacional"
+      ],
+      "keywords": [
+        "fisioterapia",
+        "rehabilitacion",
+        "terapia manual",
+        "terapia ocupacional",
+        "suelo pelvico",
+        "clinica fisioterapia"
+      ],
+      "annualGrossMinEur": 20384,
+      "monthlyGrossMinEur": 1456
+    },
+    {
+      "code": "SAN-ENF",
+      "name": "Enfermero/a (DUE / Grado en Enfermería)",
+      "group": "Grupo B - Personal de Enfermería",
+      "aliases": [
+        "enfermero",
+        "enfermera",
+        "due",
+        "enfermero de planta",
+        "enfermera de planta",
+        "enfermero urgencias"
+      ],
+      "keywords": [
+        "enfermeria",
+        "due",
+        "consultas externas",
+        "curas",
+        "extracciones",
+        "quirofano",
+        "hospitalizacion",
+        "colegiacion sanitaria"
+      ],
+      "annualGrossMinEur": 21952,
+      "monthlyGrossMinEur": 1568
+    },
+    {
+      "code": "SAN-MED",
+      "name": "Médico/a / Facultativo/a Sanitario",
+      "group": "Grupo A - Titulados Superiores Sanitarios",
+      "aliases": [
+        "medico",
+        "medica",
+        "facultativo",
+        "facultativa",
+        "medico general",
+        "medico de familia",
+        "medico especialista"
+      ],
+      "keywords": [
+        "medicina",
+        "facultativo",
+        "consulta medica",
+        "diagnostico",
+        "guardias medicas",
+        "colegiacion sanitaria",
+        "mir"
+      ],
+      "annualGrossMinEur": 26040,
+      "monthlyGrossMinEur": 1860
+    }
+  ]
+}

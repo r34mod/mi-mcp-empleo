@@ -1,0 +1,111 @@
+{
+  "id": "convenio-construccion-vii",
+  "name": "VII Convenio Colectivo General del Sector de la Construcción (Referencia Estatal)",
+  "sector": "construccion_oficios",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2025-25234",
+  "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-25234",
+  "year": 2025,
+  "annualHours": 1736,
+  "paymentsPerYear": 14,
+  "notes": "Tabla de referencia mínima orientativa 2025 basada en el VII Convenio General del Sector de la Construcción (BOE-A-2025-25234, subida 3,5 % en 2025) y tablas provinciales de referencia como Madrid (14 pagas incluyendo actividad y extrasalarial base; jornada completa, sin dietas, horas extra ni pluses de altura/peligrosidad).",
+  "categories": [
+    {
+      "code": "CONS-PEON",
+      "name": "Peón de Obra / Ayudante de Oficios",
+      "group": "Nivel XI/XII - Peones",
+      "aliases": [
+        "peon de obra",
+        "peon construccion",
+        "peon albanil",
+        "ayudante de obra",
+        "ayudante electricista",
+        "ayudante fontanero"
+      ],
+      "keywords": [
+        "obra",
+        "construccion",
+        "reformas",
+        "peon",
+        "tpc construccion",
+        "carga material"
+      ],
+      "annualGrossMinEur": 22400,
+      "monthlyGrossMinEur": 1600
+    },
+    {
+      "code": "CONS-OF2",
+      "name": "Oficial de 2ª de Construcción / Instalador/a",
+      "group": "Nivel IX - Oficiales de 2ª",
+      "aliases": [
+        "oficial de segunda",
+        "oficial 2 construccion",
+        "instalador fotovoltaico",
+        "instalador solar",
+        "montador pladur",
+        "pintor de obra"
+      ],
+      "keywords": [
+        "pladur",
+        "yesero",
+        "pintor",
+        "fotovoltaica",
+        "placas solares",
+        "instalaciones"
+      ],
+      "annualGrossMinEur": 23100,
+      "monthlyGrossMinEur": 1650
+    },
+    {
+      "code": "CONS-OF1",
+      "name": "Oficial de 1ª (Albañil, Electricista, Fontanero, Climatización/HVAC, Carpintero)",
+      "group": "Nivel VIII - Oficiales de 1ª",
+      "aliases": [
+        "oficial de primera",
+        "oficial 1 construccion",
+        "albanil",
+        "electricista",
+        "fontanero",
+        "carpintero",
+        "tecnico climatizacion",
+        "frigorista",
+        "gruista",
+        "ferralla"
+      ],
+      "keywords": [
+        "albanil",
+        "electricista",
+        "fontanero",
+        "climatizacion",
+        "hvac",
+        "carpintero",
+        "aire acondicionado",
+        "tpc construccion"
+      ],
+      "annualGrossMinEur": 24360,
+      "monthlyGrossMinEur": 1740
+    },
+    {
+      "code": "CONS-ENC",
+      "name": "Encargado/a de Obra / Jefe/a de Obra / Aparejador/a",
+      "group": "Nivel VI - Encargados y Jefatura de Obra",
+      "aliases": [
+        "encargado de obra",
+        "encargada de obra",
+        "jefe de obra",
+        "jefa de obra",
+        "arquitecto tecnico",
+        "aparejador"
+      ],
+      "keywords": [
+        "direccion de obra",
+        "certificaciones",
+        "mediciones",
+        "planificacion obra",
+        "arquitectura tecnica"
+      ],
+      "annualGrossMinEur": 25480,
+      "monthlyGrossMinEur": 1820
+    }
+  ]
+}

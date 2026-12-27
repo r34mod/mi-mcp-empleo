@@ -135,9 +135,17 @@ export function normalizeRawOffer(
   );
 
   const detectedEmail = raw.applyEmail ?? extractFirstEmail(descriptionPlain);
+  const explicitEmailApply =
+    Boolean(detectedEmail) &&
+    /\b(enviar?\s+(?:tu\s+)?cv|remitir\s+cv|env[ií]a\s+tu\s+curr[ií]culum|mandar?\s+cv|interesados?\s+enviar|correo\s+electr[oó]nico)\b/i.test(
+      descriptionPlain
+    );
   const channel =
-    raw.applicationChannel ??
-    (detectedEmail && !raw.applyUrl ? "email_directo" : "ats_web");
+    raw.applicationChannel === "email_directo"
+      ? "email_directo"
+      : detectedEmail && (!raw.applyUrl || explicitEmailApply)
+        ? "email_directo"
+        : raw.applicationChannel ?? "ats_web";
 
   const externalId = raw.externalId || shortHash(`${raw.title}|${raw.applyUrl ?? ""}`, 12);
   const id = `${source.adapter}:${source.id}:${externalId}`;

@@ -10,14 +10,19 @@ Servidor **MCP (Model Context Protocol)** open-source en **TypeScript / Node.js*
   - **Tipo de contrato** (`indefinido`, `temporal`, `fijo_discontinuo`, `sustitucion`, `practicas`).
   - **Requisitos no-tech estructurados** (`carnet_b`, `carnet_carretillero`, `vehiculo_propio`, `manipulador_alimentos`, `master_profesorado`, `certificado_delitos_sexuales`, `tpv_caja`, `idiomas` con nivel MCER, etc.).
   - **Canal de inscripción** (`ats_web`, `email_directo`, `portal_externo`).
-- **Conectores ATS modulares (`src/adapters/`):**
+- **Conectores ATS y agregadores modulares (`src/adapters/`):**
   - Interfaz común `JobSourceAdapter` con cliente HTTP respetuoso (*throttling* por dominio y reintentos con `Retry-After`).
-  - Conectores incluidos: **Workday**, **SAP SuccessFactors**, **TalentClue**, **Viterbit** y **GenericFeed** (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local).
+  - Conectores incluidos: **Workday**, **SAP SuccessFactors**, **TalentClue**, **Viterbit**, **Greenhouse**, **Lever**, **Personio**, **Adzuna España** y **GenericFeed** (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local/remoto).
 - **Módulo de Convenios Colectivos BOE (`src/salaries/` + `data/convenios/`):**
-  - Estima referencias salariales mínimas según tablas oficiales (Comercio/Grandes Almacenes, Hostelería ALEH, Oficinas y Despachos, Enseñanza Concertada) cuando una oferta no publica sueldo.
+  - Cubre las 13 ramas principales de empleo en España con tablas oficiales BOE (Comercio/Grandes Almacenes, Hostelería ALEH, Oficinas y Despachos, Enseñanza Concertada, Logística y Transporte, Sanidad Privada y Cuidados, Industria/Metal, Contact Center, Construcción, Consultoría y TIC, Seguridad y Servicios Auxiliares, Comercial/Publicidad y Agroalimentario/Industrias Cárnicas).
+- **Perfil, CV validado y envío autónomo sin fallos (`src/profile/`, `src/matching/`, `src/mailer/`):**
+  - Guarda perfiles y CVs (`.pdf`/`.docx`) en `data/private/` (ignorado por Git) verificando cabecera mágica, tamaño y huella `SHA-256`.
+  - Empareja automáticamente cualquier perfil contra todas las ofertas (estudios, experiencia, carnets, idiomas, radio en km y salario/convenio BOE).
+  - Envía correos adjuntando el CV mediante SMTP/TLS (`nodemailer`) con puerta pre-envío (formato, MX, bloqueo de `noreply`/RGPD, sin placeholders, asunto literal exigido por la oferta), idempotencia anti-duplicados, límites horarios/diarios, modos `dry_run` / `confirm_before_send` / `autonomous` y auditoría completa.
 - **Servidor MCP (`src/mcp/`):**
-  - Herramientas: `find_jobs`, `get_job_details` y `salary_convention_lookup`.
-  - Compatible con transporte **stdio** (local) y **Streamable HTTP** (`/mcp`).
+  - Herramientas de búsqueda y convenios: `find_jobs`, `get_job_details`, `salary_convention_lookup`.
+  - Herramientas de perfil y envío autónomo: `upsert_candidate_profile`, `get_candidate_profile`, `register_cv`, `match_jobs_for_profile`, `preview_application_email`, `send_application`, `list_applications`, `run_autonomous_cycle`.
+  - Compatible con transporte **stdio** (Claude Desktop, Cursor, Antigravity) y **Streamable HTTP** (`/mcp`).
 
 ## Inicio rápido (local)
 
@@ -26,7 +31,8 @@ Requisitos: **Node.js >= 22**.
 ```bash
 npm install
 npm run crawl      # Genera data/index/jobs.json desde data/sources.json
-npm test           # Ejecuta la batería completa de tests (dominio, geo, convenios, ATS y MCP)
+npm run cycle      # Ejecuta un ciclo autónomo (crawl si está obsoleto -> match -> envío/simulación + enlaces ATS)
+npm test           # Ejecuta la batería completa de tests (dominio, geo, convenios, ATS, perfil, matching, mailer, scheduler y MCP)
 npm run build      # Compila TypeScript a dist/
 ```
 

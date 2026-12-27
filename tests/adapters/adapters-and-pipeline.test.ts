@@ -1,7 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { adzunaAdapter } from "../../src/adapters/adzuna.js";
 import { parseJsonLdJobPostings, parseRssOrAtomFeed } from "../../src/adapters/generic-feed.js";
+import { greenhouseAdapter } from "../../src/adapters/greenhouse.js";
 import { PoliteHttpClient } from "../../src/adapters/http-client.js";
+import { leverAdapter } from "../../src/adapters/lever.js";
+import { personioAdapter } from "../../src/adapters/personio.js";
 import { createDefaultAdapterRegistry } from "../../src/adapters/registry.js";
 import { talentClueAdapter } from "../../src/adapters/talentclue.js";
 import type { JobSourceConfig } from "../../src/adapters/types.js";
@@ -24,7 +28,7 @@ function createMockHttp(routes: Record<string, { status?: number; body: string }
 }
 
 describe("Conectores ATS y pipeline de indexación", () => {
-  it("registra todos los conectores requeridos (Workday, SuccessFactors, Viterbit, TalentClue, GenericFeed)", () => {
+  it("registra todos los conectores requeridos (Workday, SuccessFactors, Viterbit, TalentClue, Greenhouse, Lever, Personio, Adzuna, GenericFeed)", () => {
     const registry = createDefaultAdapterRegistry();
     expect(registry.list()).toEqual(
       expect.arrayContaining([
@@ -32,6 +36,10 @@ describe("Conectores ATS y pipeline de indexación", () => {
         "successfactors",
         "viterbit",
         "talentclue",
+        "greenhouse",
+        "lever",
+        "personio",
+        "adzuna",
         "generic-feed"
       ])
     );
@@ -157,6 +165,156 @@ describe("Conectores ATS y pipeline de indexación", () => {
     expect(rssOffers[0]?.externalId).toBe("rss-1");
   });
 
+  it("Greenhouse, Lever, Personio y Adzuna parsean ofertas reales y filtran ubicaciones en España", async () => {
+    const http = createMockHttp({
+      "https://boards-api.greenhouse.io/v1/boards/demoempresa/jobs?content=true": {
+        body: JSON.stringify({
+          jobs: [
+            {
+              id: 101,
+              title: "Agente de Atención al Cliente",
+              absolute_url: "https://boards.greenhouse.io/demoempresa/jobs/101",
+              updated_at: "2026-12-22T10:00:00Z",
+              location: { name: "Madrid, Spain" },
+              departments: [{ name: "Support" }],
+              content: "&lt;p&gt;Soporte telefónico en Madrid. Contrato indefinido.&lt;/p&gt;"
+            },
+            {
+              id: 102,
+              title: "US Sales Rep",
+              absolute_url: "https://boards.greenhouse.io/demoempresa/jobs/102",
+              location: { name: "New York, USA" }
+            }
+          ]
+        })
+      },
+      "https://api.lever.co/v0/postings/demolever?mode=json": {
+        body: JSON.stringify([
+          {
+            id: "lev-1",
+            text: "Account Executive B2B",
+            hostedUrl: "https://jobs.lever.co/demolever/lev-1",
+            createdAt: Date.parse("2026-12-21T09:00:00Z"),
+            workplaceType: "hybrid",
+            categories: { location: "Barcelona, Spain", department: "Sales", commitment: "Full-time" },
+            description: "<p>Ventas B2B con cartera en Cataluña.</p>"
+          }
+        ])
+      },
+      "https://demopyme.jobs.personio.de/xml?language=es": {
+        body: `<?xml version="1.0" encoding="UTF-8"?>
+        <workzag-jobs>
+          <position>
+            <id>9001</id>
+            <name>Auxiliar Administrativo/a Contable</name>
+            <office>Sevilla</office>
+            <department>Administración</department>
+            <employmentType>permanent</employmentType>
+            <schedule>full-time</schedule>
+            <createdAt>2026-12-20T08:00:00+01:00</createdAt>
+            <jobDescriptions>
+              <jobDescription>
+                <name>Funciones</name>
+                <value>&lt;p&gt;Facturación y contabilidad en ERP.&lt;/p&gt;</value>
+              </jobDescription>
+            </jobDescriptions>
+          </position>
+        </workzag-jobs>`
+      },
+      "https://api.adzuna.com/v1/api/jobs/es/search/1?app_id=test-id&app_key=test-key&results_per_page=10&sort_by=date&where=Valencia":
+        {
+          body: JSON.stringify({
+            count: 1,
+            results: [
+              {
+                id: "adz-77",
+                title: "Fontanero/a Oficial de 1ª",
+                description: "Instalaciones y reformas en Valencia. Imprescindible carnet B y TPC.",
+                created: "2026-12-23T08:00:00Z",
+                redirect_url: "https://www.adzuna.es/details/adz-77",
+                contract_time: "full_time",
+                contract_type: "permanent",
+                salary_min: 24000,
+                salary_max: 27000,
+                company: { display_name: "Instalaciones Levante S.L." },
+                category: { label: "Construcción" },
+                location: { display_name: "Valencia", area: ["España", "Comunidad Valenciana", "Valencia"] }
+              }
+            ]
+          })
+        }
+    });
+
+    const ghOffers = await greenhouseAdapter.fetchOffers(
+      {
+        id: "gh-test",
+        company: "Demo GH",
+        adapter: "greenhouse",
+        enabled: true,
+        board: "demoempresa",
+        query: "Spain Madrid"
+      },
+      { http, now: new Date() }
+    );
+    expect(ghOffers).toHaveLength(1);
+    expect(ghOffers[0]?.externalId).toBe("101");
+    expect(ghOffers[0]?.descriptionHtml).toContain("<p>Soporte telefónico");
+
+    const leverOffers = await leverAdapter.fetchOffers(
+      {
+        id: "lv-test",
+        company: "Demo Lever",
+        adapter: "lever",
+        enabled: true,
+        board: "demolever",
+        query: "Spain Barcelona"
+      },
+      { http, now: new Date() }
+    );
+    expect(leverOffers).toHaveLength(1);
+    expect(leverOffers[0]?.workplaceHint).toBe("hibrido");
+
+    const personioOffers = await personioAdapter.fetchOffers(
+      {
+        id: "ps-test",
+        company: "Demo Pyme",
+        adapter: "personio",
+        enabled: true,
+        board: "demopyme"
+      },
+      { http, now: new Date() }
+    );
+    expect(personioOffers).toHaveLength(1);
+    expect(personioOffers[0]?.applyUrl).toBe("https://demopyme.jobs.personio.de/job/9001");
+
+    const prevAppId = process.env.ADZUNA_APP_ID;
+    const prevAppKey = process.env.ADZUNA_APP_KEY;
+    process.env.ADZUNA_APP_ID = "test-id";
+    process.env.ADZUNA_APP_KEY = "test-key";
+    try {
+      const adzunaOffers = await adzunaAdapter.fetchOffers(
+        {
+          id: "adz-test",
+          company: "Adzuna",
+          adapter: "adzuna",
+          enabled: true,
+          board: "es/Valencia",
+          maxPostings: 10
+        },
+        { http, now: new Date() }
+      );
+      expect(adzunaOffers).toHaveLength(1);
+      expect(adzunaOffers[0]?.company).toBe("Instalaciones Levante S.L.");
+      expect(adzunaOffers[0]?.publishedSalary?.minAnnualGrossEur).toBe(24000);
+      expect(adzunaOffers[0]?.scheduleHint).toBe("completa");
+    } finally {
+      if (prevAppId === undefined) delete process.env.ADZUNA_APP_ID;
+      else process.env.ADZUNA_APP_ID = prevAppId;
+      if (prevAppKey === undefined) delete process.env.ADZUNA_APP_KEY;
+      else process.env.ADZUNA_APP_KEY = prevAppKey;
+    }
+  });
+
   it("ejecuta el pipeline sobre el dataset de muestra y conserva ofertas previas (stale carry-over) si una fuente falla", async () => {
     const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
     const now = new Date("2026-12-23T12:00:00Z");
@@ -175,7 +333,7 @@ describe("Conectores ATS y pipeline de indexación", () => {
       now
     });
 
-    expect(firstIndex.totalOffers).toBe(14);
+    expect(firstIndex.totalOffers).toBe(19);
     expect(firstIndex.sourcesSummary[0]?.status).toBe("ok");
 
     // Simulamos fallo en la fuente en la siguiente ejecución -> debe activar stale carry-over
@@ -194,7 +352,7 @@ describe("Conectores ATS y pipeline de indexación", () => {
       now: new Date("2026-12-24T12:00:00Z")
     });
 
-    expect(secondIndex.totalOffers).toBe(14);
+    expect(secondIndex.totalOffers).toBe(19);
     expect(secondIndex.sourcesSummary[0]?.status).toBe("stale");
   });
 });

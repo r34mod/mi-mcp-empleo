@@ -1,0 +1,151 @@
+{
+  "id": "convenio-logistica-transporte",
+  "name": "II Acuerdo General de Transporte de Mercancías por Carretera y Logística (Referencia Estatal)",
+  "sector": "logistica_transporte",
+  "scope": "estatal",
+  "boeReference": "BOE-A-2026-15644",
+  "boeUrl": "https://www.boe.es/eli/es/res/2026/07/07/(6)",
+  "year": 2025,
+  "annualHours": 1784,
+  "paymentsPerYear": 15,
+  "notes": "Tabla de referencia mínima orientativa 2025 basada en el marco estatal del II Acuerdo General para las empresas de transporte de mercancías por carretera y convenios provinciales de logística y paquetería (15 pagas: 12 mensuales + 3 extraordinarias; jornada completa, sin antigüedad, dietas, kilometraje, nocturnidad, peligrosidad ADR ni mejoras provinciales como Barcelona o País Vasco).",
+  "categories": [
+    {
+      "code": "LOG-MOZO",
+      "name": "Mozo/a de Almacén / Preparador/a de Pedidos (Picking)",
+      "group": "Grupo IV - Personal de Movimiento",
+      "aliases": [
+        "mozo de almacen",
+        "moza de almacen",
+        "operario de almacen",
+        "preparador de pedidos",
+        "auxiliar de almacen",
+        "almacenero",
+        "almacenera"
+      ],
+      "keywords": [
+        "almacen",
+        "picking",
+        "packing",
+        "preparacion de pedidos",
+        "paqueteria",
+        "carga y descarga",
+        "radiofrecuencia",
+        "pda",
+        "almacenaje",
+        "logistica"
+      ],
+      "annualGrossMinEur": 19200,
+      "monthlyGrossMinEur": 1280
+    },
+    {
+      "code": "LOG-CARRET",
+      "name": "Carretillero/a / Mozo/a Especialista de Almacén",
+      "group": "Grupo IV - Personal de Movimiento",
+      "aliases": [
+        "carretillero",
+        "carretillera",
+        "mozo especialista",
+        "operario carretillero",
+        "conductor de carretilla"
+      ],
+      "keywords": [
+        "carretillero",
+        "carretilla",
+        "carretilla elevadora",
+        "retractil",
+        "frontal",
+        "transpaleta electrica",
+        "apilador",
+        "carnet carretillero"
+      ],
+      "annualGrossMinEur": 20400,
+      "monthlyGrossMinEur": 1360
+    },
+    {
+      "code": "LOG-REPART",
+      "name": "Repartidor/a / Conductor/a de Furgoneta (Última Milla)",
+      "group": "Grupo III - Personal de Conducción",
+      "aliases": [
+        "repartidor",
+        "repartidora",
+        "conductor de furgoneta",
+        "conductor furgoneta",
+        "conductor reparto",
+        "mensajero",
+        "mensajera"
+      ],
+      "keywords": [
+        "reparto",
+        "ultima milla",
+        "paqueteria",
+        "furgoneta",
+        "rutas reparto",
+        "mensajeria",
+        "entregas",
+        "distribucion"
+      ],
+      "annualGrossMinEur": 21000,
+      "monthlyGrossMinEur": 1400
+    },
+    {
+      "code": "LOG-COND-CE",
+      "name": "Conductor/a Mecánico/a (C+E / Tráiler / Camión Pesado)",
+      "group": "Grupo III - Personal de Conducción",
+      "aliases": [
+        "conductor c+e",
+        "conductora c+e",
+        "conductor ce",
+        "conductor trailer",
+        "conductor de trailer",
+        "conductor camion",
+        "conductor de camion",
+        "conductor mecanico",
+        "chofer trailer",
+        "chofer camion",
+        "conductor rigido"
+      ],
+      "keywords": [
+        "trailer",
+        "camion",
+        "c+e",
+        "carnet c",
+        "carnet c ce",
+        "cap",
+        "tacografo",
+        "mercancias",
+        "ruta nacional",
+        "ruta internacional",
+        "transporte por carretera"
+      ],
+      "annualGrossMinEur": 23400,
+      "monthlyGrossMinEur": 1560
+    },
+    {
+      "code": "LOG-ENCARG",
+      "name": "Encargado/a de Almacén / Jefe/a de Tráfico",
+      "group": "Grupo II - Mandos Intermedios",
+      "aliases": [
+        "encargado de almacen",
+        "encargada de almacen",
+        "jefe de almacen",
+        "jefe de trafico",
+        "jefa de trafico",
+        "responsable de almacen",
+        "coordinador logistico"
+      ],
+      "keywords": [
+        "encargado",
+        "trafico y transporte",
+        "gestion de flota",
+        "jefe de turno almacen",
+        "responsable logistica",
+        "supervisor almacen",
+        "wms",
+        "sga"
+      ],
+      "annualGrossMinEur": 25200,
+      "monthlyGrossMinEur": 1680
+    }
+  ]
+}
