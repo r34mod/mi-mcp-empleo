@@ -3,68 +3,240 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Empleo España IA — Buscador inteligente con Convenios BOE y envío de CV</title>
+    <title>Empleo España IA — Ofertas reales, Convenios BOE y envío inteligente de CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <div class="brand">
-          <div class="brand-mark">EE</div>
-          <div>
-            <h1>Empleo España IA</h1>
-            <p class="subtitle">Encuentra ofertas reales cerca de ti, compara con el BOE y envía tu CV sin errores</p>
-          </div>
-        </div>
-        <div class="status-pills" id="server-status">
-          <span class="pill pill-muted">Cargando estado…</span>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#ofertas" id="brand-home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" />
+              <rect x="13" y="3" width="8" height="8" rx="4" fill="#C84B31" />
+              <rect x="3" y="13" width="18" height="8" rx="2" fill="currentColor" fill-opacity="0.16" />
+              <path d="M7 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong class="brand-name">Empleo España IA</strong>
+            <span class="brand-tag">Índice laboral abierto · BOE</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button class="nav-link active" data-tab="ofertas" type="button">
+            Ofertas
+            <span class="nav-counter" id="matches-count">—</span>
+          </button>
+          <button class="nav-link" data-tab="perfil" type="button">
+            Mi Perfil y CV
+            <span class="nav-dot hidden" id="profile-ready-dot" title="Perfil configurado"></span>
+          </button>
+          <button class="nav-link" data-tab="convenios" type="button">Convenios BOE</button>
+          <button class="nav-link" data-tab="ia" type="button">Conectar IA</button>
+        </nav>
+
+        <div class="header-meta" id="server-status">
+          <span class="live-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Conectando índice…
+          </span>
         </div>
       </div>
     </header>
 
-    <nav class="tabs-bar">
-      <div class="container tabs">
-        <button class="tab active" data-tab="perfil">1. Mi Perfil y CV</button>
-        <button class="tab" data-tab="ofertas">2. Ofertas para Mí <span class="badge" id="matches-count">0</span></button>
-        <button class="tab" data-tab="convenios">3. Convenios BOE</button>
-        <button class="tab" data-tab="ia">4. Trabajar con mi IA</button>
-      </div>
-    </nav>
-
-    <main class="container main-content">
-      <!-- TAB 1: PERFIL Y CV -->
-      <section class="panel active" id="tab-perfil">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <h2>⚡ Rellenar automáticamente con tu CV</h2>
-              <p>Pega el texto de tu currículum o sube tu archivo PDF/DOCX y rellenaremos tus datos sin esfuerzo.</p>
-            </div>
-
-            <div class="dropzone" id="cv-dropzone">
-              <input type="file" id="cv-file-input" accept=".pdf,.docx" hidden />
-              <div class="dropzone-icon">📄</div>
-              <div class="dropzone-text">
-                <strong>Arrastra tu CV aquí (.pdf o .docx)</strong>
-                <span>o haz clic para seleccionarlo (máx. 5 MB · verificación real de integridad)</span>
-              </div>
-            </div>
-            <div id="cv-status" class="cv-status hidden"></div>
-
-            <label class="field" style="margin-top: 1rem;">
-              <span>O pega el texto de tu CV para detectar estudios, sector, ciudad y carnets</span>
-              <textarea id="cv-paste-text" rows="5" placeholder="Ej.: Farmacéutica adjunta colegiada en Madrid (28001), Grado en Farmacia, 4 años de experiencia en oficina de farmacia, inglés B2. Tel: 600 123 456, correo: ana@ejemplo.es"></textarea>
-            </label>
-            <button type="button" class="btn btn-secondary" id="btn-parse-cv">✨ Detectar datos automáticamente</button>
+    <main class="shell main-stage">
+      <!-- PANEL 1: EXPLORAR Y EMPAREJAR OFERTAS -->
+      <section class="panel active" id="tab-ofertas">
+        <div class="hero-band">
+          <div class="hero-copy">
+            <p class="eyebrow">Mercado laboral en España · Actualizado cada mañana</p>
+            <h1 class="hero-title">
+              Ofertas reales cerca de ti, con <em>salario mínimo BOE</em> y candidatura asistida.
+            </h1>
+            <p class="hero-lead">
+              Explora vacantes verificadas en supermercados, moda, tecnología, despachos, farmacias y pymes de toda España. Sin registros obligatorios ni spam.
+            </p>
           </div>
 
-          <form class="card" id="profile-form">
-            <div class="card-header">
-              <h2>👤 Tu perfil de búsqueda</h2>
-              <p>Tus datos se guardan de forma privada en tu navegador (o en local si ejecutas el servidor en tu PC).</p>
+          <div class="hero-cta-card" id="profile-banner">
+            <div class="hero-cta-top">
+              <span class="kicker">Ajuste inteligente 0–100</span>
+              <span class="status-tag" id="profile-banner-status">Sin perfil</span>
+            </div>
+            <p id="profile-banner-text">
+              Sube tu CV o indica tu ciudad y sector para calcular tu encaje exacto, distancia en km y redactar correos listos para enviar.
+            </p>
+            <div class="hero-cta-actions">
+              <button type="button" class="btn btn-primary" id="btn-banner-profile">
+                Configurar mi perfil y CV
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-banner-demo">
+                Probar con ejemplo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+        <section class="search-dock" aria-label="Filtros de búsqueda">
+          <div class="search-row">
+            <div class="input-wrap input-grow">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="text"
+                id="filter-query"
+                placeholder="Puesto, empresa o palabra clave (ej. cajero, abogado, farmacia, SAP…)"
+                autocomplete="off"
+              />
+              <kbd class="kbd-hint">/</kbd>
             </div>
 
-            <div class="form-row">
+            <div class="input-wrap input-loc">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <input
+                type="text"
+                id="filter-location"
+                placeholder="Ciudad o CP (Madrid, 41001…)"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="select-wrap">
+              <select id="filter-radius" aria-label="Radio de búsqueda">
+                <option value="20">Radio 20 km</option>
+                <option value="40" selected>Radio 40 km</option>
+                <option value="80">Radio 80 km</option>
+                <option value="200">Radio 200 km</option>
+              </select>
+            </div>
+
+            <div class="select-wrap" id="score-filter-wrap">
+              <select id="filter-min-score" aria-label="Puntuación mínima">
+                <option value="0">Cualquier encaje</option>
+                <option value="25" selected>Encaje 25+</option>
+                <option value="50">Encaje 50+</option>
+                <option value="70">Encaje 70+</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-ink" id="btn-run-match">Buscar</button>
+          </div>
+
+          <div class="filter-subrow">
+            <div class="sector-rail" id="quick-sectors" role="group" aria-label="Filtrar por sector"></div>
+
+            <div class="filter-toggles">
+              <label class="switch-pill">
+                <input type="checkbox" id="filter-direct-only" />
+                <span>Solo email directo</span>
+              </label>
+              <label class="switch-pill hidden" id="use-profile-toggle-wrap">
+                <input type="checkbox" id="filter-use-profile" checked />
+                <span>Ordenar por mi perfil</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="results-bar">
+          <p class="results-summary" id="match-summary">Cargando ofertas en España…</p>
+          <div class="results-legend">
+            <span class="legend-item"><i class="dot dot-emerald"></i>Email directo</span>
+            <span class="legend-item"><i class="dot dot-terracotta"></i>Referencia BOE</span>
+          </div>
+        </div>
+
+        <div id="offers-list" class="offers-grid"></div>
+
+        <details class="discarded-drawer hidden" id="discarded-box">
+          <summary>
+            <span>Ofertas descartadas por tus filtros del perfil</span>
+            <span class="count-pill" id="discarded-count">0</span>
+          </summary>
+          <ul id="discarded-list" class="discarded-list"></ul>
+        </details>
+      </section>
+
+      <!-- PANEL 2: MI PERFIL Y CV -->
+      <section class="panel" id="tab-perfil">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Privacidad local primero</p>
+            <h2 class="section-title">Tu perfil profesional y currículum</h2>
+            <p class="section-lead">
+              En la web pública tus datos y tu CV se quedan únicamente en tu navegador. Nunca compartimos tus datos con terceros ni enviamos correos sin tu revisión.
+            </p>
+          </div>
+          <div class="intro-actions">
+            <button type="button" class="btn btn-ghost" id="btn-demo-profile">Cargar perfil de ejemplo</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-profile">Limpiar datos</button>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <aside class="surface-card cv-column">
+            <div class="card-head">
+              <span class="step-tag">Paso A</span>
+              <h3>Sube o pega tu CV</h3>
+              <p>Validamos formato real (PDF/DOCX), tamaño máximo de 5 MB y huella SHA-256 para evitar adjuntos dañados.</p>
+            </div>
+
+            <div class="dropzone" id="cv-dropzone" tabindex="0" role="button" aria-label="Subir archivo CV">
+              <input type="file" id="cv-file-input" accept=".pdf,.docx" hidden />
+              <div class="dropzone-glyph" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="M12 18v-6" stroke-linecap="round" />
+                  <path d="M9.5 14.5L12 12l2.5 2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="dropzone-copy">
+                <strong>Arrastra tu archivo PDF o DOCX</strong>
+                <span>o haz clic para examinar · máx. 5 MB</span>
+              </div>
+            </div>
+
+            <div id="cv-status" class="cv-status hidden"></div>
+
+            <div class="divider-label"><span>o extrae tus datos desde texto</span></div>
+
+            <label class="field">
+              <span>Pega el contenido de tu currículum</span>
+              <textarea
+                id="cv-paste-text"
+                rows="6"
+                placeholder="Ej.: Farmacéutica adjunta colegiada en Madrid (28001), Grado en Farmacia, 4 años de experiencia en oficina de farmacia, inglés B2. Tel: 600 123 456, correo: ana@ejemplo.es"
+              ></textarea>
+            </label>
+
+            <button type="button" class="btn btn-secondary btn-full" id="btn-parse-cv">
+              Detectar sector, estudios y carnets
+            </button>
+          </aside>
+
+          <form class="surface-card form-column" id="profile-form">
+            <div class="card-head">
+              <span class="step-tag">Paso B</span>
+              <h3>Preferencias de búsqueda y candidatura</h3>
+              <p>Estos datos se usan para puntuar ofertas (0–100) y redactar cartas veraces sin inventar experiencia.</p>
+            </div>
+
+            <div class="form-grid">
               <label class="field">
                 <span>Nombre completo *</span>
                 <input type="text" id="p-fullname" required placeholder="Ej.: Laura Sánchez Gómez" />
@@ -73,208 +245,231 @@
                 <span>Correo para recibir respuestas *</span>
                 <input type="email" id="p-email" required placeholder="tu.correo@gmail.com" />
               </label>
-            </div>
-
-            <div class="form-row">
               <label class="field">
                 <span>Teléfono (opcional)</span>
                 <input type="text" id="p-phone" placeholder="+34 600 111 222" />
               </label>
               <label class="field">
                 <span>Municipio o Código Postal *</span>
-                <input type="text" id="p-location" required placeholder="Madrid, Córdoba, 28901…" value="Madrid" />
-              </label>
-            </div>
-
-            <div class="form-row">
-              <label class="field">
-                <span>Radio máximo: <strong id="radius-label">35 km</strong></span>
-                <input type="range" id="p-radius" min="5" max="150" step="5" value="35" />
+                <input type="text" id="p-location" required placeholder="Madrid, Valencia, 28901…" value="Madrid" />
               </label>
               <label class="field">
-                <span>Salario bruto anual mínimo (€, opcional)</span>
-                <input type="number" id="p-salary" min="0" step="500" placeholder="Ej.: 20000" />
+                <span class="range-head">
+                  <span>Radio máximo</span>
+                  <strong class="mono-val" id="radius-label">40 km</strong>
+                </span>
+                <input type="range" id="p-radius" min="5" max="150" step="5" value="40" />
+              </label>
+              <label class="field">
+                <span>Salario bruto anual mínimo (€)</span>
+                <input type="number" id="p-salary" min="0" step="500" placeholder="Ej.: 21000" />
               </label>
             </div>
 
             <div class="field">
-              <span>Sectores que te interesan (deja vacío para buscar en todos)</span>
+              <span>Sectores de interés <small>(si no marcas ninguno, buscamos en todos)</small></span>
               <div class="chips" id="sectors-chips"></div>
             </div>
 
-            <div class="form-row">
+            <div class="form-grid">
               <label class="field">
-                <span>Puestos buscados (separados por coma)</span>
-                <input type="text" id="p-roles" placeholder="Ej.: Farmacéutico, Dependiente, Abogado, Controller" />
+                <span>Puestos buscados <small>(separados por coma)</small></span>
+                <input type="text" id="p-roles" placeholder="Ej.: Dependiente, Controller, Abogado" />
               </label>
               <label class="field">
-                <span>Estudios / Titulaciones (separados por coma)</span>
-                <input type="text" id="p-education" placeholder="Ej.: Grado en ADE, FP Electricidad" />
+                <span>Estudios y titulaciones <small>(separados por coma)</small></span>
+                <input type="text" id="p-education" placeholder="Ej.: Grado en ADE, FP Farmacia" />
               </label>
             </div>
 
             <label class="field">
-              <span>Resumen breve de tu experiencia real</span>
-              <textarea id="p-summary" rows="3" placeholder="Se usará para redactar cartas breves y veraces sin inventar nada."></textarea>
+              <span>Resumen breve de experiencia real</span>
+              <textarea
+                id="p-summary"
+                rows="3"
+                placeholder="Resume en 2 o 3 frases tu trayectoria real. Nunca añadimos datos ficticios a tus cartas."
+              ></textarea>
             </label>
 
             <div class="field">
-              <span>Carnets y certificaciones que tienes en vigor</span>
+              <span>Carnets, colegiación y certificaciones en vigor</span>
               <div class="chips" id="reqs-chips"></div>
             </div>
 
-            <div class="form-row">
-              <label class="checkbox-inline">
+            <div class="toggle-stack">
+              <label class="check-row">
                 <input type="checkbox" id="p-no-car" />
-                <span>No dispongo de vehículo propio (excluir ofertas que lo exijan)</span>
+                <span>No dispongo de vehículo propio <em>(descarta automáticamente ofertas que lo exijan)</em></span>
               </label>
-              <label class="checkbox-inline">
+              <label class="check-row">
                 <input type="checkbox" id="p-active" checked />
-                <span>Perfil activo (desmarca para pausar envíos — <em>kill switch</em>)</span>
+                <span>Perfil activo <em>(desmarca en cualquier momento como interruptor de pausa)</em></span>
               </label>
             </div>
 
-            <div class="actions-row">
-              <button type="submit" class="btn btn-primary">Guardar perfil y buscar mis ofertas →</button>
-              <button type="button" class="btn btn-ghost" id="btn-demo-profile">Cargar ejemplo rápido</button>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Guardar perfil y ver mis ofertas</button>
+              <div id="profile-feedback" class="feedback"></div>
             </div>
-            <div id="profile-feedback" class="feedback"></div>
           </form>
         </div>
       </section>
 
-      <!-- TAB 2: OFERTAS COMPATIBLES -->
-      <section class="panel" id="tab-ofertas">
-        <div class="card toolbar-card">
-          <div class="toolbar">
-            <label class="field compact">
-              <span>Buscar texto</span>
-              <input type="text" id="filter-query" placeholder="Puesto, empresa, ciudad…" />
-            </label>
-            <label class="field compact">
-              <span>Puntuación mínima</span>
-              <select id="filter-min-score">
-                <option value="0">Todas (0+)</option>
-                <option value="25" selected>Compatibles (25+)</option>
-                <option value="50">Buenas (50+)</option>
-                <option value="70">Excelentes (70+)</option>
-              </select>
-            </label>
-            <label class="checkbox-inline">
-              <input type="checkbox" id="filter-direct-only" />
-              <span>Solo con email directo</span>
-            </label>
-            <button type="button" class="btn btn-primary" id="btn-run-match">🔄 Actualizar ofertas</button>
-          </div>
-          <p class="hint" id="match-summary">Configura tu perfil o explora las ofertas activas en España.</p>
-        </div>
-
-        <div id="offers-list" class="offers-grid"></div>
-
-        <details class="card discarded-box" id="discarded-box">
-          <summary>Ver ofertas descartadas y motivo (<span id="discarded-count">0</span>)</summary>
-          <ul id="discarded-list" class="discarded-list"></ul>
-        </details>
-      </section>
-
-      <!-- TAB 3: CONVENIOS BOE -->
+      <!-- PANEL 3: CONVENIOS BOE -->
       <section class="panel" id="tab-convenios">
-        <div class="card toolbar-card">
-          <div class="toolbar">
-            <label class="field compact">
-              <span>Buscar puesto o sector</span>
-              <input type="text" id="boe-query" placeholder="Ej.: enfermero, cajero, carretillero, electricista, programador…" />
-            </label>
-            <button type="button" class="btn btn-primary" id="btn-search-boe">Buscar en BOE</button>
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Transparencia salarial oficial</p>
+            <h2 class="section-title">13 Convenios Colectivos de referencia (BOE)</h2>
+            <p class="section-lead">
+              Compara cualquier oferta con las tablas mínimas base publicadas en el Boletín Oficial del Estado para comercio, hostelería, oficinas, sanidad, logística, TIC, construcción y más.
+            </p>
           </div>
-          <p class="hint">Referencias salariales mínimas base (2025) de 13 Convenios Colectivos oficiales publicados en el BOE.</p>
         </div>
+
+        <div class="boe-toolbar">
+          <div class="input-wrap input-grow">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              type="text"
+              id="boe-query"
+              placeholder="Busca un puesto o convenio (ej. enfermero, cajero, electricista, programador, auxiliar…)"
+            />
+          </div>
+          <button type="button" class="btn btn-ink" id="btn-search-boe">Filtrar tablas</button>
+        </div>
+
         <div id="conventions-list" class="conventions-grid"></div>
       </section>
 
-      <!-- TAB 4: CONECTAR CON IA -->
+      <!-- PANEL 4: CONECTAR CON IA / MCP -->
       <section class="panel" id="tab-ia">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <h2>🤖 Opción 1: Usar con ChatGPT, Gemini o Claude en 1 clic</h2>
-              <p>Sin instalar nada ni configurar servidores. Copia este bloque con tu perfil y tus mejores ofertas y pégalo en tu IA favorita.</p>
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Integración nativa con asistentes</p>
+            <h2 class="section-title">Trabaja esta bolsa desde tu IA favorita</h2>
+            <p class="section-lead">
+              Puedes copiar tu contexto en un clic para ChatGPT, Claude o Gemini, o conectar esta misma web como servidor MCP remoto sin instalar nada.
+            </p>
+          </div>
+        </div>
+
+        <div class="ia-layout">
+          <article class="surface-card">
+            <div class="card-head">
+              <span class="step-tag">Sin configuración</span>
+              <h3>Prompt listo con tu perfil y tus mejores ofertas</h3>
+              <p>Copia el bloque inferior y pégalo en ChatGPT, Claude o Gemini para priorizar vacantes, adaptar cartas y preparar entrevistas.</p>
             </div>
-            <textarea id="ai-prompt-box" rows="12" readonly></textarea>
-            <div class="actions-row" style="margin-top: 0.75rem;">
-              <button type="button" class="btn btn-primary" id="btn-copy-prompt">📋 Copiar prompt listo para mi IA</button>
-              <button type="button" class="btn btn-secondary" id="btn-refresh-prompt">Actualizar contexto</button>
+            <textarea id="ai-prompt-box" class="code-textarea" rows="13" readonly></textarea>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" id="btn-copy-prompt">Copiar prompt completo</button>
+              <button type="button" class="btn btn-ghost" id="btn-refresh-prompt">Actualizar contexto</button>
             </div>
             <div id="prompt-feedback" class="feedback"></div>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="card-header">
-              <h2>🔌 Opción 2: Conectar como servidor MCP nativo</h2>
-              <p>Para que Claude Desktop, Cursor, Antigravity o clientes MCP remotos busquen ofertas, consulten convenios BOE y preparen envíos directamente.</p>
-            </div>
+          <div class="ia-side">
+            <article class="surface-card">
+              <div class="card-head">
+                <span class="step-tag">Protocolo MCP</span>
+                <h3>Conectar como servidor MCP nativo</h3>
+                <p>Compatible con Claude Desktop, Cursor, Antigravity y clientes MCP Streamable HTTP.</p>
+              </div>
 
-            <div class="info-block">
-              <strong>Endpoint Streamable HTTP (esta misma web):</strong>
-              <code id="mcp-http-url"></code>
-            </div>
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>Endpoint remoto (Streamable HTTP)</span>
+                  <button type="button" class="mini-copy" id="btn-copy-mcp-url">Copiar URL</button>
+                </div>
+                <code id="mcp-http-url"></code>
+              </div>
 
-            <div class="info-block">
-              <strong>Configuración local (`stdio`) para Claude Desktop / Cursor:</strong>
-              <pre id="mcp-stdio-config"></pre>
-            </div>
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>Configuración local (stdio)</span>
+                  <button type="button" class="mini-copy" id="btn-copy-mcp-json">Copiar JSON</button>
+                </div>
+                <pre id="mcp-stdio-config"></pre>
+              </div>
+            </article>
 
-            <div class="info-block">
-              <strong>Historial de envíos guardados:</strong>
-              <div id="history-summary" class="hint">Aún no has enviado ni simulado candidaturas.</div>
+            <article class="surface-card">
+              <div class="card-head">
+                <h3>Actividad reciente en este navegador</h3>
+                <p id="history-summary">Aún no has preparado ni simulado candidaturas.</p>
+              </div>
               <ul id="history-list" class="history-list"></ul>
-            </div>
+            </article>
           </div>
         </div>
       </section>
     </main>
 
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>Empleo España IA · Proyecto open-source</span>
+        <span>Fuentes ATS públicas y datos abiertos oficiales · Convenios verificados en boe.es</span>
+      </div>
+    </footer>
+
     <!-- MODAL DE CORREO CON CV -->
-    <div class="modal-backdrop hidden" id="email-modal">
-      <div class="modal">
-        <div class="modal-header">
+    <div class="modal-backdrop hidden" id="email-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-sheet">
+        <div class="modal-head">
           <div>
+            <p class="eyebrow">Envío verificado sin errores</p>
             <h3 id="modal-title">Preparar candidatura por correo</h3>
-            <p class="subtitle" id="modal-subtitle"></p>
+            <p class="modal-sub" id="modal-subtitle"></p>
           </div>
-          <button type="button" class="btn-close" id="modal-close">✕</button>
+          <button type="button" class="icon-close" id="modal-close" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
 
         <div class="modal-body">
-          <div class="email-meta">
-            <div><strong>Para:</strong> <span id="modal-to"></span></div>
-            <div><strong>Adjunto CV:</strong> <span id="modal-attachment"></span></div>
+          <div class="email-meta-grid">
+            <div>
+              <span class="meta-label">Destinatario</span>
+              <strong class="mono-val" id="modal-to"></strong>
+            </div>
+            <div>
+              <span class="meta-label">Adjunto CV</span>
+              <strong id="modal-attachment"></strong>
+            </div>
           </div>
 
-          <div id="modal-warnings" class="alert hidden"></div>
+          <div id="modal-warnings" class="notice-banner hidden"></div>
 
           <label class="field">
-            <span>Asunto</span>
+            <span>Asunto del correo</span>
             <input type="text" id="modal-subject" />
           </label>
 
           <label class="field">
-            <span>Mensaje (puedes ajustarlo antes de enviar)</span>
+            <span>Carta breve (puedes editarla antes de abrir tu correo)</span>
             <textarea id="modal-body" rows="9"></textarea>
           </label>
 
           <div id="modal-result" class="feedback"></div>
         </div>
 
-        <div class="modal-footer">
-          <a class="btn btn-primary" id="btn-open-gmail" target="_blank" rel="noopener noreferrer">📧 Abrir en Gmail (1 clic)</a>
-          <a class="btn btn-secondary" id="btn-open-mailto">✉️ Abrir app de correo</a>
-          <button type="button" class="btn btn-secondary" id="btn-copy-email">📋 Copiar carta</button>
-          <button type="button" class="btn btn-secondary" id="btn-send-dry">🧪 Validar / Simular</button>
-          <button type="button" class="btn btn-success hidden" id="btn-send-smtp">🚀 Enviar ahora con CV (SMTP)</button>
+        <div class="modal-foot">
+          <a class="btn btn-primary" id="btn-open-gmail" target="_blank" rel="noopener noreferrer">Abrir en Gmail</a>
+          <a class="btn btn-secondary" id="btn-open-mailto">App de correo</a>
+          <button type="button" class="btn btn-ghost" id="btn-copy-email">Copiar texto</button>
+          <button type="button" class="btn btn-ghost" id="btn-send-dry">Validar pre-envío</button>
+          <button type="button" class="btn btn-emerald hidden" id="btn-send-smtp">Enviar con CV (SMTP)</button>
         </div>
       </div>
     </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
 
     <script src="/app.js" type="module"></script>
   </body>
