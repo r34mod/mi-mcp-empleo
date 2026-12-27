@@ -45,4 +45,14 @@ describe("Geolocalización España y cálculo por radio", () => {
     expect(isWithinRadiusKm(madrid, getafe, 20)).toBe(true);
     expect(isWithinRadiusKm(madrid, barcelona, 50)).toBe(false);
   });
+
+  it("sanea códigos postales de 4 dígitos o malformados de ATS externos sin romper la validación", () => {
+    const bcn4Digits = resolver.resolve({ municipality: "Barcelona", postalCode: "8018" });
+    expect(bcn4Digits?.postalCode).toBe("08018");
+    expect(bcn4Digits?.province).toBe("Barcelona");
+
+    const dirtyCp = resolver.resolve({ municipality: "Madrid", postalCode: "N/A" });
+    expect(dirtyCp?.postalCode).toMatch(/^\d{5}$/);
+    expect(dirtyCp?.province).toBe("Madrid");
+  });
 });

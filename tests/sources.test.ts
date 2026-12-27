@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { parseRssOrAtomFeed, parseSpanishOpenDataRecords } from "../src/adapters/generic-feed.js";
 import { PoliteHttpClient } from "../src/adapters/http-client.js";
 import {
   parseSmartRecruitersBoard,
@@ -246,5 +247,61 @@ describe("Esquema de sources.json, refreshIntervalHours, SmartRecruiters y audit
     );
     expect(rateLimitedAudit.ok).toBe(false);
     expect(rateLimitedAudit.httpStatus).toBe(429);
+  });
+
+  it("parsea feeds Teamtailor RSS (tt:locations) y registros Open Data españoles (ECyL)", () => {
+    const teamtailorXml = `<?xml version="1.0" encoding="UTF-8"?>
+      <rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+        <channel>
+          <title>Dia</title>
+          <item>
+            <title>Cajero/a Reponedor/a - Granada</title>
+            <link>https://empleo.dia.es/jobs/123</link>
+            <guid>dia-123</guid>
+            <remoteStatus>none</remoteStatus>
+            <tt:department>Tiendas Propias</tt:department>
+            <tt:role>Cajero/a</tt:role>
+            <tt:locations>
+              <tt:location>
+                <tt:city>Granada</tt:city>
+                <tt:zip>18001</tt:zip>
+                <tt:country>Spain</tt:country>
+              </tt:location>
+            </tt:locations>
+          </item>
+        </channel>
+      </rss>`;
+
+    const ttOffers = parseRssOrAtomFeed(teamtailorXml, "Supermercados Dia España");
+    expect(ttOffers).toHaveLength(1);
+    expect(ttOffers[0]).toMatchObject({
+      externalId: "dia-123",
+      municipality: "Granada",
+      postalCode: "18001",
+      workplaceHint: "presencial",
+      applicationChannel: "ats_web"
+    });
+
+    const ecylOffers = parseSpanishOpenDataRecords(
+      [
+        {
+          identificador: "1285689059800",
+          titulo: "FARMACÉUTICO/A ADJUNTO/A",
+          provincia: "León",
+          localidad_asset0: "Ponferrada",
+          descripcion: "<p>Contrato indefinido en oficina de farmacia.</p>",
+          fecha_publicacion: "2026-12-20",
+          enlace_al_contenido: "https://datosabiertos.jcyl.es/oferta/1285689059800"
+        }
+      ],
+      "Empresas Castilla y León (ECyL Open Data)"
+    );
+    expect(ecylOffers).toHaveLength(1);
+    expect(ecylOffers[0]).toMatchObject({
+      externalId: "1285689059800",
+      municipality: "Ponferrada",
+      province: "León",
+      applicationChannel: "portal_externo"
+    });
   });
 });

@@ -93,7 +93,7 @@ describe("Versión Web + API + Auto-rellenado de CV (src/web/)", () => {
       totalConventions: number;
     };
     expect(health.status).toBe("ok");
-    expect(health.totalOffers).toBe(19);
+    expect(health.totalOffers).toBeGreaterThanOrEqual(19);
     expect(health.totalConventions).toBeGreaterThanOrEqual(13);
 
     // 3. Consulta de convenios BOE

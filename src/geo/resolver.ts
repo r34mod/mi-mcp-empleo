@@ -93,8 +93,24 @@ export class SpanishGeoResolver {
     return this.provinceCodeByName.get(normalizeGeoText(trimmed));
   }
 
+  sanitizePostalCode(raw?: string): string | undefined {
+    if (!raw) return undefined;
+    const trimmed = raw.trim();
+    if (/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(trimmed)) {
+      return trimmed;
+    }
+    if (/^[1-9]\d{3}$/.test(trimmed)) {
+      const padded = `0${trimmed}`;
+      if (/^0[1-9]\d{3}$/.test(padded)) {
+        return padded;
+      }
+    }
+    return this.extractPostalCode(trimmed);
+  }
+
   resolve(input: LocationInput): JobLocation | undefined {
-    const detectedCp = input.postalCode?.trim() || this.extractPostalCode(input.rawText);
+    const detectedCp =
+      this.sanitizePostalCode(input.postalCode) || this.extractPostalCode(input.rawText);
 
     // 1. Coincidencia exacta por código postal de 5 dígitos
     if (detectedCp && /^\d{5}$/.test(detectedCp)) {
@@ -174,8 +190,9 @@ export class SpanishGeoResolver {
     rawText?: string
   ): JobLocation {
     const provinceInfo = PROVINCE_BY_CODE.get(entry.provinceCode);
+    const validPostalCode = /^\d{5}$/.test(postalCode) ? postalCode : entry.postalCode;
     return {
-      postalCode,
+      postalCode: validPostalCode,
       municipality: entry.name,
       province: provinceInfo?.name ?? entry.province,
       provinceCode: entry.provinceCode,

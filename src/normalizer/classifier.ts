@@ -16,43 +16,43 @@ const SECTOR_RULES: ReadonlyArray<{ sector: Sector; patterns: RegExp[] }> = [
   {
     sector: "educacion_formacion",
     patterns: [
-      /\b(profesora?|maestr[oa]|docente|educadora?|orientadora? escolar|pedagog[oa]?|colegio|colegio privado|colegio concertado|concertad[oa]|oposiciones|instituto|academia|escuela infantil|guarderia|formacion profesional|eso|bachillerato|tutora? escolar|centro concertado)\b/
+      /\b(profesora?|maestr[oa]|docente|educadora?|orientadora? escolar|pedagog[oa]?|colegio|colegio privado|colegio concertado|concertad[oa]|oposiciones|instituto|academia|escuela infantil|guarderia|formacion profesional|eso|bachillerato|tutora? escolar|centro concertado|teacher|professor|instructor|learning and development|learning & development|trainer)\b/
     ]
   },
   {
     sector: "hosteleria_turismo",
     patterns: [
-      /\b(camarer[oa]|cociner[oa]|barista|bartender|ayudante de cocina|jef[ea] de cocina|jef[ea] de sala|maitre|restaurante|cafeteria|hotel|recepcionista de hotel|camarera de pisos|hosteleria|fregaplatos|pizzer[oa])\b/
+      /\b(camarer[oa]|cociner[oa]|barista|bartender|ayudante de cocina|jef[ea] de cocina|jef[ea] de sala|maitre|restaurante|cafeteria|hotel|hotels|recepcionista de hotel|camarera de pisos|hosteleria|fregaplatos|pizzer[oa]|front desk|housekeeping|food and beverage|hospitality|waiter|waitress|chef|cook|concierge|eventos|event manager|experience manager)\b/
     ]
   },
   {
     sector: "comercio_retail",
     patterns: [
-      /\b(cajer[oa]|reponedora?|dependient[ae]|vendedora? de tienda|tienda de ropa|moda|textil|boutique|encargad[oa] de tienda|store manager|supermercado|hipermercado|retail|comercio|escaparatista|visual merchandiser|charcuter[oa]|carnicer[oa]|pescader[oa]|fruter[oa]|panader[oa] tienda|sales assistant|alimentacion tienda)\b/
+      /\b(cajer[oa]|reponedora?|dependient[ae]|vendedora?(?: de tienda| moda)?|tienda de ropa|moda|textil|boutique|encargad[oa] de tienda|store manager|department manager|team manager|area manager|retail assistant|retail|supermercado|hipermercado|comercio|escaparatista|visual merchandiser|visual merchandising|charcuter[oa]|carnicer[oa]|pescader[oa]|fruter[oa]|panader[oa] tienda|sales assistant|alimentacion tienda|vendedor especialista|jefe de sector|jefe de seccion|responsable de tienda|stock assistant|caja y reposicion)\b/
     ]
   },
   {
     sector: "logistica_transporte",
     patterns: [
-      /\b(moz[oa] de almacen|carretiller[oa]|repartidora?|conductora?|chofer|transportista|logistica|almacen|preparadora? de pedidos|picking|paqueteria|ultima milla|trafico y transporte|conductora? autobus|conductora? autocar|mensajer[oa])\b/
+      /\b(moz[oa] de almacen|carretiller[oa]|repartidora?|conductora?|chofer|transportista|logistica|logistics|almacen|warehouse|preparadora? de pedidos|picking|paqueteria|ultima milla|trafico y transporte|conductora? autobus|conductora? autocar|mensajer[oa]|supply chain|customs|aduanas|freight|fleet|inventory|planificador de demanda|operaciones logisticas)\b/
     ]
   },
   {
     sector: "juridico_legal",
     patterns: [
-      /\b(abogad[oa]|letrad[oa]|jurista|despacho de abogados|asesoria juridica|procuradora?|derecho laboral|derecho mercantil|derecho fiscal|derecho civil|derecho penal|derecho procesal|compliance officer|abogacia|paralegal|colegio de abogados|icam|icab)\b/
-    ]
-  },
-  {
-    sector: "administracion_finanzas",
-    patterns: [
-      /\b(administrativ[oa]|auxiliar administrativ[oa]|oficial administrativ[oa]|contable|contabilidad|ade|fiscal|asesora? laboral|nominas|facturacion|tesoreria|auditora?|auditoria|controller|back office|secretariado|banca|gestora? bancari[oa]|recursos humanos|rrhh|tecnic[oa] de seleccion|analista financiero|financier[oa])\b/
+      /\b(abogad[oa]|letrad[oa]|jurista|despacho de abogados|asesoria juridica|procuradora?|derecho laboral|derecho mercantil|derecho fiscal|derecho civil|derecho penal|derecho procesal|compliance officer|compliance|abogacia|paralegal|colegio de abogados|icam|icab|legal counsel|legal|lawyer|attorney|litigation|corporate m&a|privacy|data protection|proteccion de datos|rgpd|gdpr)\b/
     ]
   },
   {
     sector: "sanidad_cuidados",
     patterns: [
-      /\b(farmaceutic[oa]|farmacia|oficina de farmacia|tecnic[oa] de farmacia|tecnic[oa] en farmacia|auxiliar de farmacia|parafarmacia|adjunt[oa] de farmacia|sustitut[oa] de farmacia|enfermer[oa]|medic[oa]|fisioterapeuta|auxiliar de enfermeria|tcae|gerocultora?|clinica|hospital|odontolog[oa]|psicolog[oa]|nutricionista|cuidados|residencia mayores|terapeuta ocupacional|higienista dental|optic[oa]|veterinari[oa] clinica)\b/
+      /\b(farmaceutic[oa]|farmacia|oficina de farmacia|tecnic[oa] de farmacia|tecnic[oa] en farmacia|auxiliar de farmacia|parafarmacia|adjunt[oa] de farmacia|sustitut[oa] de farmacia|enfermer[oa]|medic[oa]|fisioterapeuta|auxiliar de enfermeria|tcae|gerocultora?|clinica|hospital|odontolog[oa]|psicolog[oa]|nutricionista|cuidados|residencia mayores|terapeuta ocupacional|higienista dental|optic[oa]|veterinari[oa] clinica|pharmacist|pharmacy|pharma|microbiologia|microbiology|laboratorio|laboratory|clinical|medical devices|biotech|biologo|quimic[oa]|ensayos clinicos)\b/
+    ]
+  },
+  {
+    sector: "administracion_finanzas",
+    patterns: [
+      /\b(administrativ[oa]|auxiliar administrativ[oa]|oficial administrativ[oa]|contable|contabilidad|accountant|accounting|accounts payable|accounts receivable|ade|fiscal|tax|asesora? laboral|nominas|payroll|facturacion|billing|tesoreria|treasury|auditora?|auditoria|audit|controller|back office|secretariado|banca|gestora? bancari[oa]|recursos humanos|rrhh|human resources|people & culture|people and culture|recruiter|talent acquisition|tecnic[oa] de seleccion|analista financiero|financier[oa]|finance|financial|business analyst|analista funcional|procurement|buyer|compras|fraud specialist|risk analyst|afc analyst|operations analyst|office manager|administrator)\b/
     ]
   },
   {
@@ -64,37 +64,37 @@ const SECTOR_RULES: ReadonlyArray<{ sector: Sector; patterns: RegExp[] }> = [
   {
     sector: "agroalimentario",
     patterns: [
-      /\b(peon agricola|agricultor|tractorista|ganadero|industria carnica|matadero|despiece|carnicero industrial|operario alimentario|industria alimentaria|bodega|enologo|almazara|invernadero|recoleccion|fruta|hortofruticola|ingeniero agronomo|calidad alimentaria)\b/
+      /\b(peon agricola|agricultor|tractorista|ganadero|industria carnica|matadero|despiece|carnicero industrial|operario alimentario|industria alimentaria|bodega|enologo|almazara|invernadero|recoleccion|fruta|hortofruticola|ingeniero agronomo|calidad alimentaria|food safety|seguridad alimentaria)\b/
     ]
   },
   {
     sector: "industria_mantenimiento",
     patterns: [
-      /\b(operario de fabrica|operario de produccion|mantenimiento industrial|electromecanico|mecanico|soldador|tornero|fresador|calderero|tecnico de mantenimiento|planta industrial|automocion|cnc|metalurgia|siderurgia|chapista|pintor industrial|operario metal)\b/
+      /\b(operario de fabrica|operario de produccion|mantenimiento industrial|electromecanico|mecanico|soldador|tornero|fresador|calderero|tecnico de mantenimiento|planta industrial|automocion|automotive|cnc|metalurgia|siderurgia|chapista|pintor industrial|operario metal|mechanical engineer|electrical engineer|manufacturing|quality engineer|industrial engineer|production manager|maintenance|embedded|hardware engineer|tecnico de calidad|ingeniero industrial|ingeniero mecanico)\b/
     ]
   },
   {
     sector: "atencion_cliente",
     patterns: [
-      /\b(atencion al cliente|call center|teleoperador|contact center|soporte telefonico|recepcionista|gestor telefonico|customer service|helpdesk telefonico|sac)\b/
+      /\b(atencion al cliente|call center|teleoperador|contact center|soporte telefonico|recepcionista|gestor telefonico|customer service|customer support|customer success|support specialist|helpdesk|service desk|sac)\b/
     ]
   },
   {
     sector: "comercial_ventas",
     patterns: [
-      /\b(comercial|agente comercial|agente inmobiliario|asesor inmobiliario|asesor comercial|ejecutivo de cuentas|account executive|key account|kam|sdr|bdr|promotor|azafato|captador|marketing digital|community manager|trafico digital|ventas b2b|delegado comercial|visitador medico)\b/
+      /\b(comercial|agente comercial|agente inmobiliario|asesor inmobiliario|asesor comercial|ejecutivo de cuentas|account executive|account development|account manager|key account|kam|sdr|bdr|sales|business development|promotor|azafato|captador|marketing|growth|community manager|trafico digital|ventas b2b|delegado comercial|visitador medico|partnerships|brand manager|presales|solutions consultant)\b/
     ]
   },
   {
     sector: "construccion_oficios",
     patterns: [
-      /\b(albanil|electricista|fontanero|carpintero|pintor|jefe de obra|encargado de obra|peon de obra|oficial de primera|oficial de segunda|ferralla|climatizacion|hvac|frigorista|construccion|reformas|pladur|yesero|gruista|instalador fotovoltaico|instalador solar|arquitecto tecnico|aparejador)\b/
+      /\b(albanil|electricista|fontanero|carpintero|pintor|jefe de obra|encargado de obra|peon de obra|oficial de primera|oficial de segunda|ferralla|climatizacion|hvac|frigorista|construccion|reformas|pladur|yesero|gruista|instalador fotovoltaico|instalador solar|arquitecto tecnico|aparejador|instalador)\b/
     ]
   },
   {
     sector: "tecnologia_digital",
     patterns: [
-      /\b(desarrollador|programador|software engineer|devops|data scientist|analista de datos|soporte it|administrador de sistemas|ciberseguridad|frontend|backend|fullstack|qa engineer|tester|cloud engineer|sre|arquitecto software|consultor sap|consultor it|disenador ux|product manager)\b/
+      /\b(desarrollador|programador|developer|software engineer|engineer|devops|data scientist|data engineer|analytics engineer|analista de datos|soporte it|administrador de sistemas|infraestructura de sistemas|it infrastructure|ciberseguridad|cybersecurity|security engineer|frontend|backend|fullstack|full stack|qa engineer|qa automation|tester|cloud engineer|cloud architect|solutions architect|customer architect|sre|arquitecto software|consultor sap|consultor it|sap|salesforce|disenador ux|ux|ui designer|product manager|product operations|scrum master|agile coach|machine learning|ai engineer|tech lead|engineering manager|sistemas|informatico|informatica)\b/
     ]
   }
 ];

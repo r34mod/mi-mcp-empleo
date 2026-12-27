@@ -87,6 +87,13 @@ describe("Clasificación de los 7 sectores prioritarios y filtro de calidad emai
     expect(
       classifySector("Dependiente/a de Tienda de Ropa y Moda (Visual Merchandiser)")
     ).toBe("comercio_retail");
+
+    // 8. Clasificación bilingüe para ofertas en España publicadas en inglés
+    expect(classifySector("Visual Merchandiser - Store Team Manager")).toBe("comercio_retail");
+    expect(classifySector("Accounts Payable Analyst")).toBe("administracion_finanzas");
+    expect(classifySector("Legal Counsel & GDPR Compliance")).toBe("juridico_legal");
+    expect(classifySector("Analista Microbiología - Medical Devices Testing")).toBe("sanidad_cuidados");
+    expect(classifySector("Backend Software Engineer - Cloud Infrastructure")).toBe("tecnologia_digital");
   });
 
   it("impide que ofertas sin correo explícito o con enlaces a portales/PDFs entren como email_directo o en la cola automática", async () => {

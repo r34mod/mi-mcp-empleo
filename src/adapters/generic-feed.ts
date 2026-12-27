@@ -138,6 +138,88 @@ export function parseJsonLdJobPostings(
   return results;
 }
 
+function extractTeamtailorLocations(entry: Record<string, unknown>): {
+  municipality?: string;
+  postalCode?: string;
+  locationsRaw: string[];
+} {
+  const ttLocations = entry["tt:locations"] as Record<string, unknown> | undefined;
+  const rawLoc = ttLocations?.["tt:location"];
+  const list = Array.isArray(rawLoc) ? rawLoc : rawLoc ? [rawLoc] : [];
+  const locationsRaw: string[] = [];
+  let municipality: string | undefined;
+  let postalCode: string | undefined;
+
+  for (const loc of list as Array<Record<string, unknown>>) {
+    const city = typeof loc?.["tt:city"] === "string" ? loc["tt:city"].trim() : "";
+    const name = typeof loc?.["tt:name"] === "string" ? loc["tt:name"].trim() : "";
+    const zipRaw = loc?.["tt:zip"] !== undefined && loc?.["tt:zip"] !== null ? String(loc["tt:zip"]).trim() : "";
+    if (!municipality && city) municipality = city;
+    if (!postalCode && /^\d{5}$/.test(zipRaw)) postalCode = zipRaw;
+    if (city) locationsRaw.push(city);
+    if (name) locationsRaw.push(name);
+  }
+
+  return { municipality, postalCode, locationsRaw };
+}
+
+function mapTeamtailorRemoteStatus(raw: unknown): "presencial" | "hibrido" | "remoto" | undefined {
+  const value = typeof raw === "string" ? raw.trim().toLowerCase() : "";
+  if (value === "fully" || value === "remote") return "remoto";
+  if (value === "hybrid") return "hibrido";
+  if (value === "none" || value === "onsite") return "presencial";
+  return undefined;
+}
+
+function isSpanishOpenDataJobRecord(item: unknown): item is Record<string, unknown> {
+  if (!item || typeof item !== "object") return false;
+  const rec = item as Record<string, unknown>;
+  return typeof rec.titulo === "string" && (typeof rec.provincia === "string" || typeof rec.enlace_al_contenido === "string");
+}
+
+export function parseSpanishOpenDataRecords(
+  items: Array<Record<string, unknown>>,
+  fallbackCompany: string,
+  fallbackUrl?: string
+): RawJobOffer[] {
+  const offers: RawJobOffer[] = [];
+  for (const rec of items) {
+    const title = String(rec.titulo ?? "").trim();
+    if (!title) continue;
+
+    const id = String(rec.identificador ?? rec.id ?? rec.enlace_al_contenido ?? title).trim();
+    const province = typeof rec.provincia === "string" && rec.provincia.trim() ? rec.provincia.trim() : undefined;
+    const municipality =
+      typeof rec.localidad_asset0 === "string" && rec.localidad_asset0.trim()
+        ? rec.localidad_asset0.trim()
+        : typeof rec.localidad === "string" && rec.localidad.trim()
+          ? rec.localidad.trim()
+          : undefined;
+    const descriptionHtml = typeof rec.descripcion === "string" ? rec.descripcion : undefined;
+    const applyUrl =
+      typeof rec.enlace_al_contenido === "string" && /^https?:\/\//i.test(rec.enlace_al_contenido)
+        ? rec.enlace_al_contenido
+        : fallbackUrl;
+    const dateRaw = typeof rec.fecha_publicacion === "string" ? rec.fecha_publicacion.trim() : "";
+    const publishedAt =
+      dateRaw && !Number.isNaN(Date.parse(dateRaw)) ? new Date(dateRaw).toISOString() : undefined;
+
+    offers.push({
+      externalId: id,
+      title,
+      company: fallbackCompany,
+      municipality,
+      province,
+      locationsRaw: [municipality, province].filter((v): v is string => Boolean(v)),
+      descriptionHtml,
+      applicationChannel: "portal_externo",
+      applyUrl,
+      publishedAt
+    });
+  }
+  return offers;
+}
+
 export function parseRssOrAtomFeed(xmlText: string, fallbackCompany: string): RawJobOffer[] {
   const parsed = xmlParser.parse(xmlText) as Record<string, unknown>;
   const rssChannel = (parsed.rss as Record<string, unknown> | undefined)?.channel as
@@ -176,20 +258,31 @@ export function parseRssOrAtomFeed(xmlText: string, fallbackCompany: string): Ra
     const publishedAt =
       dateStr && !Number.isNaN(Date.parse(dateStr)) ? new Date(dateStr).toISOString() : undefined;
 
+    const ttDepartment = typeof entry["tt:department"] === "string" ? entry["tt:department"].trim() : undefined;
+    const ttRole = typeof entry["tt:role"] === "string" ? entry["tt:role"].trim() : undefined;
     const category =
-      typeof entry.category === "string" ? entry.category : undefined;
+      typeof entry.category === "string"
+        ? entry.category
+        : [ttDepartment, ttRole].filter(Boolean).join(" / ") || undefined;
+
+    const ttLoc = extractTeamtailorLocations(entry);
+    const workplaceHint = mapTeamtailorRemoteStatus(entry.remoteStatus);
 
     offers.push({
       externalId: String(guid),
       title,
       company: fallbackCompany,
       category,
+      municipality: ttLoc.municipality,
+      postalCode: ttLoc.postalCode,
       locationsRaw: [
+        title,
         typeof entry.location === "string" ? entry.location : "",
-        title
+        ...ttLoc.locationsRaw
       ].filter(Boolean),
       descriptionHtml: descriptionHtml || undefined,
-      applicationChannel: "portal_externo",
+      workplaceHint,
+      applicationChannel: ttLoc.locationsRaw.length > 0 ? "ats_web" : "portal_externo",
       applyUrl,
       publishedAt
     });
@@ -274,6 +367,14 @@ export const genericFeedAdapter: JobSourceAdapter = {
           "adapter_error",
           `El JSON de "${board}" no contiene JobPosting JSON-LD ni un array de ofertas.`
         );
+      }
+
+      if (list.length > 0 && isSpanishOpenDataJobRecord(list[0])) {
+        return parseSpanishOpenDataRecords(
+          list.filter(isSpanishOpenDataJobRecord),
+          source.company,
+          isRemote ? board : undefined
+        ).slice(0, maxPostings);
       }
 
       return z.array(RawJobOfferFeedItemSchema).parse(list).slice(0, maxPostings);

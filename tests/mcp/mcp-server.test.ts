@@ -1,10 +1,12 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { JobIndex } from "../../src/domain/job-offer.js";
+import { runIndexingPipeline } from "../../src/indexer/pipeline.js";
 import { InMemoryMailTransport } from "../../src/mailer/transport.js";
 import { createEmpleoMcpServer } from "../../src/mcp/server.js";
 
@@ -19,12 +21,12 @@ function parseTextPayload(result: { content: unknown }): Record<string, unknown>
 
 describe("Servidor MCP mi-mcp-empleo (protocolo E2E)", () => {
   const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
-  const indexPath = resolve(projectRoot, "data/index/jobs.json");
   const privateDir = mkdtempSync(join(tmpdir(), "mi-mcp-empleo-e2e-"));
   const mailTransport = new InMemoryMailTransport();
+  let fixtureIndex: JobIndex;
 
   const server = createEmpleoMcpServer({
-    indexPath,
+    loadIndex: () => fixtureIndex,
     privateDir,
     mailTransport,
     mxResolver: async () => [{ exchange: "mail.test.es", priority: 10 }]
@@ -32,6 +34,19 @@ describe("Servidor MCP mi-mcp-empleo (protocolo E2E)", () => {
   const client = new Client({ name: "test-client", version: "0.1.0" });
 
   beforeAll(async () => {
+    fixtureIndex = await runIndexingPipeline({
+      baseDir: projectRoot,
+      sources: [
+        {
+          id: "muestra-espana-generalista",
+          company: "Empleadores España (Muestra Multisectorial)",
+          adapter: "generic-feed",
+          enabled: true,
+          board: "data/samples/ofertas-espana-sample.json"
+        }
+      ],
+      now: new Date("2026-12-27T12:00:00Z")
+    });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
   });
