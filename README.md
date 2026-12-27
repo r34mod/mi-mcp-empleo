@@ -47,6 +47,7 @@ npm run web
 Para alojarla **gratis en Vercel** (sin base de datos ni APIs de pago):
 1. Sube este repositorio a GitHub y conéctalo en [vercel.com](https://vercel.com) (o ejecuta `npx vercel --prod`).
 2. `vercel.json` compila automáticamente TypeScript (`npm run build`), sirve la interfaz desde `public/` y expone `/api/*` y `/mcp` mediante `api/index.mjs`.
+3. **Actualización diaria automática:** el workflow `.github/workflows/daily-crawl.yml` ejecuta `npm run crawl` cada mañana a las 06:00 UTC (y admite disparo manual desde GitHub → Actions), valida tests e integridad del índice y actualiza `data/index/jobs.json` en `main` para que Vercel redespliegue automáticamente.
 
 ### Arrancar solo el servidor MCP
 

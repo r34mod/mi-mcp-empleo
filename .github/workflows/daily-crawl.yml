@@ -1,0 +1,78 @@
+name: Actualización diaria de ofertas (España)
+
+on:
+  schedule:
+    # Todos los días a las 06:00 UTC (07:00 hora peninsular en invierno / 08:00 en verano)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Forzar refresco de todas las fuentes aunque estén dentro de su intervalo"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl-and-publish:
+    name: Rastrear ofertas gratuitas y actualizar índice
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout rama main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar rastreo de ofertas (npm run crawl)
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_refresh }}" = "true" ]; then
+            npm run crawl -- --force
+          else
+            npm run crawl
+          fi
+
+      - name: Verificar integridad del índice, tipos y tests
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const idx = JSON.parse(readFileSync("data/index/jobs.json", "utf8"));
+            if (!idx.totalOffers || idx.totalOffers < 20) {
+              throw new Error(`Índice demasiado pequeño (${idx.totalOffers}); se cancela la publicación.`);
+            }
+            console.log(`Índice verificado: ${idx.totalOffers} ofertas (${idx.generatedAt})`);
+          '
+          npm run typecheck
+          npm test
+
+      - name: Guardar cambios en data/index/jobs.json y disparar despliegue en Vercel
+        run: |
+          if git diff --quiet -- data/index/jobs.json; then
+            echo "Sin cambios nuevos en data/index/jobs.json."
+            exit 0
+          fi
+
+          TOTAL=$(node --input-type=module -e 'import { readFileSync } from "node:fs"; console.log(JSON.parse(readFileSync("data/index/jobs.json", "utf8")).totalOffers);')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index/jobs.json
+          git commit -m "chore(index): actualizar ofertas diarias España (${TOTAL} ofertas)"
+          git push origin main
