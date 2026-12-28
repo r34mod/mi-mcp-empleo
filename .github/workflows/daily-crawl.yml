@@ -2,8 +2,8 @@ name: Actualización diaria de ofertas (España)
 
 on:
   schedule:
-    # Todos los días a las 06:00 UTC (07:00 hora peninsular en invierno / 08:00 en verano)
-    - cron: "0 6 * * *"
+    # Todos los días a las 06:17 UTC (07:17 invierno / 08:17 verano en España; minuto fuera de hora punta de GitHub)
+    - cron: "17 6 * * *"
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -45,10 +45,10 @@ jobs:
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_refresh }}" = "true" ]; then
-            npm run crawl -- --force
-          else
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_refresh }}" = "false" ]; then
             npm run crawl
+          else
+            npm run crawl -- --force
           fi
 
       - name: Verificar integridad del índice, tipos y tests
