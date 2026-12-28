@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { parseRssOrAtomFeed, parseSpanishOpenDataRecords } from "../src/adapters/generic-feed.js";
 import { PoliteHttpClient } from "../src/adapters/http-client.js";
+import { joobleAdapter, parseJoobleBoard } from "../src/adapters/jooble.js";
 import {
   parseSmartRecruitersBoard,
   smartRecruitersAdapter
@@ -303,5 +304,73 @@ describe("Esquema de sources.json, refreshIntervalHours, SmartRecruiters y audit
       province: "León",
       applicationChannel: "portal_externo"
     });
+  });
+
+  it("Jooble adapter parsea ofertas en España usando POST JSON y exige JOOBLE_API_KEY", async () => {
+    expect(parseJoobleBoard("es/Madrid")).toEqual({
+      country: "es",
+      location: "Madrid"
+    });
+
+    const prevKey = process.env.JOOBLE_API_KEY;
+    delete process.env.JOOBLE_API_KEY;
+    const httpNoKey = new PoliteHttpClient({ minIntervalMs: 0, maxRetries: 0 });
+    const source: JobSourceConfig = {
+      id: "jooble-test",
+      company: "Jooble España",
+      adapter: "jooble",
+      enabled: true,
+      board: "es",
+      maxPostings: 10
+    };
+
+    try {
+      const noKeyOffers = await joobleAdapter.fetchOffers(source, {
+        http: httpNoKey,
+        now: new Date()
+      });
+      expect(noKeyOffers).toEqual([]);
+
+      process.env.JOOBLE_API_KEY = "test-secret-key";
+      const mockFetch: typeof fetch = async (input, init) => {
+        const url = typeof input === "string" ? input : input.toString();
+        expect(url).toBe("https://es.jooble.org/api/test-secret-key");
+        expect(init?.method).toBe("POST");
+        return new Response(
+          JSON.stringify({
+            totalCount: 1,
+            jobs: [
+              {
+                id: "jbl-42",
+                title: "Farmacéutico/a Adjunto/a",
+                location: "Valencia, España",
+                snippet: "Oficina de farmacia precisa farmacéutico/a colegiado/a.",
+                salary: "26.000 € - 28.000 €",
+                type: "Jornada completa",
+                link: "https://es.jooble.org/desc/jbl-42",
+                company: "Farmacia Turia",
+                updated: "2026-12-28T08:00:00Z"
+              }
+            ]
+          }),
+          { status: 200 }
+        );
+      };
+
+      const http = new PoliteHttpClient({ minIntervalMs: 0, maxRetries: 0, fetchImpl: mockFetch });
+      const offers = await joobleAdapter.fetchOffers(source, { http, now: new Date() });
+      expect(offers).toHaveLength(1);
+      expect(offers[0]).toMatchObject({
+        externalId: "jbl-42",
+        title: "Farmacéutico/a Adjunto/a",
+        company: "Farmacia Turia",
+        locationsRaw: ["Valencia, España"],
+        applicationChannel: "portal_externo",
+        applyUrl: "https://es.jooble.org/desc/jbl-42"
+      });
+    } finally {
+      if (prevKey === undefined) delete process.env.JOOBLE_API_KEY;
+      else process.env.JOOBLE_API_KEY = prevKey;
+    }
   });
 });

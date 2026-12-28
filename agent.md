@@ -24,7 +24,7 @@ El objetivo final es un flujo **fluido, sencillo y fiable**:
 ### Ya implementado (MVP actual)
 
 - **Esquema de dominio (`src/domain/`)**: `JobOffer` validado con Zod, taxonomía laboral española (`SECTORS`, jornadas, contratos, requisitos no-tech, canales `ats_web` / `email_directo` / `portal_externo`).
-- **Conectores ATS y agregadores modulares (`src/adapters/`)**: `Workday`, `SAP SuccessFactors`, `TalentClue`, `Viterbit`, `Greenhouse`, `Lever`, `Personio`, `SmartRecruiters`, `Adzuna España` y `GenericFeed` (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local/remoto), con cliente HTTP respetuoso (`PoliteHttpClient`), metadatos de fuentes (`category`, `sectors`, `scope`, `refreshIntervalHours`) y auditoría sin escritura (`npm run sources:check`).
+- **Conectores ATS y agregadores modulares (`src/adapters/`)**: `Workday`, `SAP SuccessFactors`, `TalentClue`, `Viterbit`, `Greenhouse`, `Lever`, `Personio`, `SmartRecruiters`, `Arbeitnow`, `Jooble España`, `Adzuna España` y `GenericFeed` (JSON-LD `schema.org/JobPosting`, RSS/Atom/XML y JSON local/remoto), con cliente HTTP respetuoso (`PoliteHttpClient`), metadatos de fuentes (`category`, `sectors`, `scope`, `refreshIntervalHours`) y auditoría sin escritura (`npm run sources:check`).
 - **Pipeline de indexación (`src/indexer/`, `src/cli/crawl.ts`)**: normalización, deduplicación por `fingerprint`, persistencia atómica y *stale carry-over* cuando una fuente falla.
 - **Geolocalización española (`src/geo/`)**: resolución de municipios, provincias, códigos INE y códigos postales con cálculo de distancia Haversine por radio en km.
 - **Normalizador y clasificador (`src/normalizer/`)**: detección de 13 sectores españoles, jornada, contrato, idiomas (MCER), requisitos no-tech (incl. TIP seguridad, TPC construcción, ADR, carnet D, fitosanitarios), salario publicado y extracción inteligente de email de candidatura (ignorando `noreply`/`rgpd`/`dpo`).
@@ -43,8 +43,8 @@ El objetivo final es un flujo **fluido, sencillo y fiable**:
   - Ejecutable desde CLI/cron con `npm run cycle` y desde IA mediante la herramienta MCP `run_autonomous_cycle`.
 - **Servidor MCP (`src/mcp/`)**:
   - Transportes: `stdio` (local) y `Streamable HTTP` (`/mcp` + `/health`).
-  - Herramientas activas (11):
-    - `find_jobs`, `get_job_details`, `salary_convention_lookup`
+  - Herramientas activas (12):
+    - `find_jobs`, `get_job_details`, `salary_convention_lookup`, `build_search_links`
     - `upsert_candidate_profile`, `get_candidate_profile`, `register_cv`
     - `match_jobs_for_profile`, `preview_application_email`, `send_application`, `list_applications`, `run_autonomous_cycle`
 

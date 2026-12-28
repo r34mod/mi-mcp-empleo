@@ -1,7 +1,9 @@
 import { AdapterError } from "../domain/errors.js";
 import { adzunaAdapter } from "./adzuna.js";
+import { arbeitnowAdapter } from "./arbeitnow.js";
 import { genericFeedAdapter } from "./generic-feed.js";
 import { greenhouseAdapter } from "./greenhouse.js";
+import { joobleAdapter } from "./jooble.js";
 import { leverAdapter } from "./lever.js";
 import { personioAdapter } from "./personio.js";
 import { smartRecruitersAdapter } from "./smartrecruiters.js";
@@ -49,6 +51,8 @@ export function createDefaultAdapterRegistry(): AdapterRegistry {
     personioAdapter,
     smartRecruitersAdapter,
     adzunaAdapter,
+    joobleAdapter,
+    arbeitnowAdapter,
     genericFeedAdapter
   ]);
 }

@@ -194,23 +194,36 @@ export function parseSpanishOpenDataRecords(
         ? rec.localidad_asset0.trim()
         : typeof rec.localidad === "string" && rec.localidad.trim()
           ? rec.localidad.trim()
-          : undefined;
-    const descriptionHtml = typeof rec.descripcion === "string" ? rec.descripcion : undefined;
+          : typeof rec.municipio === "string" && rec.municipio.trim()
+            ? rec.municipio.trim()
+            : undefined;
+    const descriptionParts = [
+      typeof rec.descripcion === "string" ? rec.descripcion : "",
+      typeof rec.requisitos_necesarios === "string" ? rec.requisitos_necesarios : "",
+      typeof rec.informacion_adicional === "string" ? rec.informacion_adicional : ""
+    ].filter((v) => v.trim().length > 0);
+    const descriptionHtml = descriptionParts.length > 0 ? descriptionParts.join("\n") : undefined;
     const applyUrl =
       typeof rec.enlace_al_contenido === "string" && /^https?:\/\//i.test(rec.enlace_al_contenido)
         ? rec.enlace_al_contenido
         : fallbackUrl;
-    const dateRaw = typeof rec.fecha_publicacion === "string" ? rec.fecha_publicacion.trim() : "";
+    const dateRaw = String(
+      rec.fecha_publicacion ?? rec.fecha_de_inicio ?? rec.actualizacionmetadatos ?? ""
+    ).trim();
     const publishedAt =
       dateRaw && !Number.isNaN(Date.parse(dateRaw)) ? new Date(dateRaw).toISOString() : undefined;
+    const org =
+      typeof rec.organismo_gestor === "string" && rec.organismo_gestor.trim()
+        ? rec.organismo_gestor.trim()
+        : undefined;
 
     offers.push({
       externalId: id,
       title,
-      company: fallbackCompany,
+      company: org || fallbackCompany,
       municipality,
       province,
-      locationsRaw: [municipality, province].filter((v): v is string => Boolean(v)),
+      locationsRaw: [municipality, province, org].filter((v): v is string => Boolean(v)),
       descriptionHtml,
       applicationChannel: "portal_externo",
       applyUrl,

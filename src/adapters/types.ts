@@ -26,6 +26,8 @@ export const ADAPTER_NAMES = [
   "personio",
   "smartrecruiters",
   "adzuna",
+  "jooble",
+  "arbeitnow",
   "generic-feed"
 ] as const;
 
@@ -60,10 +62,14 @@ export const JobSourceConfigSchema = z.object({
    * - personio: "empresa" o "empresa.jobs.personio.de"
    * - smartrecruiters: "CompanyIdentifier" o "CompanyIdentifier/es"
    * - adzuna: "es" o "es/<provincia>"
+   * - jooble: "es" o "es/<ciudad/provincia>"
+   * - arbeitnow: "es" o "europe-remote"
    * - generic-feed: URL pública (HTML JSON-LD / RSS / JSON) o ruta local "file://..."
    */
   board: z.string().min(1),
   query: z.string().optional(),
+  keywords: z.string().optional(),
+  location: z.string().optional(),
   category: z.enum(SOURCE_CATEGORIES).optional(),
   sectors: z.array(z.enum(SECTORS)).optional(),
   scope: z.enum(SOURCE_SCOPES).optional(),

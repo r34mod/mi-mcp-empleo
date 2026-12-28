@@ -21,6 +21,10 @@ import {
   SendApplicationInputSchema
 } from "./tools/applications.js";
 import {
+  BuildSearchLinksInputSchema,
+  executeBuildSearchLinks
+} from "./tools/build-search-links.js";
+import {
   executeMatchJobsForProfile,
   MatchJobsForProfileInputSchema
 } from "./tools/match-jobs-for-profile.js";
@@ -187,6 +191,32 @@ export function createEmpleoMcpServer(deps: EmpleoServerDependencies = {}): McpS
     async (args) => {
       try {
         const result = executeSalaryConventionLookup(args, conventionRepository);
+        return asJsonToolResult(result);
+      } catch (err) {
+        return asJsonToolResult(
+          { error: err instanceof Error ? err.message : String(err) },
+          true
+        );
+      }
+    }
+  );
+
+  server.registerTool(
+    "build_search_links",
+    {
+      title: "Generar enlaces de búsqueda filtrados (InfoJobs, Indeed, LinkedIn y Empleo Público AGE)",
+      description:
+        "Genera URLs de búsqueda ya filtradas y codificadas (sin scraping) para InfoJobs, Indeed España, LinkedIn Jobs España y el Buscador de Empleo Público AGE (administracion.gob.es), heredando opcionalmente el perfil activo del candidato y adjuntando la referencia salarial mínima del Convenio Colectivo BOE aplicable.",
+      inputSchema: BuildSearchLinksInputSchema.shape,
+      annotations: READ_ONLY_ANNOTATIONS
+    },
+    async (args) => {
+      try {
+        const result = executeBuildSearchLinks(args, {
+          profileStore,
+          geoResolver,
+          conventionRepository
+        });
         return asJsonToolResult(result);
       } catch (err) {
         return asJsonToolResult(
