@@ -101,7 +101,17 @@ describe("Herramienta MCP build_search_links", () => {
     expect(fromProfile.effectiveFilters.sector).toBe("educacion_formacion");
     expect(fromProfile.salaryConventionReference?.boeReference).toBe("BOE-A-2021-15759");
 
-    // Sobrescribiendo query y location manualmente
+    // En sector educación incluye además colegios.es y ecmadrid.org/servicios/talento/
+    const eduPortalIds = fromProfile.links.map((l) => l.portalId);
+    expect(eduPortalIds).toContain("colegios_es");
+    expect(eduPortalIds).toContain("ecmadrid_talento");
+    const colegiosLink = fromProfile.links.find((l) => l.portalId === "colegios_es");
+    const ecmadridLink = fromProfile.links.find((l) => l.portalId === "ecmadrid_talento");
+    expect(colegiosLink?.url).toContain("https://colegios.es/empleoprofesores/");
+    expect(colegiosLink?.url).toContain(encodeURIComponent("profesor matemáticas"));
+    expect(ecmadridLink?.url).toBe("https://www.ecmadrid.org/servicios/talento/");
+
+    // Sobrescribiendo query y location manualmente a otro sector: NO incluye portales exclusivos de educación
     const overridden = executeBuildSearchLinks(
       { query: "cajero", location: "A Coruña", sector: "comercio_retail" },
       { profileStore }
@@ -110,6 +120,8 @@ describe("Herramienta MCP build_search_links", () => {
     expect(overridden.effectiveFilters.location).toBe("A Coruña");
     expect(overridden.effectiveFilters.resolvedProvince).toBe("A Coruña");
     expect(overridden.links[0]?.url).toContain(encodeURIComponent("A Coruña"));
+    expect(overridden.links.map((l) => l.portalId)).not.toContain("colegios_es");
+    expect(overridden.links.map((l) => l.portalId)).not.toContain("ecmadrid_talento");
     expect(overridden.salaryConventionReference?.conventionId).toContain("comercio");
 
     // Sin query ni sector ni perfil activo lanza error claro

@@ -271,11 +271,16 @@ export function parseRssOrAtomFeed(xmlText: string, fallbackCompany: string): Ra
     const publishedAt =
       dateStr && !Number.isNaN(Date.parse(dateStr)) ? new Date(dateStr).toISOString() : undefined;
 
+    const rssCategories = Array.isArray(entry.category)
+      ? entry.category.map((c) => String(c ?? "").trim()).filter(Boolean)
+      : typeof entry.category === "string" && entry.category.trim()
+        ? [entry.category.trim()]
+        : [];
     const ttDepartment = typeof entry["tt:department"] === "string" ? entry["tt:department"].trim() : undefined;
     const ttRole = typeof entry["tt:role"] === "string" ? entry["tt:role"].trim() : undefined;
     const category =
-      typeof entry.category === "string"
-        ? entry.category
+      rssCategories.length > 0
+        ? rssCategories.slice(0, 3).join(" / ")
         : [ttDepartment, ttRole].filter(Boolean).join(" / ") || undefined;
 
     const ttLoc = extractTeamtailorLocations(entry);
@@ -291,7 +296,8 @@ export function parseRssOrAtomFeed(xmlText: string, fallbackCompany: string): Ra
       locationsRaw: [
         title,
         typeof entry.location === "string" ? entry.location : "",
-        ...ttLoc.locationsRaw
+        ...ttLoc.locationsRaw,
+        ...rssCategories
       ].filter(Boolean),
       descriptionHtml: descriptionHtml || undefined,
       workplaceHint,

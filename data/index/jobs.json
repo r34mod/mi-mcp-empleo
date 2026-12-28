@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T09:13:50.492Z",
-  "totalOffers": 1551,
+  "generatedAt": "2026-12-28T09:39:42.134Z",
+  "totalOffers": 1583,
   "sourcesSummary": [
     {
       "sourceId": "muestra-espana-generalista",
@@ -186,86 +186,100 @@
       "lastFetchedAt": "2026-12-27T19:52:13.734Z"
     },
     {
-      "sourceId": "farmacias-trebol-rss",
-      "adapter": "generic-feed",
-      "status": "ok",
-      "offerCount": 52,
-      "lastFetchedAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
       "sourceId": "colegios-sek-educacion-rss",
       "adapter": "generic-feed",
-      "status": "ok",
+      "status": "skipped_fresh",
       "offerCount": 16,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
-      "sourceId": "hoff-moda-rss",
+      "sourceId": "colegios-es-educacion-rss",
       "adapter": "generic-feed",
       "status": "ok",
-      "offerCount": 10,
+      "offerCount": 19,
+      "lastFetchedAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "sourceId": "farmacias-trebol-rss",
+      "adapter": "generic-feed",
+      "status": "skipped_fresh",
+      "offerCount": 52,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
       "sourceId": "sanitas-espana-rss",
       "adapter": "generic-feed",
-      "status": "ok",
+      "status": "skipped_fresh",
       "offerCount": 99,
-      "lastFetchedAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "sourceId": "esteve-farma-successfactors",
-      "adapter": "successfactors",
-      "status": "ok",
-      "offerCount": 11,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
       "sourceId": "cofares-farma-successfactors",
       "adapter": "successfactors",
-      "status": "ok",
+      "status": "skipped_fresh",
       "offerCount": 21,
+      "lastFetchedAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "sourceId": "colegios-rc-successfactors",
+      "adapter": "successfactors",
+      "status": "ok",
+      "offerCount": 13,
+      "lastFetchedAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "sourceId": "esteve-farma-successfactors",
+      "adapter": "successfactors",
+      "status": "skipped_fresh",
+      "offerCount": 11,
+      "lastFetchedAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "sourceId": "hoff-moda-rss",
+      "adapter": "generic-feed",
+      "status": "skipped_fresh",
+      "offerCount": 10,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
       "sourceId": "nude-project-moda-rss",
       "adapter": "generic-feed",
-      "status": "ok",
+      "status": "skipped_fresh",
       "offerCount": 13,
-      "lastFetchedAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "sourceId": "mapfre-espana-successfactors",
-      "adapter": "successfactors",
-      "status": "ok",
-      "offerCount": 35,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
       "sourceId": "ey-espana-successfactors",
       "adapter": "successfactors",
-      "status": "ok",
+      "status": "skipped_fresh",
+      "offerCount": 35,
+      "lastFetchedAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "sourceId": "mapfre-espana-successfactors",
+      "adapter": "successfactors",
+      "status": "skipped_fresh",
       "offerCount": 35,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
       "sourceId": "telefonica-espana-successfactors",
       "adapter": "successfactors",
-      "status": "ok",
+      "status": "skipped_fresh",
       "offerCount": 35,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
       "sourceId": "cyl-empleo-publico-opendata",
       "adapter": "generic-feed",
-      "status": "ok",
+      "status": "skipped_fresh",
       "offerCount": 60,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     },
     {
       "sourceId": "arbeitnow-espana-remoto",
       "adapter": "arbeitnow",
-      "status": "ok",
+      "status": "skipped_fresh",
       "offerCount": 69,
       "lastFetchedAt": "2026-12-28T09:13:50.492Z"
     }
@@ -3408,6 +3422,655 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:colegios-rc-successfactors:1370927457",
+      "fingerprint": "ccd619990303479e",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370927457"
+      },
+      "title": "TRABAJA CON NOSOTROS COLEGIOS RC",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES TRABAJA CON NOSOTROS COLEGIOS RC"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-INF-PRI",
+        "categoryName": "Maestro/a de Educación Infantil y Primaria",
+        "annualGrossMinEur": 25900,
+        "monthlyGrossMinEur": 1850,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-TRABAJA-CON-NOSOTROS-COLEGIOS-RC/1370927457/"
+      },
+      "descriptionSnippet": "Buscamos docentes y profesionales que quieran formar parte de la comunidad educativa de la red de Colegios Regnum Christi en España. Nuestros colegios están ubicados en Madrid, Barcelona, Sevilla o Valencia.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370927857",
+      "fingerprint": "1d1b4994135f3dd5",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370927857"
+      },
+      "title": "TRABAJA CON NOSOTROS: HIGHLANDS SCHOOL BARCELONA",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "ES TRABAJA CON NOSOTROS: HIGHLANDS SCHOOL BARCELONA"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/TRABAJA-CON-NOSOTROS-HIGHLANDS-SCHOOL-BARCELONA/1370927857/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo de Fundación Highlands School Barcelona.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "highlands",
+        "school",
+        "barcelona",
+        "colegios",
+        "regnum",
+        "christi",
+        "espana",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1378663257",
+      "fingerprint": "5ca43ac9bc9cee3c",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1378663257"
+      },
+      "title": "TÉCNICO DE MANTENIMIENTO",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "industria_mantenimiento",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES TÉCNICO DE MANTENIMIENTO"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "disponibilidad_inmediata"
+        ],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-industria-metal",
+        "conventionName": "IV Convenio Colectivo Estatal de la Industria, las Nuevas Tecnologías y los Servicios del Sector del Metal (CEM - Referencia Estatal)",
+        "boeReference": "BOE-A-2022-479",
+        "categoryCode": "IND-TEC",
+        "categoryName": "Técnico/a de Mantenimiento Industrial / Ingeniero/a de Planta",
+        "annualGrossMinEur": 28000,
+        "monthlyGrossMinEur": 2000,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-T%C3%89CNICO-DE-MANTENIMIENTO/1378663257/"
+      },
+      "descriptionSnippet": "Se busca una persona de mantenimiento polivalente para realizar las tareas propias de puesto como electricidad básica, fontanería, pequeñas reparaciones, albañilería, pintura, etc. en un centro escolar ubicado en Boadilla del Monte.Ofrecemos puesto con contrato indefinido y jornada completa de lunes a viernes.Incorporación inmediata. Requisitos: -FP relacionada con el puesto-Experiencia demostrable en puestos similares-Disponibilidad inmediata para desplazarse a Boadilla del Monte.",
+      "keywords": [
+        "tecnico",
+        "mantenimiento",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "madrid",
+        "industria_mantenimiento",
+        "disponibilidad_inmediata"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370927157",
+      "fingerprint": "c6e3ebc0479f831f",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370927157"
+      },
+      "title": "TRABAJA CON NOSOTROS: HIGHLANDS EL ENCINAR",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES TRABAJA CON NOSOTROS: HIGHLANDS EL ENCINAR"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-TRABAJA-CON-NOSOTROS-HIGHLANDS-EL-ENCINAR/1370927157/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo Highlands School El Encinar.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "highlands",
+        "encinar",
+        "colegios",
+        "regnum",
+        "christi",
+        "espana",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370928157",
+      "fingerprint": "ed4e6eeafbcbe8b1",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370928157"
+      },
+      "title": "TRABAJA CON NOSOTROS: HIGHLANDS SCHOOL SEVILLA",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "41001",
+        "municipality": "Sevilla",
+        "province": "Sevilla",
+        "provinceCode": "41",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 37.3891,
+          "lon": -5.9845
+        },
+        "rawText": "Sevilla, ES TRABAJA CON NOSOTROS: HIGHLANDS SCHOOL SEVILLA"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Sevilla-TRABAJA-CON-NOSOTROS-HIGHLANDS-SCHOOL-SEVILLA/1370928157/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo Highlands School Sevilla.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "highlands",
+        "school",
+        "sevilla",
+        "colegios",
+        "regnum",
+        "christi",
+        "espana",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370928257",
+      "fingerprint": "9eea1f18dc51b786",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370928257"
+      },
+      "title": "TRABAJA CON NOSOTROS: REGNUM CHRISTI",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES TRABAJA CON NOSOTROS: REGNUM CHRISTI"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-TRABAJA-CON-NOSOTROS-REGNUM-CHRISTI/1370928257/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo de Regnum Christi.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "regnum",
+        "christi",
+        "colegios",
+        "highlands",
+        "espana",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370927957",
+      "fingerprint": "ebfc003d6205e6fe",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370927957"
+      },
+      "title": "TRABAJA CON NOSOTROS: COLEGIO REAL MONASTERIO SANTA ISABEL",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Barcelona, ES TRABAJA CON NOSOTROS: COLEGIO REAL MONASTERIO SANTA ISABEL"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-INF-PRI",
+        "categoryName": "Maestro/a de Educación Infantil y Primaria",
+        "annualGrossMinEur": 25900,
+        "monthlyGrossMinEur": 1850,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Barcelona-TRABAJA-CON-NOSOTROS-COLEGIO-REAL-MONASTERIO-SANTA-ISABEL/1370927957/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo del Colegio Real Monasterio Santa Isabel.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "colegio",
+        "real",
+        "monasterio",
+        "santa",
+        "isabel",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "barcelona",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370927757",
+      "fingerprint": "81e691f0e6cc40fa",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370927757"
+      },
+      "title": "TRABAJA CON NOSOTROS: EVEREST SCHOOL",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES TRABAJA CON NOSOTROS: EVEREST SCHOOL"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-TRABAJA-CON-NOSOTROS-EVEREST-SCHOOL/1370927757/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo de Everest School.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "everest",
+        "school",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370928057",
+      "fingerprint": "09434a78e7b2ff9f",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370928057"
+      },
+      "title": "TRABAJA CON NOSOTROS: CUMBRES SCHOOL",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "46001",
+        "municipality": "Valencia",
+        "province": "Valencia",
+        "provinceCode": "46",
+        "autonomousCommunity": "Comunidad Valenciana",
+        "coordinates": {
+          "lat": 39.4699,
+          "lon": -0.3763
+        },
+        "rawText": "Valencia, ES TRABAJA CON NOSOTROS: CUMBRES SCHOOL"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Valencia-TRABAJA-CON-NOSOTROS-CUMBRES-SCHOOL/1370928057/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo de Cumbres School.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "cumbres",
+        "school",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "valencia",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1370927257",
+      "fingerprint": "89a53a4ca4c7f62e",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1370927257"
+      },
+      "title": "TRABAJA CON NOSOTROS: HIGHLANDS SCHOOL LOS FRESNOS",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES TRABAJA CON NOSOTROS: HIGHLANDS SCHOOL LOS FRESNOS"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-TRABAJA-CON-NOSOTROS-HIGHLANDS-SCHOOL-LOS-FRESNOS/1370927257/"
+      },
+      "descriptionSnippet": "Buscamos profesionales que quieran formar parte del equipo Highlands School Los Fresnos.",
+      "keywords": [
+        "trabaja",
+        "con",
+        "nosotros",
+        "highlands",
+        "school",
+        "los",
+        "fresnos",
+        "colegios",
+        "regnum",
+        "christi",
+        "espana",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-26T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "arbeitnow:arbeitnow-espana-remoto:remote-sr-data-platform-engineer-440338",
       "fingerprint": "59a07db2b290e785",
       "source": {
@@ -4175,6 +4838,207 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-orientador-a-de-secundaria-25122026/",
+      "fingerprint": "19b80265a07d63dc",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-orientador-a-de-secundaria-25122026/"
+      },
+      "title": "Se necesita orientador/a de Secundaria",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Madrid / Ofertas de empleo en Centros Educativos / Ofertas de empleo Madrid",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita orientador/a de Secundaria, Comunidad de Madrid, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Orientador escolar, Secundaria, Tres Cantos Se necesita orientador/a de Secundaria"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-orientador-a-de-secundaria-25122026/"
+      },
+      "keywords": [
+        "necesita",
+        "orientador",
+        "secundaria",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-25T10:39:47.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-tecnico-de-infantil-para-ciclo-1-25122026/",
+      "fingerprint": "dadcc116dc267b68",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-tecnico-de-infantil-para-ciclo-1-25122026/"
+      },
+      "title": "Se necesita Técnico de Infantil para Ciclo 1",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Andalucía / Educación infantil / Ofertas de empleo en Centros Educativos",
+      "location": {
+        "postalCode": "29001",
+        "municipality": "Málaga",
+        "province": "Málaga",
+        "provinceCode": "29",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 36.7213,
+          "lon": -4.4214
+        },
+        "rawText": "Se necesita Técnico de Infantil para Ciclo 1, Comunidad de Andalucía, Educación infantil, Ofertas de empleo en Centros Educativos, Ofertas de empleo Málaga, San Pedro de Alcántara Se necesita Técnico de Infantil para Ciclo 1"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-INF-PRI",
+        "categoryName": "Maestro/a de Educación Infantil y Primaria",
+        "annualGrossMinEur": 25900,
+        "monthlyGrossMinEur": 1850,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-tecnico-de-infantil-para-ciclo-1-25122026/"
+      },
+      "keywords": [
+        "necesita",
+        "tecnico",
+        "infantil",
+        "para",
+        "ciclo",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "malaga",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-25T10:34:46.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-lengua-y-literatura-e-ingles-para-eso-25122026/",
+      "fingerprint": "bb0c71ceb537c7ab",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-lengua-y-literatura-e-ingles-para-eso-25122026/"
+      },
+      "title": "Se necesita profesor/a de lengua y literatura e inglés para ESO",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Madrid / Inglés / Lengua y literatura",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de lengua y literatura e inglés para ESO, Comunidad de Madrid, Inglés, Lengua y literatura, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Madrid Se necesita profesor/a de lengua y literatura e inglés para ESO"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "educationLevel": "ESO",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-lengua-y-literatura-e-ingles-para-eso-25122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "lengua",
+        "literatura",
+        "ingles",
+        "para",
+        "eso",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-25T10:29:45.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "arbeitnow:arbeitnow-espana-remoto:remote-responsable-reseau-retail-f-h-paris-2452",
       "fingerprint": "66e7f79d34d09789",
       "source": {
@@ -4510,6 +5374,70 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:cofares-farma-successfactors:1354904457",
+      "fingerprint": "ba6e59b64f8a32fa",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "cofares-farma-successfactors",
+        "externalId": "1354904457"
+      },
+      "title": "Especialista Funcional SAP SD",
+      "company": "Grupo Cofares (Distribución Farmacéutica)",
+      "sector": "tecnologia_digital",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Especialista Funcional SAP SD"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "intensiva",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-consultoria-tic-xix",
+        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
+        "boeReference": "BOE-A-2025-7766",
+        "categoryCode": "TIC-ANA",
+        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
+        "annualGrossMinEur": 27594,
+        "monthlyGrossMinEur": 1971,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.cofares.es/job/CIFSA-MORALEJA-%285003%29-Especialista-Funcional-SAP-SD/1354904457/"
+      },
+      "descriptionSnippet": "¿Quieres formar parte del ecosistema de salud del futuro? Si te apasiona el sector y buscas un entorno de trabajo colaborativo, solidario e innovador, ¡Este es tu sitio! Sart Healthing, un concepto de servicio y relación entre las personas. Apostamos por la tecnología para afrontar cada reto y cada proyecto y te apoyamos para que crezcas y saques todo el talento que llevas dentro. ¡Únete a una empresa innovadora que crece con tecnología! ¡Únete al Smart Healthing! ¿Qué significa ser Smart Healthing? Formar parte de una compañía 360º que actúa de forma integral en el mundo de la salud. Impulsa…",
+      "keywords": [
+        "especialista",
+        "funcional",
+        "sap",
+        "grupo",
+        "cofares",
+        "distribucion",
+        "farmaceutica",
+        "madrid",
+        "tecnologia_digital"
+      ],
+      "publishedAt": "2026-12-25T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
       "id": "successfactors:esteve-farma-successfactors:1461006633",
       "fingerprint": "55b55d8f19e26dc2",
       "source": {
@@ -4701,64 +5629,63 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
-      "id": "successfactors:cofares-farma-successfactors:1354904457",
-      "fingerprint": "ba6e59b64f8a32fa",
+      "id": "successfactors:ey-espana-successfactors:1460962933",
+      "fingerprint": "f8c713050d7cf3b0",
       "source": {
         "adapter": "successfactors",
-        "boardId": "cofares-farma-successfactors",
-        "externalId": "1354904457"
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1460962933"
       },
-      "title": "Especialista Funcional SAP SD",
-      "company": "Grupo Cofares (Distribución Farmacéutica)",
-      "sector": "tecnologia_digital",
+      "title": "Prácticas Procesal Concursal Málaga - 2026",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "juridico_legal",
       "location": {
-        "postalCode": "28001",
-        "municipality": "Madrid",
-        "province": "Madrid",
-        "provinceCode": "28",
-        "autonomousCommunity": "Comunidad de Madrid",
+        "postalCode": "29016",
+        "municipality": "Málaga",
+        "province": "Málaga",
+        "provinceCode": "29",
+        "autonomousCommunity": "Andalucía",
         "coordinates": {
-          "lat": 40.4168,
-          "lon": -3.7038
+          "lat": 36.7213,
+          "lon": -4.4214
         },
-        "rawText": "Especialista Funcional SAP SD"
+        "rawText": "Málaga, ES, 29016 Prácticas Procesal Concursal Málaga - 2026"
       },
       "workplaceMode": "presencial",
-      "schedule": "intensiva",
-      "contractType": "indefinido",
+      "contractType": "practicas",
       "requirements": {
-        "tags": [],
-        "languages": [],
+        "tags": [
+          "colegiacion_abogacia",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "educationLevel": "Grado en ADE / Economía",
         "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-consultoria-tic-xix",
-        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
-        "boeReference": "BOE-A-2025-7766",
-        "categoryCode": "TIC-ANA",
-        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
-        "annualGrossMinEur": 27594,
-        "monthlyGrossMinEur": 1971,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "media"
       },
       "application": {
         "channel": "ats_web",
-        "url": "https://empleo.cofares.es/job/CIFSA-MORALEJA-%285003%29-Especialista-Funcional-SAP-SD/1354904457/"
+        "url": "https://careers.ey.com/ey/job/M%C3%A1laga-Pr%C3%A1cticas-Procesal-Concursal-M%C3%A1laga-2026-29016/1460962933/"
       },
-      "descriptionSnippet": "¿Quieres formar parte del ecosistema de salud del futuro? Si te apasiona el sector y buscas un entorno de trabajo colaborativo, solidario e innovador, ¡Este es tu sitio! Sart Healthing, un concepto de servicio y relación entre las personas. Apostamos por la tecnología para afrontar cada reto y cada proyecto y te apoyamos para que crezcas y saques todo el talento que llevas dentro. ¡Únete a una empresa innovadora que crece con tecnología! ¡Únete al Smart Healthing! ¿Qué significa ser Smart Healthing? Formar parte de una compañía 360º que actúa de forma integral en el mundo de la salud. Impulsa…",
+      "descriptionSnippet": "¿Estás preparad@ para construir tu futuro con confianza? ¿Darás forma a tu futuro o será el futuro quien te dé forma a ti? ¿Cómo trabajaremos juntos para construir un mundo mejor? En EY, tendrás la oportunidad de crear una experiencia única y excepcional. Te proporcionaremos las herramientas y recursos necesarios para impulsar tu desarrollo profesional y te rodearás de equipos multidisciplinares de alto rendimiento, dentro de un entorno global, diverso e inclusivo. A través de nuestros programas de formación y mentoring, podrás desarrollar tus conocimientos técnicos y habilidades profesionale…",
       "keywords": [
-        "especialista",
-        "funcional",
-        "sap",
-        "grupo",
-        "cofares",
-        "distribucion",
-        "farmaceutica",
-        "madrid",
-        "tecnologia_digital"
+        "practicas",
+        "procesal",
+        "concursal",
+        "malaga",
+        "2026",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "juridico_legal",
+        "colegiacion_abogacia",
+        "idiomas"
       ],
       "publishedAt": "2026-12-25T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -4899,69 +5826,6 @@
         "espana",
         "madrid",
         "tecnologia_digital"
-      ],
-      "publishedAt": "2026-12-25T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1460962933",
-      "fingerprint": "f8c713050d7cf3b0",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1460962933"
-      },
-      "title": "Prácticas Procesal Concursal Málaga - 2026",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "juridico_legal",
-      "location": {
-        "postalCode": "29016",
-        "municipality": "Málaga",
-        "province": "Málaga",
-        "provinceCode": "29",
-        "autonomousCommunity": "Andalucía",
-        "coordinates": {
-          "lat": 36.7213,
-          "lon": -4.4214
-        },
-        "rawText": "Málaga, ES, 29016 Prácticas Procesal Concursal Málaga - 2026"
-      },
-      "workplaceMode": "presencial",
-      "contractType": "practicas",
-      "requirements": {
-        "tags": [
-          "colegiacion_abogacia",
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "valorado"
-          }
-        ],
-        "educationLevel": "Grado en ADE / Economía",
-        "summary": []
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/M%C3%A1laga-Pr%C3%A1cticas-Procesal-Concursal-M%C3%A1laga-2026-29016/1460962933/"
-      },
-      "descriptionSnippet": "¿Estás preparad@ para construir tu futuro con confianza? ¿Darás forma a tu futuro o será el futuro quien te dé forma a ti? ¿Cómo trabajaremos juntos para construir un mundo mejor? En EY, tendrás la oportunidad de crear una experiencia única y excepcional. Te proporcionaremos las herramientas y recursos necesarios para impulsar tu desarrollo profesional y te rodearás de equipos multidisciplinares de alto rendimiento, dentro de un entorno global, diverso e inclusivo. A través de nuestros programas de formación y mentoring, podrás desarrollar tus conocimientos técnicos y habilidades profesionale…",
-      "keywords": [
-        "practicas",
-        "procesal",
-        "concursal",
-        "malaga",
-        "2026",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "juridico_legal",
-        "colegiacion_abogacia",
-        "idiomas"
       ],
       "publishedAt": "2026-12-25T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -7765,6 +8629,73 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
+      "id": "successfactors:ey-espana-successfactors:1451618133",
+      "fingerprint": "4bab4a2e0f3b4ece",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1451618133"
+      },
+      "title": "Data Engineer - Big Query - EY GDS Spain - Hybrid",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "tecnologia_digital",
+      "location": {
+        "postalCode": "29590",
+        "municipality": "Málaga",
+        "province": "Málaga",
+        "provinceCode": "29",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 36.7213,
+          "lon": -4.4214
+        },
+        "rawText": "Malaga, ES, 29590 Data Engineer - Big Query - EY GDS Spain - Hybrid"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-consultoria-tic-xix",
+        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
+        "boeReference": "BOE-A-2025-7766",
+        "categoryCode": "TIC-ANA",
+        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
+        "annualGrossMinEur": 27594,
+        "monthlyGrossMinEur": 1971,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.ey.com/ey/job/Malaga-Data-Engineer-Big-Query-EY-GDS-Spain-Hybrid-29590/1451618133/"
+      },
+      "descriptionSnippet": "Data Engineer As a Data Engineer you will be responsible for developing robust data pipelines, implementing data models, ensuring data quality, and enabling analytics and reporting use cases across large and complex datasets. You will collaborate with AI & Data team to achieve project and client goals on a very dynamic environment. The opportunity As a member of our team in GDS office in Malaga, Spain, you’ll have a chance to extend your knowledge & experience by working on the interesting projects with the newest technologies and approaches. You’ll support clients in choosing the most suitab…",
+      "keywords": [
+        "data",
+        "engineer",
+        "big",
+        "query",
+        "gds",
+        "spain",
+        "hybrid",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "malaga",
+        "tecnologia_digital"
+      ],
+      "publishedAt": "2026-12-24T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
       "id": "successfactors:mapfre-espana-successfactors:1451873933",
       "fingerprint": "d432413776291c7b",
       "source": {
@@ -7832,73 +8763,6 @@
         "madrid",
         "educacion_formacion",
         "idiomas"
-      ],
-      "publishedAt": "2026-12-24T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1451618133",
-      "fingerprint": "4bab4a2e0f3b4ece",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1451618133"
-      },
-      "title": "Data Engineer - Big Query - EY GDS Spain - Hybrid",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "tecnologia_digital",
-      "location": {
-        "postalCode": "29590",
-        "municipality": "Málaga",
-        "province": "Málaga",
-        "provinceCode": "29",
-        "autonomousCommunity": "Andalucía",
-        "coordinates": {
-          "lat": 36.7213,
-          "lon": -4.4214
-        },
-        "rawText": "Malaga, ES, 29590 Data Engineer - Big Query - EY GDS Spain - Hybrid"
-      },
-      "workplaceMode": "presencial",
-      "requirements": {
-        "tags": [],
-        "languages": [],
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-consultoria-tic-xix",
-        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
-        "boeReference": "BOE-A-2025-7766",
-        "categoryCode": "TIC-ANA",
-        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
-        "annualGrossMinEur": 27594,
-        "monthlyGrossMinEur": 1971,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "media"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/Malaga-Data-Engineer-Big-Query-EY-GDS-Spain-Hybrid-29590/1451618133/"
-      },
-      "descriptionSnippet": "Data Engineer As a Data Engineer you will be responsible for developing robust data pipelines, implementing data models, ensuring data quality, and enabling analytics and reporting use cases across large and complex datasets. You will collaborate with AI & Data team to achieve project and client goals on a very dynamic environment. The opportunity As a member of our team in GDS office in Malaga, Spain, you’ll have a chance to extend your knowledge & experience by working on the interesting projects with the newest technologies and approaches. You’ll support clients in choosing the most suitab…",
-      "keywords": [
-        "data",
-        "engineer",
-        "big",
-        "query",
-        "gds",
-        "spain",
-        "hybrid",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "malaga",
-        "tecnologia_digital"
       ],
       "publishedAt": "2026-12-24T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -11648,6 +12512,141 @@
       "publishedAt": "2026-12-23T10:10:23.144Z",
       "firstSeenAt": "2026-12-27T19:34:36.813Z",
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-tecnologia-digitalizacion-y-matematicas-para-eso-y-bachillerato-23122026/",
+      "fingerprint": "c1d07f832b59b995",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-tecnologia-digitalizacion-y-matematicas-para-eso-y-bachillerato-23122026/"
+      },
+      "title": "Se necesita profesor/a de tecnología, digitalización y matemáticas para ESO y Bachillerato",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Bachillerato / Comunidad de Madrid / Digitalización",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de tecnología, digitalización y matemáticas para ESO y Bachillerato, Bachillerato, Comunidad de Madrid, Digitalización, Matemáticas, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Tecnología, Valdemoro Se necesita profesor/a de tecnología, digitalización y matemáticas para ESO y Bachillerato"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "Bachillerato",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-tecnologia-digitalizacion-y-matematicas-para-eso-y-bachillerato-23122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "tecnologia",
+        "digitalizacion",
+        "matematicas",
+        "para",
+        "eso",
+        "bachillerato",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-23T10:06:28.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-plastica-y-visual-para-eso-y-bachillerato-23122026/",
+      "fingerprint": "f43bafe99316efc0",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-plastica-y-visual-para-eso-y-bachillerato-23122026/"
+      },
+      "title": "Se necesita profesor/a de plástica y visual para ESO y Bachillerato",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Bachillerato / Comunidad de Madrid / Ofertas de empleo en Centros Educativos",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de plástica y visual para ESO y Bachillerato, Bachillerato, Comunidad de Madrid, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Plástica, Secundaria, San Lorenzo del Escorial Se necesita profesor/a de plástica y visual para ESO y Bachillerato"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "Bachillerato",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-plastica-y-visual-para-eso-y-bachillerato-23122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "plastica",
+        "visual",
+        "para",
+        "eso",
+        "bachillerato",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-23T10:02:05.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "smartrecruiters:devoteam-espana-smartrecruiters:744000168710309",
@@ -19654,6 +20653,69 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-educador-a-infantil-de-1o-ciclo-22122026/",
+      "fingerprint": "0ecef38865514355",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-educador-a-infantil-de-1o-ciclo-22122026/"
+      },
+      "title": "Se necesita educador/a infantil de 1º Ciclo",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Madrid / Educación infantil / Ofertas de empleo en Centros Educativos",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita educador/a infantil de 1º Ciclo, Comunidad de Madrid, Educación infantil, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Tres Cantos Se necesita educador/a infantil de 1º Ciclo"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-INF-PRI",
+        "categoryName": "Maestro/a de Educación Infantil y Primaria",
+        "annualGrossMinEur": 25900,
+        "monthlyGrossMinEur": 1850,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-educador-a-infantil-de-1o-ciclo-22122026/"
+      },
+      "keywords": [
+        "necesita",
+        "educador",
+        "infantil",
+        "ciclo",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-22T11:26:09.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "generic-feed:sanitas-espana-rss:b8205c66-c73b-4e7b-8ad7-e18dd81bcf00",
       "fingerprint": "8745332607f77cb5",
       "source": {
@@ -21189,6 +22251,72 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:ey-espana-successfactors:1410149233",
+      "fingerprint": "9e6382577fe4caeb",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1410149233"
+      },
+      "title": "Data Engineer - Senior -  EY GDS Spain - Hybrid",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "tecnologia_digital",
+      "location": {
+        "postalCode": "29590",
+        "municipality": "Málaga",
+        "province": "Málaga",
+        "provinceCode": "29",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 36.7213,
+          "lon": -4.4214
+        },
+        "rawText": "Malaga, ES, 29590 Data Engineer - Senior -  EY GDS Spain - Hybrid"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-consultoria-tic-xix",
+        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
+        "boeReference": "BOE-A-2025-7766",
+        "categoryCode": "TIC-ANA",
+        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
+        "annualGrossMinEur": 27594,
+        "monthlyGrossMinEur": 1971,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.ey.com/ey/job/Malaga-Data-Engineer-Senior-EY-GDS-Spain-Hybrid-29590/1410149233/"
+      },
+      "descriptionSnippet": "Senior Data Engineer - EY GDS Spain - Hybrid The opportunity We are looking for a top-notch technology savvy specialists willing to move our projects on the new track! You will use the most advanced technology stack and have an opportunity to implement new solutions while working with top leaders in their industries. As a part of our global team you will participate in international projects mostly based on and implemented using major three cloud providers (Azure, GCP, AWS). Your key responsibilitiesAs a Senior Data Engineer you are responsible for building data platforms that enable our clie…",
+      "keywords": [
+        "data",
+        "engineer",
+        "senior",
+        "gds",
+        "spain",
+        "hybrid",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "malaga",
+        "tecnologia_digital"
+      ],
+      "publishedAt": "2026-12-22T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
       "id": "successfactors:mapfre-espana-successfactors:1459676333",
       "fingerprint": "a1f9f283ab9d764e",
       "source": {
@@ -21257,72 +22385,6 @@
         "educacion_formacion",
         "prl_basico",
         "idiomas"
-      ],
-      "publishedAt": "2026-12-22T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1410149233",
-      "fingerprint": "9e6382577fe4caeb",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1410149233"
-      },
-      "title": "Data Engineer - Senior -  EY GDS Spain - Hybrid",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "tecnologia_digital",
-      "location": {
-        "postalCode": "29590",
-        "municipality": "Málaga",
-        "province": "Málaga",
-        "provinceCode": "29",
-        "autonomousCommunity": "Andalucía",
-        "coordinates": {
-          "lat": 36.7213,
-          "lon": -4.4214
-        },
-        "rawText": "Malaga, ES, 29590 Data Engineer - Senior -  EY GDS Spain - Hybrid"
-      },
-      "workplaceMode": "presencial",
-      "requirements": {
-        "tags": [],
-        "languages": [],
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-consultoria-tic-xix",
-        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
-        "boeReference": "BOE-A-2025-7766",
-        "categoryCode": "TIC-ANA",
-        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
-        "annualGrossMinEur": 27594,
-        "monthlyGrossMinEur": 1971,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "media"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/Malaga-Data-Engineer-Senior-EY-GDS-Spain-Hybrid-29590/1410149233/"
-      },
-      "descriptionSnippet": "Senior Data Engineer - EY GDS Spain - Hybrid The opportunity We are looking for a top-notch technology savvy specialists willing to move our projects on the new track! You will use the most advanced technology stack and have an opportunity to implement new solutions while working with top leaders in their industries. As a part of our global team you will participate in international projects mostly based on and implemented using major three cloud providers (Azure, GCP, AWS). Your key responsibilitiesAs a Senior Data Engineer you are responsible for building data platforms that enable our clie…",
-      "keywords": [
-        "data",
-        "engineer",
-        "senior",
-        "gds",
-        "spain",
-        "hybrid",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "malaga",
-        "tecnologia_digital"
       ],
       "publishedAt": "2026-12-22T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -22891,76 +23953,6 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
-      "id": "successfactors:esteve-farma-successfactors:1468763533",
-      "fingerprint": "5a9a711cc1cdbf47",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "esteve-farma-successfactors",
-        "externalId": "1468763533"
-      },
-      "title": "Shift Leader",
-      "company": "ESTEVE Farmacéutica",
-      "sector": "sanidad_cuidados",
-      "location": {
-        "postalCode": "08001",
-        "municipality": "Barcelona",
-        "province": "Barcelona",
-        "provinceCode": "08",
-        "autonomousCommunity": "Cataluña",
-        "coordinates": {
-          "lat": 41.3874,
-          "lon": 2.1686
-        },
-        "rawText": "Shift Leader"
-      },
-      "workplaceMode": "presencial",
-      "schedule": "turnos",
-      "contractType": "indefinido",
-      "requirements": {
-        "tags": [
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "B2"
-          }
-        ],
-        "educationLevel": "Grado Universitario",
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-sanidad-privada",
-        "conventionName": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
-        "boeReference": "BOE-A-2023-13742",
-        "categoryCode": "SAN-REC",
-        "categoryName": "Recepcionista de Clínica / Auxiliar Administrativo/a Sanitario",
-        "annualGrossMinEur": 16576,
-        "monthlyGrossMinEur": 1184,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "baja"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.esteve.com/job/CELR%C3%80-Shift-Leader-GI-17460/1468763533/"
-      },
-      "descriptionSnippet": "Misión: Controlar de forma directa la producción de los turnos del área asignada. Será responsable de la fabricación de los productos químicos elaborados en la planta y del correcto mantenimiento de las instalaciones. Organizará las tareas y la distribución del personal en función de las necesidades de producción y del plan de fabricación, coordinando y supervisando la ejecución de las actividades de planta y garantizando el cumplimiento de las normas de seguridad y calidad. Funciones: Supervisar y dar soporte técnico a los procesos productivos del área. Asegurar el cumplimiento de tiempos, c…",
-      "keywords": [
-        "shift",
-        "leader",
-        "esteve",
-        "farmaceutica",
-        "barcelona",
-        "sanidad_cuidados",
-        "idiomas"
-      ],
-      "publishedAt": "2026-12-22T00:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
       "id": "successfactors:cofares-farma-successfactors:1380875157",
       "fingerprint": "30efa5ce20a795ce",
       "source": {
@@ -23091,6 +24083,76 @@
         "cruz",
         "logistica_transporte",
         "prl_basico"
+      ],
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:esteve-farma-successfactors:1468763533",
+      "fingerprint": "5a9a711cc1cdbf47",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "esteve-farma-successfactors",
+        "externalId": "1468763533"
+      },
+      "title": "Shift Leader",
+      "company": "ESTEVE Farmacéutica",
+      "sector": "sanidad_cuidados",
+      "location": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Shift Leader"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "turnos",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "B2"
+          }
+        ],
+        "educationLevel": "Grado Universitario",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-sanidad-privada",
+        "conventionName": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
+        "boeReference": "BOE-A-2023-13742",
+        "categoryCode": "SAN-REC",
+        "categoryName": "Recepcionista de Clínica / Auxiliar Administrativo/a Sanitario",
+        "annualGrossMinEur": 16576,
+        "monthlyGrossMinEur": 1184,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.esteve.com/job/CELR%C3%80-Shift-Leader-GI-17460/1468763533/"
+      },
+      "descriptionSnippet": "Misión: Controlar de forma directa la producción de los turnos del área asignada. Será responsable de la fabricación de los productos químicos elaborados en la planta y del correcto mantenimiento de las instalaciones. Organizará las tareas y la distribución del personal en función de las necesidades de producción y del plan de fabricación, coordinando y supervisando la ejecución de las actividades de planta y garantizando el cumplimiento de las normas de seguridad y calidad. Funciones: Supervisar y dar soporte técnico a los procesos productivos del área. Asegurar el cumplimiento de tiempos, c…",
+      "keywords": [
+        "shift",
+        "leader",
+        "esteve",
+        "farmaceutica",
+        "barcelona",
+        "sanidad_cuidados",
+        "idiomas"
       ],
       "publishedAt": "2026-12-22T00:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -23290,6 +24352,146 @@
       "publishedAt": "2026-12-21T22:08:36.000Z",
       "firstSeenAt": "2026-12-27T19:34:36.813Z",
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-lengua-y-literatura-para-eso-y-bachillerato-21122026/",
+      "fingerprint": "f99b994c2ca72f46",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-lengua-y-literatura-para-eso-y-bachillerato-21122026/"
+      },
+      "title": "Se necesita profesor/a de lengua y literatura para ESO y Bachillerato",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Bachillerato / Comunidad de Madrid / Lengua y literatura",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de lengua y literatura para ESO y Bachillerato, Bachillerato, Comunidad de Madrid, Lengua y literatura, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Madrid Se necesita profesor/a de lengua y literatura para ESO y Bachillerato"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "Bachillerato",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-lengua-y-literatura-para-eso-y-bachillerato-21122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "lengua",
+        "literatura",
+        "para",
+        "eso",
+        "bachillerato",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-21T19:33:59.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-ingles-de-secundaria-y-bachillerato-21122026/",
+      "fingerprint": "db2b9eb605922d72",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-ingles-de-secundaria-y-bachillerato-21122026/"
+      },
+      "title": "Se necesita profesor/a de inglés de Secundaria y Bachillerato",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Bachillerato / Comunidad de Madrid / Inglés",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de inglés de Secundaria y Bachillerato, Bachillerato, Comunidad de Madrid, Inglés, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Madrid Se necesita profesor/a de inglés de Secundaria y Bachillerato"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "educationLevel": "Bachillerato",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-ingles-de-secundaria-y-bachillerato-21122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "ingles",
+        "secundaria",
+        "bachillerato",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-21T19:31:07.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "generic-feed:sanitas-espana-rss:0ee5419d-e213-4599-ab49-94790c0ff013",
@@ -26235,6 +27437,74 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-tecnologia-computacion-fisica-y-quimica-eso-bachillerato-y-fp-21122026/",
+      "fingerprint": "f3958db052aa4ac7",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-tecnologia-computacion-fisica-y-quimica-eso-bachillerato-y-fp-21122026/"
+      },
+      "title": "Se necesita profesor/a de tecnología, computación, física y química ESO, Bachillerato y FP",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Bachillerato / Computación / Comunidad de Madrid",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de tecnología, computación, física y química ESO, Bachillerato y FP, Bachillerato, Computación, Comunidad de Madrid, Física y química, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Tecnología, Getafe Se necesita profesor/a de tecnología, computación, física y química ESO, Bachillerato y FP"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "Bachillerato",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-tecnologia-computacion-fisica-y-quimica-eso-bachillerato-y-fp-21122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "tecnologia",
+        "computacion",
+        "fisica",
+        "quimica",
+        "eso",
+        "bachillerato",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-21T11:22:27.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "generic-feed:leroy-merlin-espana-rss:e97fd756-400d-4e2e-b0b4-0e8041124120",
       "fingerprint": "53e3c1b77d5dad45",
       "source": {
@@ -26301,6 +27571,72 @@
       "publishedAt": "2026-12-21T11:20:49.000Z",
       "firstSeenAt": "2026-12-27T19:34:36.813Z",
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-fisica-y-quimica-para-secundaria-21122026/",
+      "fingerprint": "e47282650e1b8709",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-fisica-y-quimica-para-secundaria-21122026/"
+      },
+      "title": "Se necesita profesor/a de matemáticas, y física y química para Secundaria",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Madrid / Física y química / Matemáticas",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de matemáticas, y física y química para Secundaria, Comunidad de Madrid, Física y química, Matemáticas, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Getafe Se necesita profesor/a de matemáticas, y física y química para Secundaria"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-fisica-y-quimica-para-secundaria-21122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "matematicas",
+        "fisica",
+        "quimica",
+        "para",
+        "secundaria",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-21T11:17:32.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "generic-feed:leroy-merlin-espana-rss:fd5b9aa2-5796-490f-bf26-667a53cbe543",
@@ -30454,142 +31790,6 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
-      "id": "successfactors:mapfre-espana-successfactors:1459224933",
-      "fingerprint": "34ab6bcd827489a4",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "mapfre-espana-successfactors",
-        "externalId": "1459224933"
-      },
-      "title": "SENIOR ENGINEER - CONTACT CENTER PLATFORM ENGINEERING",
-      "company": "MAPFRE España",
-      "sector": "atencion_cliente",
-      "location": {
-        "postalCode": "28001",
-        "municipality": "Madrid",
-        "province": "Madrid",
-        "provinceCode": "28",
-        "autonomousCommunity": "Comunidad de Madrid",
-        "coordinates": {
-          "lat": 40.4168,
-          "lon": -3.7038
-        },
-        "rawText": "Madrid, MD, ES SENIOR ENGINEER - CONTACT CENTER PLATFORM ENGINEERING"
-      },
-      "workplaceMode": "presencial",
-      "schedule": "intensiva",
-      "requirements": {
-        "tags": [
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "valorado"
-          }
-        ],
-        "minExperienceYears": 5,
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-contact-center",
-        "conventionName": "III Convenio Colectivo de Ámbito Estatal del Sector de Contact Center (Telemarketing)",
-        "boeReference": "BOE-A-2025-8781",
-        "categoryCode": "CC-TELEOP",
-        "categoryName": "Teleoperador/a / Agente de Atención al Cliente",
-        "annualGrossMinEur": 16576,
-        "monthlyGrossMinEur": 1184,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "media"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://jobs.mapfre.com/job/Madrid-SENIOR-ENGINEER-CONTACT-CENTER-PLATFORM-ENGINEERING-MD/1459224933/"
-      },
-      "descriptionSnippet": "¿Te gustan los retos y los proyectos que marcan un antes y un después? Pues tenemos noticias frescas: en Mapfre Tech nos encontramos en la búsqueda de un/a Senior Engineer para diseñar, evolucionar y gobernar las capacidades tecnológicas de la plataforma de Contact Center, impulsando la automatización, la reutilización de componentes, la integración de soluciones y la adopción de nuevas tecnologías para garantizar la eficiencia operativa, la escalabilidad y la optimización de costes, alineando las necesidades de negocio con la estrategia global de plataforma¿Dónde estamos? Las Tablas, Madrid.…",
-      "keywords": [
-        "senior",
-        "engineer",
-        "contact",
-        "center",
-        "platform",
-        "engineering",
-        "mapfre",
-        "espana",
-        "madrid",
-        "atencion_cliente",
-        "idiomas"
-      ],
-      "publishedAt": "2026-12-19T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:mapfre-espana-successfactors:1409137433",
-      "fingerprint": "4a7316f285d00178",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "mapfre-espana-successfactors",
-        "externalId": "1409137433"
-      },
-      "title": "ESPECIALISTA DE CIBERSEGURIDAD - CENTRO LUCHA CONTRA EL FRAUDE",
-      "company": "MAPFRE España",
-      "sector": "tecnologia_digital",
-      "location": {
-        "postalCode": "28001",
-        "municipality": "Madrid",
-        "province": "Madrid",
-        "provinceCode": "28",
-        "autonomousCommunity": "Comunidad de Madrid",
-        "coordinates": {
-          "lat": 40.4168,
-          "lon": -3.7038
-        },
-        "rawText": "MAJADAHONDA, M, ES ESPECIALISTA DE CIBERSEGURIDAD - CENTRO LUCHA CONTRA EL FRAUDE"
-      },
-      "workplaceMode": "presencial",
-      "requirements": {
-        "tags": [],
-        "languages": [],
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-consultoria-tic-xix",
-        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
-        "boeReference": "BOE-A-2025-7766",
-        "categoryCode": "TIC-ANA",
-        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
-        "annualGrossMinEur": 27594,
-        "monthlyGrossMinEur": 1971,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "alta"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://jobs.mapfre.com/job/MAJADAHONDA-ESPECIALISTA-DE-CIBERSEGURIDAD-CENTRO-LUCHA-CONTRA-EL-FRAUDE-M/1409137433/"
-      },
-      "descriptionSnippet": "UBICACIÓN.- MAJADAHONDA-CTRA POZUELO, 52 Edificio 2 MISIÓN DEL PUESTO Impulsar y evolucionar las capacidades del Centro de Referencia de Lucha contra el Fraude, proporcionando a los equipos operativos antifraude herramientas tecnológicas y analíticas avanzadas que les permitan detectar, priorizar e investigar de manera eficaz actividades fraudulentas, así como medir, optimizar y maximizar el impacto de los procesos antifraude. Actuar como nexo entre los equipos antifraude locales y la plataforma tecnológica antifraude corporativa, asegurando que las necesidades operativas y las particularidad…",
-      "keywords": [
-        "especialista",
-        "ciberseguridad",
-        "centro",
-        "lucha",
-        "contra",
-        "fraude",
-        "mapfre",
-        "espana",
-        "madrid",
-        "tecnologia_digital"
-      ],
-      "publishedAt": "2026-12-19T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
       "id": "successfactors:ey-espana-successfactors:1225436901",
       "fingerprint": "54ed13484c784648",
       "source": {
@@ -30729,6 +31929,142 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:mapfre-espana-successfactors:1459224933",
+      "fingerprint": "34ab6bcd827489a4",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "mapfre-espana-successfactors",
+        "externalId": "1459224933"
+      },
+      "title": "SENIOR ENGINEER - CONTACT CENTER PLATFORM ENGINEERING",
+      "company": "MAPFRE España",
+      "sector": "atencion_cliente",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, MD, ES SENIOR ENGINEER - CONTACT CENTER PLATFORM ENGINEERING"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "intensiva",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "minExperienceYears": 5,
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-contact-center",
+        "conventionName": "III Convenio Colectivo de Ámbito Estatal del Sector de Contact Center (Telemarketing)",
+        "boeReference": "BOE-A-2025-8781",
+        "categoryCode": "CC-TELEOP",
+        "categoryName": "Teleoperador/a / Agente de Atención al Cliente",
+        "annualGrossMinEur": 16576,
+        "monthlyGrossMinEur": 1184,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://jobs.mapfre.com/job/Madrid-SENIOR-ENGINEER-CONTACT-CENTER-PLATFORM-ENGINEERING-MD/1459224933/"
+      },
+      "descriptionSnippet": "¿Te gustan los retos y los proyectos que marcan un antes y un después? Pues tenemos noticias frescas: en Mapfre Tech nos encontramos en la búsqueda de un/a Senior Engineer para diseñar, evolucionar y gobernar las capacidades tecnológicas de la plataforma de Contact Center, impulsando la automatización, la reutilización de componentes, la integración de soluciones y la adopción de nuevas tecnologías para garantizar la eficiencia operativa, la escalabilidad y la optimización de costes, alineando las necesidades de negocio con la estrategia global de plataforma¿Dónde estamos? Las Tablas, Madrid.…",
+      "keywords": [
+        "senior",
+        "engineer",
+        "contact",
+        "center",
+        "platform",
+        "engineering",
+        "mapfre",
+        "espana",
+        "madrid",
+        "atencion_cliente",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-19T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:mapfre-espana-successfactors:1409137433",
+      "fingerprint": "4a7316f285d00178",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "mapfre-espana-successfactors",
+        "externalId": "1409137433"
+      },
+      "title": "ESPECIALISTA DE CIBERSEGURIDAD - CENTRO LUCHA CONTRA EL FRAUDE",
+      "company": "MAPFRE España",
+      "sector": "tecnologia_digital",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "MAJADAHONDA, M, ES ESPECIALISTA DE CIBERSEGURIDAD - CENTRO LUCHA CONTRA EL FRAUDE"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-consultoria-tic-xix",
+        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
+        "boeReference": "BOE-A-2025-7766",
+        "categoryCode": "TIC-ANA",
+        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
+        "annualGrossMinEur": 27594,
+        "monthlyGrossMinEur": 1971,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://jobs.mapfre.com/job/MAJADAHONDA-ESPECIALISTA-DE-CIBERSEGURIDAD-CENTRO-LUCHA-CONTRA-EL-FRAUDE-M/1409137433/"
+      },
+      "descriptionSnippet": "UBICACIÓN.- MAJADAHONDA-CTRA POZUELO, 52 Edificio 2 MISIÓN DEL PUESTO Impulsar y evolucionar las capacidades del Centro de Referencia de Lucha contra el Fraude, proporcionando a los equipos operativos antifraude herramientas tecnológicas y analíticas avanzadas que les permitan detectar, priorizar e investigar de manera eficaz actividades fraudulentas, así como medir, optimizar y maximizar el impacto de los procesos antifraude. Actuar como nexo entre los equipos antifraude locales y la plataforma tecnológica antifraude corporativa, asegurando que las necesidades operativas y las particularidad…",
+      "keywords": [
+        "especialista",
+        "ciberseguridad",
+        "centro",
+        "lucha",
+        "contra",
+        "fraude",
+        "mapfre",
+        "espana",
+        "madrid",
+        "tecnologia_digital"
+      ],
+      "publishedAt": "2026-12-19T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
       "id": "successfactors:telefonica-espana-successfactors:1459277333",
       "fingerprint": "f06cacf309c89092",
       "source": {
@@ -30799,6 +32135,70 @@
       "publishedAt": "2026-12-19T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-biologia-eso-2/",
+      "fingerprint": "050959988c10844a",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-biologia-eso-2/"
+      },
+      "title": "Se necesita profesor/a de biología ESO",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Biología / Comunidad de Madrid / Ofertas de empleo en Centros Educativos",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de biología ESO, Biología, Comunidad de Madrid, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Madrid Se necesita profesor/a de biología ESO"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "ESO",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-biologia-eso-2/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "biologia",
+        "eso",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-18T21:03:14.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "greenhouse:elastic-espana-greenhouse:8493942",
@@ -31967,6 +33367,221 @@
       "publishedAt": "2026-12-18T11:41:51.000Z",
       "firstSeenAt": "2026-12-27T19:34:36.813Z",
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-ingles-y-lengua-para-eso-18122026/",
+      "fingerprint": "ad39acf0bca756c0",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-ingles-y-lengua-para-eso-18122026/"
+      },
+      "title": "Se necesita profesor/a de inglés y lengua para ESO",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Madrid / Inglés / Lengua y literatura",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de inglés y lengua para ESO, Comunidad de Madrid, Inglés, Lengua y literatura, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Valdemoro Se necesita profesor/a de inglés y lengua para ESO"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "educationLevel": "ESO",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-ingles-y-lengua-para-eso-18122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "ingles",
+        "lengua",
+        "para",
+        "eso",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-18T10:36:43.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-aleman-para-eso-y-bachillerato-18122026/",
+      "fingerprint": "59d7b7e73395dd0c",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-aleman-para-eso-y-bachillerato-18122026/"
+      },
+      "title": "Se necesita profesor/a de alemán para ESO y Bachillerato",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Alemán / Bachillerato / Comunidad de Andalucía",
+      "location": {
+        "postalCode": "29001",
+        "municipality": "Málaga",
+        "province": "Málaga",
+        "provinceCode": "29",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 36.7213,
+          "lon": -4.4214
+        },
+        "rawText": "Se necesita profesor/a de alemán para ESO y Bachillerato, Alemán, Bachillerato, Comunidad de Andalucía, Ofertas de empleo en Centros Educativos, Ofertas de empleo Málaga, Secundaria, Campanillas Se necesita profesor/a de alemán para ESO y Bachillerato"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "alemán",
+            "level": "valorado"
+          }
+        ],
+        "educationLevel": "Bachillerato",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-aleman-para-eso-y-bachillerato-18122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "aleman",
+        "para",
+        "eso",
+        "bachillerato",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "malaga",
+        "educacion_formacion",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-18T10:31:51.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-tecnologia-y-c-computacion-para-eso-18122026/",
+      "fingerprint": "73fa51c26c615d33",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-tecnologia-y-c-computacion-para-eso-18122026/"
+      },
+      "title": "Se necesita profesor/a de matemáticas, tecnología y c.computación para ESO",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Computación / Comunidad de Madrid / Matemáticas",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de matemáticas, tecnología y c.computación para ESO, Computación, Comunidad de Madrid, Matemáticas, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Tecnología, Madrid Se necesita profesor/a de matemáticas, tecnología y c.computación para ESO"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "ESO",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-tecnologia-y-c-computacion-para-eso-18122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "matematicas",
+        "tecnologia",
+        "c.computacion",
+        "para",
+        "eso",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-18T10:27:28.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "greenhouse:fever-espana-greenhouse:5082913101",
@@ -33295,69 +34910,6 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
-      "id": "successfactors:esteve-farma-successfactors:1467686833",
-      "fingerprint": "e36dfa349265e039",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "esteve-farma-successfactors",
-        "externalId": "1467686833"
-      },
-      "title": "Pharma Tech Project Manager - Temporary",
-      "company": "ESTEVE Farmacéutica",
-      "sector": "sanidad_cuidados",
-      "location": {
-        "postalCode": "08001",
-        "municipality": "Barcelona",
-        "province": "Barcelona",
-        "provinceCode": "08",
-        "autonomousCommunity": "Cataluña",
-        "coordinates": {
-          "lat": 41.3874,
-          "lon": 2.1686
-        },
-        "rawText": "Pharma Tech Project Manager - Temporary"
-      },
-      "workplaceMode": "presencial",
-      "requirements": {
-        "tags": [],
-        "languages": [],
-        "educationLevel": "Grado en Enfermería",
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-sanidad-privada",
-        "conventionName": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
-        "boeReference": "BOE-A-2023-13742",
-        "categoryCode": "SAN-REC",
-        "categoryName": "Recepcionista de Clínica / Auxiliar Administrativo/a Sanitario",
-        "annualGrossMinEur": 16576,
-        "monthlyGrossMinEur": 1184,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "baja"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.esteve.com/job/BARCELONA-Pharma-Tech-Project-Manager-Temporary-B-08038/1467686833/"
-      },
-      "descriptionSnippet": "Since 1929, ESTEVE has been driven by a clear and powerful purpose: improve people’s lives. Headquartered in Barcelona, we are a global pharmaceutical company with affiliates in Spain, Portugal, Italy, Germany, France, the UK, and the USA, as well as world-class production sites in Mexico and China supporting our global CMO business. We are on an exciting growth journey, transforming into a leading international specialty pharma company, focused on highly specialized medicines that address unmet medical needs. At the heart of everything we do are our core values: people matter, transparency,…",
-      "keywords": [
-        "pharma",
-        "tech",
-        "project",
-        "manager",
-        "temporary",
-        "esteve",
-        "farmaceutica",
-        "barcelona",
-        "sanidad_cuidados"
-      ],
-      "publishedAt": "2026-12-18T00:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
       "id": "successfactors:cofares-farma-successfactors:1380543957",
       "fingerprint": "ee660d68b9ef2b4a",
       "source": {
@@ -33491,72 +35043,63 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
-      "id": "successfactors:mapfre-espana-successfactors:1467888033",
-      "fingerprint": "26cd7495a9e77550",
+      "id": "successfactors:esteve-farma-successfactors:1467686833",
+      "fingerprint": "e36dfa349265e039",
       "source": {
         "adapter": "successfactors",
-        "boardId": "mapfre-espana-successfactors",
-        "externalId": "1467888033"
+        "boardId": "esteve-farma-successfactors",
+        "externalId": "1467686833"
       },
-      "title": "DATA SCIENTIST",
-      "company": "MAPFRE España",
-      "sector": "tecnologia_digital",
+      "title": "Pharma Tech Project Manager - Temporary",
+      "company": "ESTEVE Farmacéutica",
+      "sector": "sanidad_cuidados",
       "location": {
-        "postalCode": "28001",
-        "municipality": "Madrid",
-        "province": "Madrid",
-        "provinceCode": "28",
-        "autonomousCommunity": "Comunidad de Madrid",
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
         "coordinates": {
-          "lat": 40.4168,
-          "lon": -3.7038
+          "lat": 41.3874,
+          "lon": 2.1686
         },
-        "rawText": "MADRID, M, ES DATA SCIENTIST"
+        "rawText": "Pharma Tech Project Manager - Temporary"
       },
       "workplaceMode": "presencial",
-      "contractType": "practicas",
       "requirements": {
-        "tags": [
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "C1"
-          },
-          {
-            "language": "portugués",
-            "level": "valorado"
-          }
-        ],
+        "tags": [],
+        "languages": [],
+        "educationLevel": "Grado en Enfermería",
         "summary": []
       },
       "conventionSalaryRef": {
-        "conventionId": "convenio-consultoria-tic-xix",
-        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
-        "boeReference": "BOE-A-2025-7766",
-        "categoryCode": "TIC-ANA",
-        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
-        "annualGrossMinEur": 27594,
-        "monthlyGrossMinEur": 1971,
+        "conventionId": "convenio-sanidad-privada",
+        "conventionName": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
+        "boeReference": "BOE-A-2023-13742",
+        "categoryCode": "SAN-REC",
+        "categoryName": "Recepcionista de Clínica / Auxiliar Administrativo/a Sanitario",
+        "annualGrossMinEur": 16576,
+        "monthlyGrossMinEur": 1184,
         "paymentsPerYear": 14,
         "scope": "estatal",
         "year": 2025,
-        "confidence": "alta"
+        "confidence": "baja"
       },
       "application": {
         "channel": "ats_web",
-        "url": "https://jobs.mapfre.com/job/MADRID-DATA-SCIENTIST-M/1467888033/"
+        "url": "https://careers.esteve.com/job/BARCELONA-Pharma-Tech-Project-Manager-Temporary-B-08038/1467686833/"
       },
-      "descriptionSnippet": "DATA BUSINESS Unidad Organizativa: Mapfre España Ubicación: María TubauReclutadora: Celia Tomás Alcaide MISIÓN DEL PUESTO Desarrollo y mantenimiento de modelos de analíticos con gran volumen de datos de procesos de negocio a través del manejo de datos y herramientas en base a unos criterios definidos por los procesos de negocio, soportados en las aplicaciones y su interacción con las BB.DD, internas o externas. Maximizar la explotación de la información del área de operaciones mediante el uso de técnicas avanzadas de Machine Learning, Inteligencia Artificial y agentes autónomos, orientado a i…",
+      "descriptionSnippet": "Since 1929, ESTEVE has been driven by a clear and powerful purpose: improve people’s lives. Headquartered in Barcelona, we are a global pharmaceutical company with affiliates in Spain, Portugal, Italy, Germany, France, the UK, and the USA, as well as world-class production sites in Mexico and China supporting our global CMO business. We are on an exciting growth journey, transforming into a leading international specialty pharma company, focused on highly specialized medicines that address unmet medical needs. At the heart of everything we do are our core values: people matter, transparency,…",
       "keywords": [
-        "data",
-        "scientist",
-        "mapfre",
-        "espana",
-        "madrid",
-        "tecnologia_digital",
-        "idiomas"
+        "pharma",
+        "tech",
+        "project",
+        "manager",
+        "temporary",
+        "esteve",
+        "farmaceutica",
+        "barcelona",
+        "sanidad_cuidados"
       ],
       "publishedAt": "2026-12-18T00:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -33697,6 +35240,78 @@
         "tecnologia",
         "malaga",
         "administracion_finanzas"
+      ],
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:mapfre-espana-successfactors:1467888033",
+      "fingerprint": "26cd7495a9e77550",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "mapfre-espana-successfactors",
+        "externalId": "1467888033"
+      },
+      "title": "DATA SCIENTIST",
+      "company": "MAPFRE España",
+      "sector": "tecnologia_digital",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "MADRID, M, ES DATA SCIENTIST"
+      },
+      "workplaceMode": "presencial",
+      "contractType": "practicas",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "C1"
+          },
+          {
+            "language": "portugués",
+            "level": "valorado"
+          }
+        ],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-consultoria-tic-xix",
+        "conventionName": "XIX Convenio Colectivo Estatal de Empresas de Consultoría, Tecnologías de la Información y Estudios de Mercado",
+        "boeReference": "BOE-A-2025-7766",
+        "categoryCode": "TIC-ANA",
+        "categoryName": "Analista / DevOps / Data / Ciberseguridad / Administrador de Sistemas",
+        "annualGrossMinEur": 27594,
+        "monthlyGrossMinEur": 1971,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://jobs.mapfre.com/job/MADRID-DATA-SCIENTIST-M/1467888033/"
+      },
+      "descriptionSnippet": "DATA BUSINESS Unidad Organizativa: Mapfre España Ubicación: María TubauReclutadora: Celia Tomás Alcaide MISIÓN DEL PUESTO Desarrollo y mantenimiento de modelos de analíticos con gran volumen de datos de procesos de negocio a través del manejo de datos y herramientas en base a unos criterios definidos por los procesos de negocio, soportados en las aplicaciones y su interacción con las BB.DD, internas o externas. Maximizar la explotación de la información del área de operaciones mediante el uso de técnicas avanzadas de Machine Learning, Inteligencia Artificial y agentes autónomos, orientado a i…",
+      "keywords": [
+        "data",
+        "scientist",
+        "mapfre",
+        "espana",
+        "madrid",
+        "tecnologia_digital",
+        "idiomas"
       ],
       "publishedAt": "2026-12-18T00:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -36123,6 +37738,154 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:ey-espana-successfactors:1458600133",
+      "fingerprint": "c19304dcc1552bf9",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1458600133"
+      },
+      "title": "Auditor/a Junior Sector Público",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "administracion_finanzas",
+      "location": {
+        "postalCode": "08017",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Barcelona, ES, 08017 Auditor/a Junior Sector Público"
+      },
+      "workplaceMode": "hibrido",
+      "contractType": "practicas",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "B2"
+          }
+        ],
+        "minExperienceYears": 0,
+        "educationLevel": "Grado en ADE / Economía",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-oficinas-despachos-ref",
+        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
+        "boeReference": "BOE-A-2023-17238",
+        "categoryCode": "OFI-AUX",
+        "categoryName": "Auxiliar Administrativo/a / Recepcionista de oficina",
+        "annualGrossMinEur": 17500,
+        "monthlyGrossMinEur": 1250,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.ey.com/ey/job/Barcelona-Auditora-Junior-Sector-P%C3%BAblico-08017/1458600133/"
+      },
+      "descriptionSnippet": "EY es una firma global líder en auditoría, consultoría, estrategia y transacciones, y servicios legales y fiscales, que acompaña a organizaciones públicas y privadas en sus retos más complejos. En EY: Apostamos por la innovación continua Desarrollamos talento a largo plazo dentro de equipos multidisciplinares Impulsamos carreras con propósito y recorrido La oportunidad El área de FAAS (Financial Accounting Advisory Services) se ocupa de la agenda del CFO y proporciona a los directores financieros, controllers, tesoreros y comités de auditoría los conocimientos y servicios para apoyar el cumpl…",
+      "keywords": [
+        "auditor",
+        "junior",
+        "sector",
+        "publico",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "barcelona",
+        "administracion_finanzas",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-17T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:ey-espana-successfactors:1458436933",
+      "fingerprint": "04ea05a26f7a9bfc",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1458436933"
+      },
+      "title": "Auditor/a - Sector Público",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "administracion_finanzas",
+      "location": {
+        "postalCode": "08017",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Barcelona, ES, 08017 Auditor/a - Sector Público"
+      },
+      "workplaceMode": "hibrido",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "B2"
+          }
+        ],
+        "minExperienceYears": 3,
+        "educationLevel": "Grado en ADE / Economía",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-oficinas-despachos-ref",
+        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
+        "boeReference": "BOE-A-2023-17238",
+        "categoryCode": "OFI-AUX",
+        "categoryName": "Auxiliar Administrativo/a / Recepcionista de oficina",
+        "annualGrossMinEur": 17500,
+        "monthlyGrossMinEur": 1250,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.ey.com/ey/job/Barcelona-Auditora-Sector-P%C3%BAblico-08017/1458436933/"
+      },
+      "descriptionSnippet": "En EY, damos forma al futuro con confianza. En EY encontrarás mucho más que un empleo: una oportunidad real para crecer, aprender y dejar huella en una firma global líder. En España somos cerca de 7.000 profesionales, presentes en 15 oficinas, y formamos parte de una red global de más de 400.000 personas que trabajan cada día con un propósito común: Building a Better Working World. En EY impulsamos carreras con impacto, desarrollo estructurado y aprendizaje continuo.Damos forma al futuro con confianza, a través de las personas y la tecnología. #ShapeTheFutureWithConfidence #EYCareers #Buildin…",
+      "keywords": [
+        "auditor",
+        "sector",
+        "publico",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "barcelona",
+        "administracion_finanzas",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-17T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
       "id": "successfactors:mapfre-espana-successfactors:1388729733",
       "fingerprint": "c3e90de9d79061de",
       "source": {
@@ -36306,154 +38069,6 @@
         "espana",
         "madrid",
         "administracion_finanzas"
-      ],
-      "publishedAt": "2026-12-17T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1458600133",
-      "fingerprint": "c19304dcc1552bf9",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1458600133"
-      },
-      "title": "Auditor/a Junior Sector Público",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "administracion_finanzas",
-      "location": {
-        "postalCode": "08017",
-        "municipality": "Barcelona",
-        "province": "Barcelona",
-        "provinceCode": "08",
-        "autonomousCommunity": "Cataluña",
-        "coordinates": {
-          "lat": 41.3874,
-          "lon": 2.1686
-        },
-        "rawText": "Barcelona, ES, 08017 Auditor/a Junior Sector Público"
-      },
-      "workplaceMode": "hibrido",
-      "contractType": "practicas",
-      "requirements": {
-        "tags": [
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "B2"
-          }
-        ],
-        "minExperienceYears": 0,
-        "educationLevel": "Grado en ADE / Economía",
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-oficinas-despachos-ref",
-        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
-        "boeReference": "BOE-A-2023-17238",
-        "categoryCode": "OFI-AUX",
-        "categoryName": "Auxiliar Administrativo/a / Recepcionista de oficina",
-        "annualGrossMinEur": 17500,
-        "monthlyGrossMinEur": 1250,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "baja"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/Barcelona-Auditora-Junior-Sector-P%C3%BAblico-08017/1458600133/"
-      },
-      "descriptionSnippet": "EY es una firma global líder en auditoría, consultoría, estrategia y transacciones, y servicios legales y fiscales, que acompaña a organizaciones públicas y privadas en sus retos más complejos. En EY: Apostamos por la innovación continua Desarrollamos talento a largo plazo dentro de equipos multidisciplinares Impulsamos carreras con propósito y recorrido La oportunidad El área de FAAS (Financial Accounting Advisory Services) se ocupa de la agenda del CFO y proporciona a los directores financieros, controllers, tesoreros y comités de auditoría los conocimientos y servicios para apoyar el cumpl…",
-      "keywords": [
-        "auditor",
-        "junior",
-        "sector",
-        "publico",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "barcelona",
-        "administracion_finanzas",
-        "idiomas"
-      ],
-      "publishedAt": "2026-12-17T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1458436933",
-      "fingerprint": "04ea05a26f7a9bfc",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1458436933"
-      },
-      "title": "Auditor/a - Sector Público",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "administracion_finanzas",
-      "location": {
-        "postalCode": "08017",
-        "municipality": "Barcelona",
-        "province": "Barcelona",
-        "provinceCode": "08",
-        "autonomousCommunity": "Cataluña",
-        "coordinates": {
-          "lat": 41.3874,
-          "lon": 2.1686
-        },
-        "rawText": "Barcelona, ES, 08017 Auditor/a - Sector Público"
-      },
-      "workplaceMode": "hibrido",
-      "requirements": {
-        "tags": [
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "B2"
-          }
-        ],
-        "minExperienceYears": 3,
-        "educationLevel": "Grado en ADE / Economía",
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-oficinas-despachos-ref",
-        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
-        "boeReference": "BOE-A-2023-17238",
-        "categoryCode": "OFI-AUX",
-        "categoryName": "Auxiliar Administrativo/a / Recepcionista de oficina",
-        "annualGrossMinEur": 17500,
-        "monthlyGrossMinEur": 1250,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "baja"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/Barcelona-Auditora-Sector-P%C3%BAblico-08017/1458436933/"
-      },
-      "descriptionSnippet": "En EY, damos forma al futuro con confianza. En EY encontrarás mucho más que un empleo: una oportunidad real para crecer, aprender y dejar huella en una firma global líder. En España somos cerca de 7.000 profesionales, presentes en 15 oficinas, y formamos parte de una red global de más de 400.000 personas que trabajan cada día con un propósito común: Building a Better Working World. En EY impulsamos carreras con impacto, desarrollo estructurado y aprendizaje continuo.Damos forma al futuro con confianza, a través de las personas y la tecnología. #ShapeTheFutureWithConfidence #EYCareers #Buildin…",
-      "keywords": [
-        "auditor",
-        "sector",
-        "publico",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "barcelona",
-        "administracion_finanzas",
-        "idiomas"
       ],
       "publishedAt": "2026-12-17T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -41383,6 +42998,74 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-fisica-y-quimica-para-eso-y-bachillerato-15122026/",
+      "fingerprint": "cca4423b06a43da4",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-fisica-y-quimica-para-eso-y-bachillerato-15122026/"
+      },
+      "title": "Se necesita profesor/a de física y química para ESO y Bachillerato",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Bachillerato / Comunidad de Madrid / Física y química",
+      "location": {
+        "postalCode": "28521",
+        "municipality": "Rivas-Vaciamadrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.3522,
+          "lon": -3.5419
+        },
+        "rawText": "Se necesita profesor/a de física y química para ESO y Bachillerato, Bachillerato, Comunidad de Madrid, Física y química, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Rivas Vaciamadrid Se necesita profesor/a de física y química para ESO y Bachillerato"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "Bachillerato",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-fisica-y-quimica-para-eso-y-bachillerato-15122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "fisica",
+        "quimica",
+        "para",
+        "eso",
+        "bachillerato",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "rivas-vaciamadrid",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-15T17:34:38.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "smartrecruiters:nielseniq-espana-smartrecruiters:744000167271619",
       "fingerprint": "b6f0ffd000115621",
       "source": {
@@ -43258,6 +44941,73 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-fisica-y-quimica-para-eso-15122026/",
+      "fingerprint": "e32f43274b7ef5af",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-fisica-y-quimica-para-eso-15122026/"
+      },
+      "title": "Se necesita profesor/a de matemáticas y física y química para ESO",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Madrid / Física y química / Matemáticas",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de matemáticas y física y química para ESO, Comunidad de Madrid, Física y química, Matemáticas, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Getafe Se necesita profesor/a de matemáticas y física y química para ESO"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "ESO",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-fisica-y-quimica-para-eso-15122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "matematicas",
+        "fisica",
+        "quimica",
+        "para",
+        "eso",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-15T09:56:46.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "greenhouse:n26-espana-greenhouse:8473123",
       "fingerprint": "23234cab34351184",
       "source": {
@@ -43961,66 +45711,6 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
-      "id": "successfactors:esteve-farma-successfactors:1451408733",
-      "fingerprint": "fb26d0dec0407a06",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "esteve-farma-successfactors",
-        "externalId": "1451408733"
-      },
-      "title": "Production Technician",
-      "company": "ESTEVE Farmacéutica",
-      "sector": "sanidad_cuidados",
-      "location": {
-        "postalCode": "08001",
-        "municipality": "Barcelona",
-        "province": "Barcelona",
-        "provinceCode": "08",
-        "autonomousCommunity": "Cataluña",
-        "coordinates": {
-          "lat": 41.3874,
-          "lon": 2.1686
-        },
-        "rawText": "Production Technician"
-      },
-      "workplaceMode": "presencial",
-      "requirements": {
-        "tags": [],
-        "languages": [],
-        "educationLevel": "Grado Universitario",
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-sanidad-privada",
-        "conventionName": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
-        "boeReference": "BOE-A-2023-13742",
-        "categoryCode": "SAN-REC",
-        "categoryName": "Recepcionista de Clínica / Auxiliar Administrativo/a Sanitario",
-        "annualGrossMinEur": 16576,
-        "monthlyGrossMinEur": 1184,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "baja"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.esteve.com/job/CELR%C3%80-Production-Technician-GI-17460/1451408733/"
-      },
-      "descriptionSnippet": "¿Te apasiona la investigación de incidencias y la mejora continua en entornos productivos? Buscamos un/a Production Technician que actúe como referente en la gestión de investigaciones y desviaciones, dando soporte en la creación y revisión de documentación técnica clave para garantizar el cumplimiento de los estándares de calidad y GMP. Misión: Ser el especialista en investigaciones del departamento de Producción y dar soporte en la preparación y revisión de documentación técnica del área. Funciones principales: Crear y revisar documentación técnica del departamento de Producción: investigac…",
-      "keywords": [
-        "production",
-        "technician",
-        "esteve",
-        "farmaceutica",
-        "barcelona",
-        "sanidad_cuidados"
-      ],
-      "publishedAt": "2026-12-15T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
       "id": "successfactors:cofares-farma-successfactors:1377624157",
       "fingerprint": "c9b5456307ddb7fc",
       "source": {
@@ -44082,6 +45772,66 @@
         "farmaceutica",
         "madrid",
         "administracion_finanzas"
+      ],
+      "publishedAt": "2026-12-15T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:esteve-farma-successfactors:1451408733",
+      "fingerprint": "fb26d0dec0407a06",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "esteve-farma-successfactors",
+        "externalId": "1451408733"
+      },
+      "title": "Production Technician",
+      "company": "ESTEVE Farmacéutica",
+      "sector": "sanidad_cuidados",
+      "location": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Production Technician"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "educationLevel": "Grado Universitario",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-sanidad-privada",
+        "conventionName": "VIII Convenio Marco Estatal de Atención a la Dependencia y Sanidad Privada (Referencia Estatal)",
+        "boeReference": "BOE-A-2023-13742",
+        "categoryCode": "SAN-REC",
+        "categoryName": "Recepcionista de Clínica / Auxiliar Administrativo/a Sanitario",
+        "annualGrossMinEur": 16576,
+        "monthlyGrossMinEur": 1184,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.esteve.com/job/CELR%C3%80-Production-Technician-GI-17460/1451408733/"
+      },
+      "descriptionSnippet": "¿Te apasiona la investigación de incidencias y la mejora continua en entornos productivos? Buscamos un/a Production Technician que actúe como referente en la gestión de investigaciones y desviaciones, dando soporte en la creación y revisión de documentación técnica clave para garantizar el cumplimiento de los estándares de calidad y GMP. Misión: Ser el especialista en investigaciones del departamento de Producción y dar soporte en la preparación y revisión de documentación técnica del área. Funciones principales: Crear y revisar documentación técnica del departamento de Producción: investigac…",
+      "keywords": [
+        "production",
+        "technician",
+        "esteve",
+        "farmaceutica",
+        "barcelona",
+        "sanidad_cuidados"
       ],
       "publishedAt": "2026-12-15T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -47703,6 +49453,72 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-computacion-matematicas-y-act-para-secundaria-13122026/",
+      "fingerprint": "6e08a802c41c7f83",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-computacion-matematicas-y-act-para-secundaria-13122026/"
+      },
+      "title": "Se necesita profesor/a de computación,  matemáticas y ACT para Secundaria",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Computación / Comunidad de Madrid / Matemáticas",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de computación,  matemáticas y ACT para Secundaria, Computación, Comunidad de Madrid, Matemáticas, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Secundaria, Madrid Se necesita profesor/a de computación,  matemáticas y ACT para Secundaria"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-computacion-matematicas-y-act-para-secundaria-13122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "computacion",
+        "matematicas",
+        "act",
+        "para",
+        "secundaria",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-13T17:50:55.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "successfactors:mapfre-espana-successfactors:1406814633",
       "fingerprint": "ff121eb00ab621ad",
       "source": {
@@ -47760,6 +49576,68 @@
         "administracion_finanzas"
       ],
       "publishedAt": "2026-12-13T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:ey-espana-successfactors:1448012533",
+      "fingerprint": "4108234e68a66656",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1448012533"
+      },
+      "title": "Abogado/a Senior Corporate M&A - Barcelona",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "juridico_legal",
+      "location": {
+        "postalCode": "08017",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Barcelona, ES, 08017 Abogado/a Senior Corporate M&A - Barcelona"
+      },
+      "workplaceMode": "hibrido",
+      "requirements": {
+        "tags": [
+          "colegiacion_abogacia",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "minExperienceYears": 5,
+        "educationLevel": "Grado en Derecho / Abogacía",
+        "summary": []
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.ey.com/ey/job/Barcelona-Abogadoa-Senior-Corporate-M&A-Barcelona-08017/1448012533/"
+      },
+      "descriptionSnippet": "En EY, damos forma al futuro con confianza. En EY encontrarás mucho más que un empleo: una oportunidad real para crecer, aprender y dejar huella en una firma global líder. En España somos cerca de 7.000 profesionales, presentes en 15 oficinas, y formamos parte de una red global de más de 400.000 personas que trabajan cada día con un propósito común: Building a Better Working World. En EY impulsamos carreras con impacto, desarrollo estructurado y aprendizaje continuo. Damos forma al futuro con confianza, a través de las personas y la tecnología. #ShapeTheFutureWithConfidence #EYCareers #Buildi…",
+      "keywords": [
+        "abogado",
+        "senior",
+        "corporate",
+        "barcelona",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "juridico_legal",
+        "colegiacion_abogacia",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-12T02:01:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
@@ -47823,68 +49701,6 @@
         "espana",
         "madrid",
         "tecnologia_digital"
-      ],
-      "publishedAt": "2026-12-12T02:01:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1448012533",
-      "fingerprint": "4108234e68a66656",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1448012533"
-      },
-      "title": "Abogado/a Senior Corporate M&A - Barcelona",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "juridico_legal",
-      "location": {
-        "postalCode": "08017",
-        "municipality": "Barcelona",
-        "province": "Barcelona",
-        "provinceCode": "08",
-        "autonomousCommunity": "Cataluña",
-        "coordinates": {
-          "lat": 41.3874,
-          "lon": 2.1686
-        },
-        "rawText": "Barcelona, ES, 08017 Abogado/a Senior Corporate M&A - Barcelona"
-      },
-      "workplaceMode": "hibrido",
-      "requirements": {
-        "tags": [
-          "colegiacion_abogacia",
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "valorado"
-          }
-        ],
-        "minExperienceYears": 5,
-        "educationLevel": "Grado en Derecho / Abogacía",
-        "summary": []
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/Barcelona-Abogadoa-Senior-Corporate-M&A-Barcelona-08017/1448012533/"
-      },
-      "descriptionSnippet": "En EY, damos forma al futuro con confianza. En EY encontrarás mucho más que un empleo: una oportunidad real para crecer, aprender y dejar huella en una firma global líder. En España somos cerca de 7.000 profesionales, presentes en 15 oficinas, y formamos parte de una red global de más de 400.000 personas que trabajan cada día con un propósito común: Building a Better Working World. En EY impulsamos carreras con impacto, desarrollo estructurado y aprendizaje continuo. Damos forma al futuro con confianza, a través de las personas y la tecnología. #ShapeTheFutureWithConfidence #EYCareers #Buildi…",
-      "keywords": [
-        "abogado",
-        "senior",
-        "corporate",
-        "barcelona",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "juridico_legal",
-        "colegiacion_abogacia",
-        "idiomas"
       ],
       "publishedAt": "2026-12-12T02:01:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
@@ -48083,6 +49899,69 @@
       "publishedAt": "2026-12-12T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1377450557",
+      "fingerprint": "1f835a85dfc14acc",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1377450557"
+      },
+      "title": "PROMOTOR",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "comercial_ventas",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "ES PROMOTOR"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "minExperienceYears": 3,
+        "educationLevel": "Grado Universitario",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-comercial-publicidad",
+        "conventionName": "Convenio Colectivo Estatal de Empresas de Publicidad y Referencia Comercial/Ventas",
+        "boeReference": "BOE-A-2026-9501",
+        "categoryCode": "VNT-PROM",
+        "categoryName": "Promotor/a Comercial / Azafato/a / Captador/a",
+        "annualGrossMinEur": 16800,
+        "monthlyGrossMinEur": 1200,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/PROMOTOR/1377450557/"
+      },
+      "descriptionSnippet": "Breve descripción del puesto Descripción larga Buscamos incorporar a nuestro centro escolar ubicado en Barcelona, un Técnico/a de Admisiones con la misión de guiar a las familias potenciales a lo largo de todo el proceso de admisión, ofreciendo una experiencia excelente y logrando alcanzar las metas de matriculación. Responsabilidades principales: • Llevar a cabo el proceso de admisión e implementar las estrategias de venta definidas.• Organizar visitas al colegio y la interacción con personal clave, proporcionando a las familias una experiencia excelente y personalizada.• Atender a las famil…",
+      "keywords": [
+        "promotor",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "madrid",
+        "comercial_ventas"
+      ],
+      "publishedAt": "2026-12-12T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "generic-feed:cyl-empleo-publico-opendata:1285706157288",
@@ -50033,6 +51912,72 @@
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
     },
     {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-musica-para-infantil-primaria-y-secundaria-11122026/",
+      "fingerprint": "0759cea7a023c8a4",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-musica-para-infantil-primaria-y-secundaria-11122026/"
+      },
+      "title": "Se necesita profesor/a de música para Infantil, Primaria y Secundaria",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Madrid / Educación infantil / Música",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Se necesita profesor/a de música para Infantil, Primaria y Secundaria, Comunidad de Madrid, Educación infantil, Música, Ofertas de empleo en Centros Educativos, Ofertas de empleo Madrid, Primaria, Secundaria, Madrid Se necesita profesor/a de música para Infantil, Primaria y Secundaria"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-musica-para-infantil-primaria-y-secundaria-11122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "musica",
+        "para",
+        "infantil",
+        "primaria",
+        "secundaria",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "madrid",
+        "educacion_formacion"
+      ],
+      "publishedAt": "2026-12-11T10:05:51.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "smartrecruiters:devoteam-espana-smartrecruiters:744000166615641",
       "fingerprint": "9e15decf2f433551",
       "source": {
@@ -50148,6 +52093,82 @@
       "publishedAt": "2026-12-11T09:56:31.104Z",
       "firstSeenAt": "2026-12-27T19:34:36.813Z",
       "lastSeenAt": "2026-12-27T19:52:13.734Z"
+    },
+    {
+      "id": "generic-feed:colegios-es-educacion-rss:https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-tecnologia-para-eso-con-catalan-11122026/",
+      "fingerprint": "c4efef737faf97b1",
+      "source": {
+        "adapter": "generic-feed",
+        "boardId": "colegios-es-educacion-rss",
+        "externalId": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-tecnologia-para-eso-con-catalan-11122026/"
+      },
+      "title": "Se necesita profesor/a de matemáticas y tecnología para ESO, con catalán",
+      "company": "Colegios.es (Colegios Privados y Concertados)",
+      "sector": "educacion_formacion",
+      "category": "Comunidad de Cataluña / Matemáticas / Ofertas de empleo Barcelona",
+      "location": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "province": "Barcelona",
+        "provinceCode": "08",
+        "autonomousCommunity": "Cataluña",
+        "coordinates": {
+          "lat": 41.3874,
+          "lon": 2.1686
+        },
+        "rawText": "Se necesita profesor/a de matemáticas y tecnología para ESO, con catalán, Comunidad de Cataluña, Matemáticas, Ofertas de empleo Barcelona, Ofertas de empleo en Centros Educativos, Secundaria, Tecnología, Castelar del Vallès Se necesita profesor/a de matemáticas y tecnología para ESO, con catalán"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "catalán",
+            "level": "valorado"
+          }
+        ],
+        "educationLevel": "ESO",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "alta"
+      },
+      "application": {
+        "channel": "portal_externo",
+        "url": "https://colegios.es/empleoprofesores/se-necesita-profesor-a-de-matematicas-y-tecnologia-para-eso-con-catalan-11122026/"
+      },
+      "keywords": [
+        "necesita",
+        "profesor",
+        "matematicas",
+        "tecnologia",
+        "para",
+        "eso",
+        "con",
+        "catalan",
+        "colegios.es",
+        "colegios",
+        "privados",
+        "concertados",
+        "barcelona",
+        "educacion_formacion",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-11T09:55:07.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "smartrecruiters:primark-espana-smartrecruiters:744000166613203",
@@ -56798,6 +58819,70 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:ey-espana-successfactors:1464573133",
+      "fingerprint": "2e564f4e83a4f209",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1464573133"
+      },
+      "title": "Prácticas Abogacía Legal - Bilbao - 2027",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "juridico_legal",
+      "location": {
+        "postalCode": "48009",
+        "municipality": "Bilbao",
+        "province": "Bizkaia",
+        "provinceCode": "48",
+        "autonomousCommunity": "País Vasco",
+        "coordinates": {
+          "lat": 43.263,
+          "lon": -2.935
+        },
+        "rawText": "Bilbao, ES, 48009 Prácticas Abogacía Legal - Bilbao - 2027"
+      },
+      "workplaceMode": "hibrido",
+      "contractType": "practicas",
+      "requirements": {
+        "tags": [
+          "colegiacion_abogacia",
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "educationLevel": "Grado en ADE / Economía",
+        "summary": []
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.ey.com/ey/job/Bilbao-Pr%C3%A1cticas-Abogac%C3%ADa-Legal-Bilbao-2027-48009/1464573133/"
+      },
+      "descriptionSnippet": "En EY, damos forma al futuro con confianza. En EY encontrarás mucho más que un empleo: una oportunidad real para crecer, aprender y dejar huella en una firma global líder. En España somos cerca de 7.000 profesionales, presentes en 15 oficinas, y formamos parte de una red global de más de 400.000 personas que trabajan cada día con un propósito común: Building a Better Working World. En EY impulsamos carreras con impacto, desarrollo estructurado y aprendizaje continuo.Damos forma al futuro con confianza, a través de las personas y la tecnología. #ShapeTheFutureWithConfidence #EYCareers #Buildin…",
+      "keywords": [
+        "practicas",
+        "abogacia",
+        "legal",
+        "bilbao",
+        "2027",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "bizkaia",
+        "juridico_legal",
+        "colegiacion_abogacia",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
       "id": "successfactors:mapfre-espana-successfactors:1464607533",
       "fingerprint": "01049457e2b036d8",
       "source": {
@@ -56935,70 +59020,6 @@
         "espana",
         "madrid",
         "educacion_formacion",
-        "idiomas"
-      ],
-      "publishedAt": "2026-12-09T00:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1464573133",
-      "fingerprint": "2e564f4e83a4f209",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1464573133"
-      },
-      "title": "Prácticas Abogacía Legal - Bilbao - 2027",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "juridico_legal",
-      "location": {
-        "postalCode": "48009",
-        "municipality": "Bilbao",
-        "province": "Bizkaia",
-        "provinceCode": "48",
-        "autonomousCommunity": "País Vasco",
-        "coordinates": {
-          "lat": 43.263,
-          "lon": -2.935
-        },
-        "rawText": "Bilbao, ES, 48009 Prácticas Abogacía Legal - Bilbao - 2027"
-      },
-      "workplaceMode": "hibrido",
-      "contractType": "practicas",
-      "requirements": {
-        "tags": [
-          "colegiacion_abogacia",
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "valorado"
-          }
-        ],
-        "educationLevel": "Grado en ADE / Economía",
-        "summary": []
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/Bilbao-Pr%C3%A1cticas-Abogac%C3%ADa-Legal-Bilbao-2027-48009/1464573133/"
-      },
-      "descriptionSnippet": "En EY, damos forma al futuro con confianza. En EY encontrarás mucho más que un empleo: una oportunidad real para crecer, aprender y dejar huella en una firma global líder. En España somos cerca de 7.000 profesionales, presentes en 15 oficinas, y formamos parte de una red global de más de 400.000 personas que trabajan cada día con un propósito común: Building a Better Working World. En EY impulsamos carreras con impacto, desarrollo estructurado y aprendizaje continuo.Damos forma al futuro con confianza, a través de las personas y la tecnología. #ShapeTheFutureWithConfidence #EYCareers #Buildin…",
-      "keywords": [
-        "practicas",
-        "abogacia",
-        "legal",
-        "bilbao",
-        "2027",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "bizkaia",
-        "juridico_legal",
-        "colegiacion_abogacia",
         "idiomas"
       ],
       "publishedAt": "2026-12-09T00:00:00.000Z",
@@ -60588,6 +62609,75 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:colegios-rc-successfactors:1376911357",
+      "fingerprint": "e0be4a63c0790d02",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1376911357"
+      },
+      "title": "DOCENTE DE PLASTICA DE ESO/BTO",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES DOCENTE DE PLASTICA DE ESO/BTO"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "sustitucion",
+      "requirements": {
+        "tags": [
+          "master_profesorado"
+        ],
+        "languages": [],
+        "educationLevel": "Grado + Máster de Profesorado",
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-ESO-BACH",
+        "categoryName": "Profesor/a de ESO, Bachillerato y Ciclos Formativos (FP)",
+        "annualGrossMinEur": 29120,
+        "monthlyGrossMinEur": 2080,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-DOCENTE-DE-PLASTICA-DE-ESOBTO/1376911357/"
+      },
+      "descriptionSnippet": "Breve descripción del puesto Acompañar y formar humana, espiritual y académicamente a los alumnos de acuerdo con los estándares marcados en el BOE, el modelo educativo y la Misión de los colegios RC con el fin de cumplir las metas académicas y de formación católica del grupo asignado.Descripción larga Buscamos docente para impartir la asignatura de plástica, diseño y dibujo artístico en la ESO y Bachillerato en nuestro colegio ubicado en Pozuelo de Alarcón. Ofrecemos un puesto temporal para cubrir una baja paternal. Es un tiempo completo. Fecha de incorporación: 11 de enero 2027 Requisitos: -…",
+      "keywords": [
+        "docente",
+        "plastica",
+        "eso/bto",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "madrid",
+        "educacion_formacion",
+        "master_profesorado"
+      ],
+      "publishedAt": "2026-12-05T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
+    },
+    {
       "id": "smartrecruiters:courir-espana-smartrecruiters:744000165315082",
       "fingerprint": "f3feeb81354213c6",
       "source": {
@@ -62792,135 +64882,6 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
-      "id": "successfactors:mapfre-espana-successfactors:1444757633",
-      "fingerprint": "20ca025f0c08b5bc",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "mapfre-espana-successfactors",
-        "externalId": "1444757633"
-      },
-      "title": "SUSCRIPTOR/A ANALISTA - OPERACIONES - RESPONSABILIDAD CIVIL Y VIDA",
-      "company": "MAPFRE España",
-      "sector": "juridico_legal",
-      "location": {
-        "postalCode": "28001",
-        "municipality": "Madrid",
-        "province": "Madrid",
-        "provinceCode": "28",
-        "autonomousCommunity": "Comunidad de Madrid",
-        "coordinates": {
-          "lat": 40.4168,
-          "lon": -3.7038
-        },
-        "rawText": "MD, ES SUSCRIPTOR/A ANALISTA - OPERACIONES - RESPONSABILIDAD CIVIL Y VIDA"
-      },
-      "workplaceMode": "presencial",
-      "requirements": {
-        "tags": [
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "C1"
-          }
-        ],
-        "educationLevel": "Grado Universitario",
-        "summary": []
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://jobs.mapfre.com/job/Es-Calo-des-Moro-SUSCRIPTORA-ANALISTA-OPERACIONES-RESPONSABILIDAD-CIVIL-Y-VIDA-MD/1444757633/"
-      },
-      "descriptionSnippet": "En Mapfre Global Risks ofrecemos soluciones aseguradoras a la gran empresa, con gran experiencia liderando programas internacionales a través de una red de servicios que opera en más de 100 países. Actualmente, buscamos un Suscriptor/a Analista para sumarse al equipo de Operaciones - Responsabilidad Civil y Vida.Funciones Actividad de análisis de la suscripción de riesgos de Responsabilidad Civil (General, Patronal, Profesional, Productos, etc) con ámbito nacional e internacional. Gestión de programas internacionales de seguros, gestiones diarias asociadas a la operación, y contacto directo c…",
-      "keywords": [
-        "suscriptor",
-        "analista",
-        "operaciones",
-        "responsabilidad",
-        "civil",
-        "vida",
-        "mapfre",
-        "espana",
-        "madrid",
-        "juridico_legal",
-        "idiomas"
-      ],
-      "publishedAt": "2026-12-03T02:01:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:mapfre-espana-successfactors:1454259633",
-      "fingerprint": "93e580ba517019ae",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "mapfre-espana-successfactors",
-        "externalId": "1454259633"
-      },
-      "title": "ESPECIALISTA EN GESTIÓN DE IDENTIDADES CLOUD",
-      "company": "MAPFRE España",
-      "sector": "educacion_formacion",
-      "location": {
-        "postalCode": "28001",
-        "municipality": "Madrid",
-        "province": "Madrid",
-        "provinceCode": "28",
-        "autonomousCommunity": "Comunidad de Madrid",
-        "coordinates": {
-          "lat": 40.4168,
-          "lon": -3.7038
-        },
-        "rawText": "Madrid, MD, ES ESPECIALISTA EN GESTIÓN DE IDENTIDADES CLOUD"
-      },
-      "workplaceMode": "presencial",
-      "schedule": "intensiva",
-      "requirements": {
-        "tags": [
-          "idiomas"
-        ],
-        "languages": [
-          {
-            "language": "inglés",
-            "level": "valorado"
-          }
-        ],
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-ensenanza-concertada-vii",
-        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
-        "boeReference": "BOE-A-2021-15759",
-        "categoryCode": "EDU-PAS",
-        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
-        "annualGrossMinEur": 17360,
-        "monthlyGrossMinEur": 1240,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "baja"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://jobs.mapfre.com/job/Madrid-ESPECIALISTA-EN-GESTI%C3%93N-DE-IDENTIDADES-CLOUD-MD/1454259633/"
-      },
-      "descriptionSnippet": "¡Dale un cambio a tu vida y sigue desarrollando tu carrera profesional en Mapfre! Formarás parte de un entorno internacional donde podrás innovar participando en proyectos globales y enfocados en las últimas tendencias tecnológicas. Todo esto en un entorno flexible y ágil rodeado de excelentes profesionales de todo el mundo… ¿estás list@? Desde el departamento de Ciberseguridad queremos incorporar un Especialista en Gestión de Identidades Cloud especializado en la gestión, gobierno y seguridad de identidades Cloud, con experiencia en identidades humanas y no humanas, automatización y controle…",
-      "keywords": [
-        "especialista",
-        "gestion",
-        "identidades",
-        "cloud",
-        "mapfre",
-        "espana",
-        "madrid",
-        "educacion_formacion",
-        "idiomas"
-      ],
-      "publishedAt": "2026-12-03T02:01:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
       "id": "successfactors:ey-espana-successfactors:1444646033",
       "fingerprint": "037ac8914a9d1c96",
       "source": {
@@ -63065,6 +65026,135 @@
         "tecnologia",
         "malaga",
         "administracion_finanzas",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-03T02:01:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:mapfre-espana-successfactors:1444757633",
+      "fingerprint": "20ca025f0c08b5bc",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "mapfre-espana-successfactors",
+        "externalId": "1444757633"
+      },
+      "title": "SUSCRIPTOR/A ANALISTA - OPERACIONES - RESPONSABILIDAD CIVIL Y VIDA",
+      "company": "MAPFRE España",
+      "sector": "juridico_legal",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "MD, ES SUSCRIPTOR/A ANALISTA - OPERACIONES - RESPONSABILIDAD CIVIL Y VIDA"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "C1"
+          }
+        ],
+        "educationLevel": "Grado Universitario",
+        "summary": []
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://jobs.mapfre.com/job/Es-Calo-des-Moro-SUSCRIPTORA-ANALISTA-OPERACIONES-RESPONSABILIDAD-CIVIL-Y-VIDA-MD/1444757633/"
+      },
+      "descriptionSnippet": "En Mapfre Global Risks ofrecemos soluciones aseguradoras a la gran empresa, con gran experiencia liderando programas internacionales a través de una red de servicios que opera en más de 100 países. Actualmente, buscamos un Suscriptor/a Analista para sumarse al equipo de Operaciones - Responsabilidad Civil y Vida.Funciones Actividad de análisis de la suscripción de riesgos de Responsabilidad Civil (General, Patronal, Profesional, Productos, etc) con ámbito nacional e internacional. Gestión de programas internacionales de seguros, gestiones diarias asociadas a la operación, y contacto directo c…",
+      "keywords": [
+        "suscriptor",
+        "analista",
+        "operaciones",
+        "responsabilidad",
+        "civil",
+        "vida",
+        "mapfre",
+        "espana",
+        "madrid",
+        "juridico_legal",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-03T02:01:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:mapfre-espana-successfactors:1454259633",
+      "fingerprint": "93e580ba517019ae",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "mapfre-espana-successfactors",
+        "externalId": "1454259633"
+      },
+      "title": "ESPECIALISTA EN GESTIÓN DE IDENTIDADES CLOUD",
+      "company": "MAPFRE España",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, MD, ES ESPECIALISTA EN GESTIÓN DE IDENTIDADES CLOUD"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "intensiva",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-PAS",
+        "categoryName": "Personal de Administración y Servicios (PAS) / Monitor/a escolar",
+        "annualGrossMinEur": 17360,
+        "monthlyGrossMinEur": 1240,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://jobs.mapfre.com/job/Madrid-ESPECIALISTA-EN-GESTI%C3%93N-DE-IDENTIDADES-CLOUD-MD/1454259633/"
+      },
+      "descriptionSnippet": "¡Dale un cambio a tu vida y sigue desarrollando tu carrera profesional en Mapfre! Formarás parte de un entorno internacional donde podrás innovar participando en proyectos globales y enfocados en las últimas tendencias tecnológicas. Todo esto en un entorno flexible y ágil rodeado de excelentes profesionales de todo el mundo… ¿estás list@? Desde el departamento de Ciberseguridad queremos incorporar un Especialista en Gestión de Identidades Cloud especializado en la gestión, gobierno y seguridad de identidades Cloud, con experiencia en identidades humanas y no humanas, automatización y controle…",
+      "keywords": [
+        "especialista",
+        "gestion",
+        "identidades",
+        "cloud",
+        "mapfre",
+        "espana",
+        "madrid",
+        "educacion_formacion",
         "idiomas"
       ],
       "publishedAt": "2026-12-03T02:01:00.000Z",
@@ -63259,6 +65349,79 @@
       "publishedAt": "2026-12-03T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
+      "id": "successfactors:colegios-rc-successfactors:1379209257",
+      "fingerprint": "7412064352a46baa",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "colegios-rc-successfactors",
+        "externalId": "1379209257"
+      },
+      "title": "DOCENTE DE PRIMARIA DE INGLES",
+      "company": "Colegios Regnum Christi (Highlands / RC España)",
+      "sector": "educacion_formacion",
+      "location": {
+        "postalCode": "28001",
+        "municipality": "Madrid",
+        "province": "Madrid",
+        "provinceCode": "28",
+        "autonomousCommunity": "Comunidad de Madrid",
+        "coordinates": {
+          "lat": 40.4168,
+          "lon": -3.7038
+        },
+        "rawText": "Madrid, ES DOCENTE DE PRIMARIA DE INGLES"
+      },
+      "workplaceMode": "presencial",
+      "schedule": "completa",
+      "contractType": "indefinido",
+      "requirements": {
+        "tags": [
+          "idiomas"
+        ],
+        "languages": [
+          {
+            "language": "inglés",
+            "level": "valorado"
+          }
+        ],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-ensenanza-concertada-vii",
+        "conventionName": "VII Convenio Colectivo de Empresas de Enseñanza Privada Sostenidas Total o Parcialmente con Fondos Públicos",
+        "boeReference": "BOE-A-2021-15759",
+        "categoryCode": "EDU-INF-PRI",
+        "categoryName": "Maestro/a de Educación Infantil y Primaria",
+        "annualGrossMinEur": 25900,
+        "monthlyGrossMinEur": 1850,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "media"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://empleo.colegiosrc.es/job/Madrid-DOCENTE-DE-PRIMARIA-DE-INGLES/1379209257/"
+      },
+      "descriptionSnippet": "Breve descripción del puesto Acompañar y formar humana, espiritual y académicamente a los alumnos de acuerdo con los estándares marcados en el BOE, el modelo educativo y la Misión de los colegios RC con el fin de cumplir las metas académicas y de formación católica del grupo asignado.Descripción larga We are looking for a qualified Primary School Teacher to teach in English at our primary school located in Madrid (Pozuelo). We offer a full time and permanent contract. Start date: 11th January 2027. Requirements: -Bachelor in Primary Education -C2 English level -Availability from January",
+      "keywords": [
+        "docente",
+        "primaria",
+        "ingles",
+        "colegios",
+        "regnum",
+        "christi",
+        "highlands",
+        "espana",
+        "madrid",
+        "educacion_formacion",
+        "idiomas"
+      ],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:39:42.134Z",
+      "lastSeenAt": "2026-12-28T09:39:42.134Z"
     },
     {
       "id": "smartrecruiters:t-systems-iberia-smartrecruiters:744000164902646",
@@ -65023,6 +67186,72 @@
       "lastSeenAt": "2026-12-28T09:13:50.492Z"
     },
     {
+      "id": "successfactors:ey-espana-successfactors:1444415733",
+      "fingerprint": "4cd77660809b50aa",
+      "source": {
+        "adapter": "successfactors",
+        "boardId": "ey-espana-successfactors",
+        "externalId": "1444415733"
+      },
+      "title": "Sentinel SIEM - Senior - EY GDS Spain - Hybrid",
+      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
+      "sector": "administracion_finanzas",
+      "location": {
+        "postalCode": "29590",
+        "municipality": "Málaga",
+        "province": "Málaga",
+        "provinceCode": "29",
+        "autonomousCommunity": "Andalucía",
+        "coordinates": {
+          "lat": 36.7213,
+          "lon": -4.4214
+        },
+        "rawText": "Malaga, ES, 29590 Sentinel SIEM - Senior - EY GDS Spain - Hybrid"
+      },
+      "workplaceMode": "presencial",
+      "requirements": {
+        "tags": [],
+        "languages": [],
+        "summary": []
+      },
+      "conventionSalaryRef": {
+        "conventionId": "convenio-oficinas-despachos-ref",
+        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
+        "boeReference": "BOE-A-2023-17238",
+        "categoryCode": "OFI-AUX",
+        "categoryName": "Auxiliar Administrativo/a / Recepcionista de oficina",
+        "annualGrossMinEur": 17500,
+        "monthlyGrossMinEur": 1250,
+        "paymentsPerYear": 14,
+        "scope": "estatal",
+        "year": 2025,
+        "confidence": "baja"
+      },
+      "application": {
+        "channel": "ats_web",
+        "url": "https://careers.ey.com/ey/job/Malaga-Sentinel-SIEM-Senior-EY-GDS-Spain-Hybrid-29590/1444415733/"
+      },
+      "descriptionSnippet": "The opportunity We’re looking for Senior Consultant with expertise in Cloud Security solutions. This is a fantastic opportunity to be part of a leading firm whilst being instrumental in the growth of a new service offering. Your key responsibilities Architecting and implementation of cloud security monitoring platforms MS Sentinel Provide consulting to customers during the testing, evaluation, pilot, production, and training phases to ensure a successful deployment. Perform as the subject matter expert on Cloud Security solutions for the customer, use the capabilities of the solution in the d…",
+      "keywords": [
+        "sentinel",
+        "siem",
+        "senior",
+        "gds",
+        "spain",
+        "hybrid",
+        "espana",
+        "abogados",
+        "auditoria",
+        "ade",
+        "tecnologia",
+        "malaga",
+        "administracion_finanzas"
+      ],
+      "publishedAt": "2026-12-02T02:00:00.000Z",
+      "firstSeenAt": "2026-12-28T09:13:50.492Z",
+      "lastSeenAt": "2026-12-28T09:13:50.492Z"
+    },
+    {
       "id": "successfactors:mapfre-espana-successfactors:1444404333",
       "fingerprint": "45bc2e0b5ec1e217",
       "source": {
@@ -65169,72 +67398,6 @@
         "madrid",
         "tecnologia_digital",
         "idiomas"
-      ],
-      "publishedAt": "2026-12-02T02:00:00.000Z",
-      "firstSeenAt": "2026-12-28T09:13:50.492Z",
-      "lastSeenAt": "2026-12-28T09:13:50.492Z"
-    },
-    {
-      "id": "successfactors:ey-espana-successfactors:1444415733",
-      "fingerprint": "4cd77660809b50aa",
-      "source": {
-        "adapter": "successfactors",
-        "boardId": "ey-espana-successfactors",
-        "externalId": "1444415733"
-      },
-      "title": "Sentinel SIEM - Senior - EY GDS Spain - Hybrid",
-      "company": "EY España (Abogados, Auditoría, ADE y Tecnología)",
-      "sector": "administracion_finanzas",
-      "location": {
-        "postalCode": "29590",
-        "municipality": "Málaga",
-        "province": "Málaga",
-        "provinceCode": "29",
-        "autonomousCommunity": "Andalucía",
-        "coordinates": {
-          "lat": 36.7213,
-          "lon": -4.4214
-        },
-        "rawText": "Malaga, ES, 29590 Sentinel SIEM - Senior - EY GDS Spain - Hybrid"
-      },
-      "workplaceMode": "presencial",
-      "requirements": {
-        "tags": [],
-        "languages": [],
-        "summary": []
-      },
-      "conventionSalaryRef": {
-        "conventionId": "convenio-oficinas-despachos-ref",
-        "conventionName": "Convenio Colectivo de Oficinas y Despachos (Referencia Estatal / Consultoría y ADE)",
-        "boeReference": "BOE-A-2023-17238",
-        "categoryCode": "OFI-AUX",
-        "categoryName": "Auxiliar Administrativo/a / Recepcionista de oficina",
-        "annualGrossMinEur": 17500,
-        "monthlyGrossMinEur": 1250,
-        "paymentsPerYear": 14,
-        "scope": "estatal",
-        "year": 2025,
-        "confidence": "baja"
-      },
-      "application": {
-        "channel": "ats_web",
-        "url": "https://careers.ey.com/ey/job/Malaga-Sentinel-SIEM-Senior-EY-GDS-Spain-Hybrid-29590/1444415733/"
-      },
-      "descriptionSnippet": "The opportunity We’re looking for Senior Consultant with expertise in Cloud Security solutions. This is a fantastic opportunity to be part of a leading firm whilst being instrumental in the growth of a new service offering. Your key responsibilities Architecting and implementation of cloud security monitoring platforms MS Sentinel Provide consulting to customers during the testing, evaluation, pilot, production, and training phases to ensure a successful deployment. Perform as the subject matter expert on Cloud Security solutions for the customer, use the capabilities of the solution in the d…",
-      "keywords": [
-        "sentinel",
-        "siem",
-        "senior",
-        "gds",
-        "spain",
-        "hybrid",
-        "espana",
-        "abogados",
-        "auditoria",
-        "ade",
-        "tecnologia",
-        "malaga",
-        "administracion_finanzas"
       ],
       "publishedAt": "2026-12-02T02:00:00.000Z",
       "firstSeenAt": "2026-12-28T09:13:50.492Z",

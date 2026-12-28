@@ -67,8 +67,20 @@ export const BuildSearchLinksInputSchema = z.object({
 export type BuildSearchLinksInput = z.input<typeof BuildSearchLinksInputSchema>;
 
 export interface PortalSearchLink {
-  portal: "InfoJobs" | "Indeed España" | "LinkedIn Jobs (España)" | "Empleo Público AGE (administracion.gob.es)";
-  portalId: "infojobs" | "indeed_es" | "linkedin_es" | "age_empleo_publico";
+  portal:
+    | "InfoJobs"
+    | "Indeed España"
+    | "LinkedIn Jobs (España)"
+    | "Empleo Público AGE (administracion.gob.es)"
+    | "Colegios.es (Empleo Profesores)"
+    | "Escuelas Católicas de Madrid (Talento)";
+  portalId:
+    | "infojobs"
+    | "indeed_es"
+    | "linkedin_es"
+    | "age_empleo_publico"
+    | "colegios_es"
+    | "ecmadrid_talento";
   url: string;
   recommended: boolean;
   notes: string;
@@ -238,6 +250,25 @@ export function executeBuildSearchLinks(
         : "Buscador oficial de empleo público de la Administración General del Estado y administraciones autonómicas."
     }
   ];
+
+  if (effectiveSector === "educacion_formacion") {
+    links.push(
+      {
+        portal: "Colegios.es (Empleo Profesores)",
+        portalId: "colegios_es",
+        url: `https://colegios.es/empleoprofesores/?s=${encodedQuery}`,
+        recommended: true,
+        notes: "Portal especializado en ofertas de docentes y orientadores para colegios privados, concertados y religiosos en toda España."
+      },
+      {
+        portal: "Escuelas Católicas de Madrid (Talento)",
+        portalId: "ecmadrid_talento",
+        url: "https://www.ecmadrid.org/servicios/talento/",
+        recommended: true,
+        notes: "Bolsa oficial de empleo y talento docente de Escuelas Católicas de Madrid (colegios concertados y privados)."
+      }
+    );
+  }
 
   // Referencia salarial mínima según Convenio Colectivo BOE aplicable
   let salaryRef = effectiveSector
